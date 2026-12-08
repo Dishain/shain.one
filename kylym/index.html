@@ -282,8 +282,9 @@ function fitRect() {
   }
   let w = x1 - x0, h = y1 - y0;
   if (narrow && CLOSE) {
-    // mobile: a portrait frame takes the whole column, the carpet fills it
-    return { w: Math.round(w), h: Math.round(h), left: Math.round(x0), top: Math.round(y0) };
+    // mobile: the frame bleeds past the screen edges — only its top and bottom bars show
+    const bleed = 40;
+    return { w: vw + bleed * 2, h: Math.round(h), left: -bleed, top: Math.round(y0) };
   }
   if (w / h > ASPECT) w = h * ASPECT; else h = w / ASPECT;
   const left = x0 + (x1 - x0 - w) / 2;
@@ -541,8 +542,8 @@ function resize() {
   if (CLOSE) {
     // oversized carpet, its lower part hanging inside the frame window
     const ww = w - FRAME_PAD * 2, wh = h - FRAME_PAD * 2;
-    // on a narrow screen zoom in harder and make sure the carpet overfills the tall window
-    const zoom = innerWidth < 720 ? 2.2 : ZOOM;
+    // on a narrow screen zoom in much harder and make sure the carpet overfills the tall window
+    const zoom = innerWidth < 720 ? 3.4 : ZOOM;
     cw = Math.round(Math.max(ww * zoom, (wh + 26) * ASPECT));
     ch = Math.round(cw / ASPECT);
     hx = Math.round((ww - cw) / 2);

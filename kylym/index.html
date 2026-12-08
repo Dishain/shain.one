@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Килим</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #2C4639;
+    --ink: #F3ECDD;
+    --muted: #BCC8B8;
+    --faint: #8FA08F;
+    --line: rgba(243, 236, 221, 0.22);
+    --line-strong: rgba(243, 236, 221, 0.55);
+    --accent: #9e1b2b;
+    --tg: #2AABEE;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Hoefler Text", Georgia, serif;
+    --sans: "Helvetica Neue", Helvetica, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --gutter: clamp(20px, 3vw, 44px);
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font: 13px/1.45 var(--sans); color: var(--ink);
+    -webkit-font-smoothing: antialiased; overflow: hidden;
+    background: var(--bg);
+  }
+  button { font: inherit; color: inherit; }
+
+  /* ── stage ── */
+  .stage { position: fixed; inset: 0; }
+  .frame { position: absolute; box-sizing: border-box; }
+  .window { position: relative; width: 100%; height: 100%; }
+  .hang { position: absolute; left: 0; top: 0; }
+
+  /* close-up: a warm brown rounded frame, the lower half of an oversized carpet hanging inside it */
+  body.close .frame {
+    background: linear-gradient(160deg, #7d5839, #5a3b23);
+    border-radius: 28px; padding: 14px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 240, 210, .28),
+      inset 0 -1px 0 rgba(30, 15, 5, .45),
+      0 1px 2px rgba(0, 0, 0, .25),
+      0 30px 70px -22px rgba(0, 0, 0, .55);
+  }
+  body.close .window {
+    overflow: hidden; border-radius: 16px;
+    background: #c99e52 url(wallpaper.jpg) repeat;
+    background-size: 340px 340px;
+  }
+  /* soft room shading on the wallpaper so it reads as a wall, not a print */
+  body.close .window::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(60,35,10,.18), rgba(60,35,10,0) 30%),
+                radial-gradient(130% 110% at 50% -10%, rgba(255,245,220,.10), rgba(60,35,10,.16));
+  }
+  body.close .hang { z-index: 1; }
+  body.close canvas {
+    border-radius: 0;
+    /* dense, low contact shadow — a heavy carpet sits close to the wall */
+    box-shadow:
+      0 3px 4px rgba(30, 15, 5, .62),
+      0 8px 12px -4px rgba(30, 15, 5, .45),
+      0 18px 26px -14px rgba(30, 15, 5, .30);
+  }
+  canvas {
+    display: block; touch-action: none; outline: none;
+    cursor: none;
+    opacity: 0; transition: opacity .9s ease;
+    border-radius: 2px;
+    box-shadow:
+      0 2px 3px rgba(40,25,10,.35),
+      0 14px 34px -8px rgba(40,25,10,.45),
+      0 40px 80px -20px rgba(40,25,10,.35);
+  }
+  body.ready canvas { opacity: 1; }
+
+  /* drawn hand with pointing finger (mouse only) */
+  .hand {
+    position: fixed; left: 0; top: 0; width: 76px; height: auto;
+    pointer-events: none; z-index: 5; display: none;
+    filter: drop-shadow(0 10px 14px rgba(30,15,5,.45));
+    will-change: transform;
+  }
+  .hand.on { display: block; }
+
+  /* glass pane over the carpet — carpet and hand live behind it */
+  .glass {
+    position: absolute; pointer-events: none; z-index: 6; display: none;
+    border-radius: 16px;
+    background:
+      radial-gradient(60% 42% at 16% -4%, rgba(255,255,255,.16), rgba(255,255,255,0) 62%),
+      linear-gradient(115deg, rgba(255,255,255,0) 28%, rgba(255,255,255,.20) 38%, rgba(255,255,255,.05) 47%, rgba(255,255,255,0) 54%),
+      linear-gradient(115deg, rgba(255,255,255,0) 60%, rgba(255,255,255,.13) 67%, rgba(255,255,255,0) 74%),
+      linear-gradient(180deg, rgba(215,232,255,.07), rgba(215,232,255,.02));
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.38),
+      inset 0 -1px 0 rgba(255,255,255,.14),
+      inset 0 0 54px rgba(255,255,255,.10);
+  }
+  body.close.glass-on .glass { display: block; }
+
+  /* falling snow, in front of the window */
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 7; }
+  body:not(.snow-on) .snow { display: none; }
+
+  /* string of fairy lights along the top */
+  .garland {
+    position: fixed; left: 0; right: 0; top: 0; height: 58px;
+    pointer-events: none; z-index: 4; background-repeat: repeat-x;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='58'%3E%3Cpath d='M0 6 Q57 24 115 8 Q172 26 230 6' fill='none' stroke='%231f332a' stroke-width='2'/%3E%3Cg%3E%3Crect x='17.5' y='9' width='5' height='5' rx='1' fill='%231f332a'/%3E%3Cellipse cx='20' cy='24' rx='9' ry='11' fill='%23D96A5F' opacity='.25'/%3E%3Cellipse cx='20' cy='24' rx='5' ry='7' fill='%23D96A5F'/%3E%3Crect x='55.5' y='15' width='5' height='5' rx='1' fill='%231f332a'/%3E%3Cellipse cx='58' cy='30' rx='9' ry='11' fill='%23E9C46A' opacity='.25'/%3E%3Cellipse cx='58' cy='30' rx='5' ry='7' fill='%23E9C46A'/%3E%3Crect x='97.5' y='9' width='5' height='5' rx='1' fill='%231f332a'/%3E%3Cellipse cx='100' cy='24' rx='9' ry='11' fill='%238FBF8F' opacity='.25'/%3E%3Cellipse cx='100' cy='24' rx='5' ry='7' fill='%238FBF8F'/%3E%3Crect x='137.5' y='12' width='5' height='5' rx='1' fill='%231f332a'/%3E%3Cellipse cx='140' cy='27' rx='9' ry='11' fill='%23F3ECDD' opacity='.25'/%3E%3Cellipse cx='140' cy='27' rx='5' ry='7' fill='%23F3ECDD'/%3E%3Crect x='182.5' y='16' width='5' height='5' rx='1' fill='%231f332a'/%3E%3Cellipse cx='185' cy='31' rx='9' ry='11' fill='%23D96A5F' opacity='.25'/%3E%3Cellipse cx='185' cy='31' rx='5' ry='7' fill='%23D96A5F'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--gutter); }
+  .fallback[hidden] { display: none; }
+  .fallback img { max-width: min(90vw, 900px); box-shadow: 0 20px 60px -10px rgba(40,25,10,.5); }
+
+  /* ── type ── */
+  .kicker { font: 500 10.5px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .masthead { position: fixed; top: calc(var(--gutter) + 22px); left: var(--gutter); pointer-events: none; z-index: 2; }
+  .masthead h1 { font: italic 400 clamp(38px, 4.6vw, 72px)/.9 var(--serif); letter-spacing: -.02em; margin: 12px 0 12px; }
+  .caption { font: 400 14.5px/1.5 var(--serif); color: var(--muted); margin: 0; max-width: 300px; }
+
+  .readouts { position: fixed; left: var(--gutter); bottom: var(--gutter); max-width: 430px; z-index: 2; }
+  .hint { font: italic 15px/1.45 var(--serif); margin: 0 0 14px; color: var(--ink); }
+  .hint .en { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .btn {
+    border: 1px solid var(--line-strong); background: rgba(243,236,221,.12); backdrop-filter: blur(3px);
+    padding: 9px 16px; cursor: pointer; font-size: 12.5px; letter-spacing: .01em;
+  }
+  .btn:hover:not(:disabled) { background: var(--ink); color: #2C4639; border-color: var(--ink); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+  /* floating telegram button */
+  .tg {
+    position: fixed; right: var(--gutter); top: calc(var(--gutter) + 22px); z-index: 3;
+    display: inline-flex; align-items: center; gap: 9px;
+    background: #fff; color: #1c1b19; text-decoration: none;
+    border-radius: 999px; padding: 11px 20px 11px 14px;
+    font: 500 13px/1 var(--sans); letter-spacing: .01em;
+    box-shadow: 0 1px 2px rgba(28,27,25,.10), 0 8px 24px -6px rgba(28,27,25,.22);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .tg:hover { transform: translateY(-2px); box-shadow: 0 2px 3px rgba(28,27,25,.10), 0 14px 30px -6px rgba(28,27,25,.28); }
+  .tg svg { width: 20px; height: 20px; flex: none; }
+  .tg:focus-visible { outline: 2px solid var(--tg); outline-offset: 2px; }
+
+  @media (max-width: 720px) {
+    .masthead h1 { font-size: 38px; }
+    .caption { display: none; }
+    .readouts { max-width: 60vw; }
+    .hint { font-size: 13px; }
+    .tg { padding: 10px 16px 10px 12px; font-size: 12px; }
+  }
+</style>
+</head>
+<body class="glass-on snow-on">
+
+<div class="garland" aria-hidden="true"></div>
+<div class="stage">
+  <div class="frame" id="frame">
+    <div class="window" id="window">
+      <div class="hang" id="hang">
+        <canvas id="c" aria-label="Інтерактивний килим: проведіть пальцем, щоб залишити слід на ворсі"></canvas>
+      </div>
+    </div>
+  </div>
+  <svg class="hand" id="hand" viewBox="0 0 140 190" aria-hidden="true">
+    <g transform="rotate(5 44 8)">
+      <!-- back of a right hand, index finger pointing up; fingertip at (44,8) -->
+      <path fill="#eed9b8" stroke="#53351f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"
+        d="M36 70
+           L37 20
+           Q37.5 7 44.5 7
+           Q52 7 52 20
+           L52 60
+           Q55 51 63 50
+           Q73 49 75 58
+           Q80 51 89 53
+           Q97 55 96 64
+           Q102 60 108 65
+           Q114 70 111 78
+           Q117 86 115 102
+           Q113 126 97 138
+           Q91 144 90 152
+           L90 190
+           L50 190
+           L50 152
+           Q49 142 41 134
+           Q26 122 24 100
+           Q23 82 30 75
+           Q33 71 36 70 Z"/>
+      <!-- thumb pressed against the side of the fist -->
+      <path fill="#eed9b8" stroke="#53351f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"
+        d="M31 76 Q20 86 20 100 Q20 113 31 117 Q40 120 45 113 Q48 108 44 102 Q36 92 35 82 Q34 77 31 76 Z"/>
+      <!-- creases of the curled fingers -->
+      <g fill="none" stroke="#53351f" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+        <path d="M52 60 Q55 68 52 76"/>
+        <path d="M75 58 Q78 66 74 74"/>
+        <path d="M96 64 Q99 71 95 79"/>
+        <path d="M64 52 Q66 60 63 68" opacity=".5"/>
+        <path d="M86 56 Q88 63 85 71" opacity=".5"/>
+      </g>
+      <!-- index fingernail -->
+      <path fill="#f7ead2" stroke="#53351f" stroke-width="2"
+        d="M40 13 Q44.5 9.5 49 13 Q49 20 44.5 21.5 Q40 20 40 13 Z"/>
+      <!-- wrist crease -->
+      <path fill="none" stroke="#53351f" stroke-width="2.2" stroke-linecap="round" opacity=".55"
+        d="M53 156 Q70 162 88 156"/>
+    </g>
+  </svg>
+  <div class="glass" id="glass" aria-hidden="true"></div>
+  <div class="fallback" id="fallback" hidden>
+    <img src="carpet.jpg" alt="Радянський настінний килим">
+  </div>
+</div>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+<header class="masthead">
+  <div class="kicker">Побутовий артефакт · 1992</div>
+  <h1>Килим</h1>
+  <p class="caption">Він висів над диваном у кожної бабусі. Візерунок, який роздивлялись замість стелі.</p>
+</header>
+
+<div class="readouts">
+  <p class="hint">
+    Проведіть пальцем по ворсу — він запам'ятає.
+    <span class="en">Run your finger through the pile — it remembers.</span>
+  </p>
+  <button class="btn" id="smooth" type="button">Розгладити долонею</button>
+</div>
+
+<a class="tg" id="tg" href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="12" fill="#2AABEE"/>
+    <path d="M5.1 11.9l12.1-4.8c.56-.2 1.05.14.87.98l-2.06 9.72c-.15.69-.56.86-1.14.53l-3.14-2.32-1.52 1.46c-.17.17-.31.31-.63.31l.22-3.19 5.82-5.26c.25-.22-.06-.35-.39-.13l-7.19 4.53-3.1-.97c-.67-.21-.68-.67.14-.98z" fill="#fff"/>
+  </svg>
+  <span id="tgLabel">TG для дизайнерів</span>
+</a>
+
+<script>
+(() => {
+'use strict';
+
+const canvas = document.getElementById('c');
+const hang = document.getElementById('hang');
+const gl = canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: false });
+const fallback = document.getElementById('fallback');
+if (!gl) { fallback.hidden = false; hang.style.display = 'none'; document.body.classList.add('ready'); return; }
+
+/* ── geometry: carpet is 4:3, fit into viewport ── */
+const ASPECT = 4 / 3;
+const CLOSE = !new URLSearchParams(location.search).has('wall');
+if (CLOSE) document.body.classList.add('close');
+const FRAME_PAD = 14;   // white frame border
+const ZOOM = 1.75;      // how much closer the carpet hangs in close-up mode
+function fitRect() {
+  const vw = innerWidth, vh = innerHeight;
+  const narrow = vw < 720;
+  let x0, x1, y0, y1;
+  const m = document.querySelector('.masthead').getBoundingClientRect();
+  if (narrow) {
+    x0 = 10; x1 = vw - 10;
+    y0 = m.bottom + 22; y1 = vh - 140;
+  } else {
+    const pad = Math.min(vw, vh) * 0.045;
+    x0 = m.right + Math.max(26, vw * 0.025);
+    x1 = vw - pad;
+    y0 = pad; y1 = vh - pad;
+  }
+  let w = x1 - x0, h = y1 - y0;
+  if (w / h > ASPECT) w = h * ASPECT; else h = w / ASPECT;
+  const left = x0 + (x1 - x0 - w) / 2;
+  const top = y0 + (y1 - y0 - h) / 2;
+  return { w: Math.round(w), h: Math.round(h), left: Math.round(left), top: Math.round(top) };
+}
+
+/* ── shaders ── */
+const VS = `
+attribute vec2 aPos;
+varying vec2 vUv;
+void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+
+// paint / relax pass over the flow map (RG = pile lean, 0.5 = neutral)
+const PAINT_FS = `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uPrev;
+uniform vec2 uTexel;
+uniform vec2 uA;        // stroke segment start (uv)
+uniform vec2 uB;        // stroke segment end (uv)
+uniform vec2 uDir;      // stroke direction (unit)
+uniform float uRadius;  // brush radius in uv (x-normalised)
+uniform float uAmount;  // how hard the pile is pushed 0..1
+uniform float uRelax;   // 0 = keep, >0 = decay toward neutral
+uniform float uAspect;
+
+vec2 flowAt(vec2 uv) { return texture2D(uPrev, uv).rg * 2.0 - 1.0; }
+
+void main() {
+  vec2 f = flowAt(vUv);
+
+  if (uRelax > 0.0) {
+    vec2 n = flowAt(vUv + vec2(uTexel.x, 0.0)) + flowAt(vUv - vec2(uTexel.x, 0.0))
+           + flowAt(vUv + vec2(0.0, uTexel.y)) + flowAt(vUv - vec2(0.0, uTexel.y));
+    f = mix(f, n * 0.25, clamp(uRelax * 4.0, 0.0, 0.4)); // blur spreads the pile
+    f *= (1.0 - uRelax);                                 // and it settles back
+    if (length(f) < 0.003) f = vec2(0.0);
+  }
+
+  if (uAmount > 0.0) {
+    vec2 p = vec2(vUv.x * uAspect, vUv.y);
+    vec2 a = vec2(uA.x * uAspect, uA.y);
+    vec2 b = vec2(uB.x * uAspect, uB.y);
+    vec2 ab = b - a;
+    float t = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-6), 0.0, 1.0);
+    float d = length(p - (a + ab * t));
+    float w = exp(-(d * d) / (uRadius * uRadius)) * uAmount;
+    f = mix(f, uDir * 0.85, clamp(w, 0.0, 1.0));
+  }
+
+  gl_FragColor = vec4(f * 0.5 + 0.5, 0.0, 1.0);
+}`;
+
+// final carpet render
+const RENDER_FS = `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uCarpet;
+uniform sampler2D uFlow;
+uniform vec2 uRes;       // canvas px
+uniform vec2 uFlowTexel;
+uniform float uTime;
+uniform float uTrace;    // light/dark swing of a stroke
+uniform float uFiberAmp; // fibre relief strength
+uniform float uGlint;    // silky tip highlights
+
+float hash(vec2 p) {
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+float vnoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = hash(i), b = hash(i + vec2(1.0, 0.0));
+  float c = hash(i + vec2(0.0, 1.0)), d = hash(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+float flowMag(vec2 uv) { return length(texture2D(uFlow, uv).rg * 2.0 - 1.0); }
+
+// layered wool fibres: clumps -> strands -> fine hairs, warped into waves
+float fiberField(vec2 p, vec2 dir) {
+  vec2 perp = vec2(-dir.y, dir.x);
+  float ac = dot(p, perp), al = dot(p, dir);
+  float f1 = vnoise(vec2(ac * 0.40, al * 0.030));
+  float f2 = vnoise(vec2(ac * 1.05 + f1 * 2.4, al * 0.075));
+  float f3 = vnoise(vec2(ac * 2.60 + f2 * 3.0, al * 0.16));
+  return f1 * 0.36 + f2 * 0.38 + f3 * 0.26;
+}
+
+void main() {
+  vec2 flow = texture2D(uFlow, vUv).rg * 2.0 - 1.0;
+  float m = clamp(length(flow), 0.0, 1.2);
+
+  // pile at rest leans slightly down-right — the grain of the carpet
+  vec2 nap = flow + vec2(0.055, -0.055);
+  vec2 dir = normalize(nap + vec2(1e-5));
+
+  // the carpet is far too heavy to deform: the weave never moves,
+  // only the light on the pile changes
+  vec3 base = texture2D(uCarpet, vUv).rgb;
+
+  // wool fibres in carpet space (they grow with the close-up zoom),
+  // lit as relief: each strand gets its own light and shadow side
+  vec2 px = vUv * vec2(2000.0, 1500.0);
+  vec2 perp = vec2(-dir.y, dir.x);
+  float h0 = fiberField(px, dir);
+  float hA = fiberField(px + perp * 1.7, dir);
+  float hB = fiberField(px + dir * 5.0, dir);
+  float relief = (h0 - hA) * 2.1 + (h0 - hB) * 0.6;
+  float fiberAmp = (0.35 + 1.1 * min(m, 1.0)) * uFiberAmp;
+  float grain = (h0 - 0.5) * 0.06 + relief * 0.22 * fiberAmp;
+
+  // fine wool speckle
+  float speck = (hash(floor(px * 0.75)) - 0.5) * 0.045;
+
+  // silky tips of moved fibres catch the light
+  float glint = smoothstep(0.72, 0.95, h0 + relief * 0.8) * min(m, 1.0) * 0.28 * uGlint;
+
+  // flattened pile shows the lighter sides of the fibres
+  float aRest = dot(dir, vec2(0.7071, -0.7071));
+  base = mix(base, base * 0.75 + vec3(0.23, 0.21, 0.18), min(m, 1.0) * max(aRest, 0.0) * 0.22);
+
+  // velvet rule along the grain axis (down-right):
+  // stroked down or right the pile lies flat and lightens with a silky sheen,
+  // stroked up or left it stands against the grain and reads a touch darker.
+  // stroking the same spot the opposite way levels it out again
+  float a = dot(dir, vec2(0.7071, -0.7071));
+  float lum = 1.0 + min(m, 1.0) * uTrace * a;
+
+  // faint parting of the pile at the stroke borders
+  vec2 L = normalize(vec2(-0.22, -0.97));
+  float mR = flowMag(vUv + vec2(uFlowTexel.x, 0.0));
+  float mL = flowMag(vUv - vec2(uFlowTexel.x, 0.0));
+  float mU = flowMag(vUv + vec2(0.0, uFlowTexel.y));
+  float mD = flowMag(vUv - vec2(0.0, uFlowTexel.y));
+  lum += ((mL - mR) * L.x + (mD - mU) * L.y) * 0.55;
+
+  vec3 col = base * lum + grain + speck + glint * vec3(1.05, 0.95, 0.80);
+
+  // hanging carpet: soft top light, heavier bottom, corner falloff
+  col *= 0.94 + 0.09 * vUv.y;
+  float vig = smoothstep(0.0, 0.10, vUv.x) * smoothstep(1.0, 0.90, vUv.x)
+            * smoothstep(0.0, 0.08, vUv.y) * smoothstep(1.0, 0.92, vUv.y);
+  col *= 0.86 + 0.14 * vig;
+
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+function compile(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || 'shader');
+  return s;
+}
+function program(fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+  gl.bindAttribLocation(p, 0, 'aPos');
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link');
+  return p;
+}
+
+let progPaint, progRender;
+try { progPaint = program(PAINT_FS); progRender = program(RENDER_FS); }
+catch (e) { fallback.hidden = false; hang.style.display = 'none'; document.body.classList.add('ready'); return; }
+
+const quad = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);
+gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+/* ── flow map ping-pong ── */
+const FW = 768, FH = 576;
+function makeTarget() {
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const neutral = new Uint8Array(FW * FH * 4);
+  for (let i = 0; i < neutral.length; i += 4) { neutral[i] = 127; neutral[i+1] = 127; neutral[i+2] = 0; neutral[i+3] = 255; }
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, FW, FH, 0, gl.RGBA, gl.UNSIGNED_BYTE, neutral);
+  const fb = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  return { tex, fb };
+}
+let src = makeTarget(), dst = makeTarget();
+
+/* ── carpet texture ── */
+const carpetTex = gl.createTexture();
+let texReady = false;
+const img = new Image();
+img.onload = () => {
+  gl.bindTexture(gl.TEXTURE_2D, carpetTex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  texReady = true;
+  document.body.classList.add('ready');
+  requestRender();
+};
+img.src = 'carpet.jpg';
+
+/* ── uniforms ── */
+const U = (p, n) => gl.getUniformLocation(p, n);
+const uP = {
+  prev: U(progPaint, 'uPrev'), texel: U(progPaint, 'uTexel'),
+  a: U(progPaint, 'uA'), b: U(progPaint, 'uB'), dir: U(progPaint, 'uDir'),
+  radius: U(progPaint, 'uRadius'), amount: U(progPaint, 'uAmount'),
+  relax: U(progPaint, 'uRelax'), aspect: U(progPaint, 'uAspect'),
+};
+const uR = {
+  carpet: U(progRender, 'uCarpet'), flow: U(progRender, 'uFlow'),
+  res: U(progRender, 'uRes'), flowTexel: U(progRender, 'uFlowTexel'), time: U(progRender, 'uTime'),
+  trace: U(progRender, 'uTrace'), fiberAmp: U(progRender, 'uFiberAmp'), glint: U(progRender, 'uGlint'),
+};
+
+/* ── feel of the pile, adjustable via ?tune ── */
+const TUNE = { trace: 0.19, fiber: 0, glint: 0, finger: 0.004, settle: 5.5 };
+
+/* ── sizing ── */
+let W = 0, H = 0, dpr = 1;
+const frameEl = document.getElementById('frame');
+const glassEl = document.getElementById('glass');
+function resize() {
+  const { w, h, left, top } = fitRect();
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  frameEl.style.left = left + 'px';
+  frameEl.style.top = top + 'px';
+  frameEl.style.width = w + 'px';
+  frameEl.style.height = h + 'px';
+  // the glass pane sits in the frame opening, above the carpet and the hand
+  const gp = CLOSE ? FRAME_PAD : 0;
+  glassEl.style.left = (left + gp) + 'px';
+  glassEl.style.top = (top + gp) + 'px';
+  glassEl.style.width = (w - gp * 2) + 'px';
+  glassEl.style.height = (h - gp * 2) + 'px';
+  let cw = w, ch = h, hx = 0, hy = 0;
+  if (CLOSE) {
+    // oversized carpet, its lower part hanging inside the frame window
+    const ww = w - FRAME_PAD * 2, wh = h - FRAME_PAD * 2;
+    cw = Math.round(ww * ZOOM);
+    ch = Math.round(cw / ASPECT);
+    hx = Math.round((ww - cw) / 2);
+    hy = Math.round(wh - ch - Math.max(14, wh * 0.045)); // carpet bottom just above the frame edge
+  }
+  hang.style.left = hx + 'px';
+  hang.style.top = hy + 'px';
+  canvas.style.width = cw + 'px';
+  canvas.style.height = ch + 'px';
+  canvas.width = Math.round(cw * dpr);
+  canvas.height = Math.round(ch * dpr);
+  W = canvas.width; H = canvas.height;
+  requestRender();
+}
+addEventListener('resize', resize);
+
+/* ── simulation steps ── */
+function paintPass(opts) {
+  gl.useProgram(progPaint);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fb);
+  gl.viewport(0, 0, FW, FH);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, src.tex);
+  gl.uniform1i(uP.prev, 0);
+  gl.uniform2f(uP.texel, 1 / FW, 1 / FH);
+  gl.uniform2f(uP.a, opts.ax, opts.ay);
+  gl.uniform2f(uP.b, opts.bx, opts.by);
+  gl.uniform2f(uP.dir, opts.dx, opts.dy);
+  gl.uniform1f(uP.radius, opts.radius);
+  gl.uniform1f(uP.amount, opts.amount);
+  gl.uniform1f(uP.relax, opts.relax);
+  gl.uniform1f(uP.aspect, ASPECT);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  const t = src; src = dst; dst = t;
+}
+
+function draw() {
+  gl.useProgram(progRender);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, W, H);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, carpetTex);
+  gl.uniform1i(uR.carpet, 0);
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, src.tex);
+  gl.uniform1i(uR.flow, 1);
+  gl.uniform2f(uR.res, W, H);
+  gl.uniform2f(uR.flowTexel, 1 / FW, 1 / FH);
+  gl.uniform1f(uR.time, performance.now() / 1000);
+  gl.uniform1f(uR.trace, TUNE.trace);
+  gl.uniform1f(uR.fiberAmp, TUNE.fiber);
+  gl.uniform1f(uR.glint, TUNE.glint);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+/* ── render loop (on demand) ── */
+let raf = 0, smoothing = 0, settleFrom = 0, settleUntil = 0;
+function requestRender() { if (!raf) raf = requestAnimationFrame(frame); }
+function frame() {
+  raf = 0;
+  if (!texReady) return;
+  if (smoothing > 0) {
+    smoothing--;
+    paintPass({ ax: 0, ay: 0, bx: 0, by: 0, dx: 0, dy: 0, radius: 0.01, amount: 0, relax: 0.10 });
+    requestRender();
+  } else if (performance.now() < settleUntil) {
+    // after a short hold the pile very slowly stands back up over ~5 seconds
+    if (performance.now() > settleFrom) {
+      paintPass({ ax: 0, ay: 0, bx: 0, by: 0, dx: 0, dy: 0, radius: 0.01, amount: 0, relax: 0.0085 * (5.5 / TUNE.settle) });
+    }
+    requestRender();
+  }
+  draw();
+}
+
+/* ── drawn hand follows the mouse, fingertip = pointer ── */
+const hand = document.getElementById('hand');
+const TIP = { x: 44 / 140, y: 8 / 190 };   // fingertip position inside the svg viewBox
+let pressed = false;
+function moveHand(e) {
+  if (e.pointerType !== 'mouse') return;
+  const w = hand.getBoundingClientRect().width || 76;
+  const h = w * (190 / 140);
+  const s = pressed ? 0.96 : 1;
+  hand.style.transformOrigin = `${TIP.x * 100}% ${TIP.y * 100}%`;
+  hand.style.transform = `translate(${e.clientX - w * TIP.x}px, ${e.clientY - h * TIP.y}px) scale(${s})`;
+  hand.classList.add('on');
+}
+canvas.addEventListener('pointerenter', moveHand);
+canvas.addEventListener('pointerleave', () => hand.classList.remove('on'));
+
+/* ── pointer → pile ── */
+let last = null;
+function uvFromEvent(e) {
+  const r = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - r.left) / r.width,
+    y: 1 - (e.clientY - r.top) / r.height,
+    t: e.timeStamp,
+  };
+}
+function stroke(a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const distUv = Math.hypot(dx * ASPECT, dy);
+  if (distUv < 0.0005) return;
+  const inv = 1 / distUv;
+  const dt = Math.max(b.t - a.t, 1);
+  const speed = distUv / dt * 1000;            // uv/sec
+  const amount = Math.min(1, 0.5 + speed * 0.7);
+  paintPass({
+    ax: a.x, ay: a.y, bx: b.x, by: b.y,
+    dx: dx * ASPECT * inv, dy: dy * inv,
+    radius: TUNE.finger, amount, relax: 0,
+  });
+  settleFrom = performance.now() + 1500;
+  settleUntil = settleFrom + TUNE.settle * 1000;
+  requestRender();
+}
+canvas.addEventListener('pointerdown', (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  last = uvFromEvent(e);
+  pressed = true;
+  moveHand(e);
+});
+canvas.addEventListener('pointermove', (e) => {
+  moveHand(e);
+  const now = uvFromEvent(e);
+  // the pile moves only under a pressed finger
+  const active = (e.buttons & 1) === 1;
+  if (active && last) {
+    const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    let prev = last;
+    for (const ce of events) {
+      const p = uvFromEvent(ce);
+      stroke(prev, p);
+      prev = p;
+    }
+    last = prev;
+  } else {
+    last = now;
+  }
+});
+canvas.addEventListener('pointerup', (e) => { last = null; pressed = false; moveHand(e); });
+canvas.addEventListener('pointerleave', () => { last = null; pressed = false; });
+
+/* ── smooth button ── */
+document.getElementById('smooth').addEventListener('click', () => {
+  smoothing = 110;
+  requestRender();
+});
+
+/* ── falling snow in front of the window ── */
+const snowCv = document.getElementById('snow');
+const sctx = snowCv.getContext('2d');
+let flakes = [], snowRaf = 0, snowLastT = 0;
+function newFlake(anyY) {
+  return {
+    x: Math.random() * innerWidth,
+    y: anyY ? Math.random() * innerHeight : -8,
+    r: 1 + Math.random() * 2.2,
+    s: 18 + Math.random() * 42,
+    ph: Math.random() * 6.28,
+    o: 0.35 + Math.random() * 0.5,
+  };
+}
+function snowResize() {
+  snowCv.width = innerWidth;
+  snowCv.height = innerHeight;
+  const n = Math.min(150, Math.round(innerWidth / 11));
+  while (flakes.length < n) flakes.push(newFlake(true));
+  flakes.length = n;
+}
+function snowFrame(t) {
+  snowRaf = 0;
+  if (!document.body.classList.contains('snow-on')) {
+    sctx.clearRect(0, 0, snowCv.width, snowCv.height);
+    return;
+  }
+  const dt = Math.min((t - snowLastT) / 1000, 0.05);
+  snowLastT = t;
+  sctx.clearRect(0, 0, snowCv.width, snowCv.height);
+  sctx.fillStyle = '#fff';
+  for (const f of flakes) {
+    f.y += f.s * dt;
+    f.ph += dt * 0.9;
+    f.x += Math.sin(f.ph) * 12 * dt;
+    if (f.y > innerHeight + 8) Object.assign(f, newFlake(false));
+    sctx.globalAlpha = f.o;
+    sctx.beginPath();
+    sctx.arc(f.x, f.y, f.r, 0, 6.2832);
+    sctx.fill();
+  }
+  sctx.globalAlpha = 1;
+  snowRaf = requestAnimationFrame(snowFrame);
+}
+function startSnow() {
+  snowResize();
+  if (!snowRaf) { snowLastT = performance.now(); snowRaf = requestAnimationFrame(snowFrame); }
+}
+addEventListener('resize', snowResize);
+if (document.body.classList.contains('snow-on')) startSnow();
+
+/* ── settings: floating button that unfolds snow/glass toggles and the pile sliders ── */
+{
+  const defs = [
+    ['trace',  'Слід (світло/тінь)', 0,     0.8,  0.01],
+    ['fiber',  'Рельєф ворсу',       0,     3,    0.05],
+    ['glint',  'Відблиски',          0,     3,    0.05],
+    ['finger', 'Палець',             0.002, 0.03, 0.001],
+    ['settle', 'Осідання, с',        1,     20,   0.5],
+  ];
+  const p = document.createElement('div');
+  p.style.cssText = 'position:fixed;right:var(--gutter);bottom:calc(var(--gutter) + 58px);z-index:9;' +
+    'background:#fff;color:#1c1b19;border-radius:16px;padding:14px 16px;' +
+    'box-shadow:0 2px 3px rgba(0,0,0,.14),0 14px 34px -8px rgba(0,0,0,.38);' +
+    'font:11px/1.4 var(--mono);width:208px;display:none';
+  p.innerHTML =
+    '<b style="font:600 11px var(--sans);letter-spacing:.08em">НАЛАШТУВАННЯ</b>' +
+    `<label style="display:flex;align-items:center;gap:7px;margin-top:10px;cursor:pointer">
+       <input id="t_glass" type="checkbox" checked style="margin:0"> Скло поверх килима
+     </label>
+     <label style="display:flex;align-items:center;gap:7px;margin-top:7px;cursor:pointer">
+       <input id="t_snow" type="checkbox" checked style="margin:0"> Сніг
+     </label>
+     <div style="border-top:1px solid rgba(28,27,25,.14);margin:12px 0 2px"></div>` +
+    defs.map(([k, label, min, max, step]) =>
+    `<label style="display:block;margin-top:8px">${label}: <output id="o_${k}">${TUNE[k]}</output>
+     <input id="s_${k}" type="range" min="${min}" max="${max}" step="${step}" value="${TUNE[k]}" style="width:100%">
+    </label>`).join('');
+  document.body.appendChild(p);
+  p.querySelector('#t_glass').addEventListener('change', (e) => {
+    document.body.classList.toggle('glass-on', e.target.checked);
+  });
+  p.querySelector('#t_snow').addEventListener('change', (e) => {
+    document.body.classList.toggle('snow-on', e.target.checked);
+    if (e.target.checked) startSnow();
+  });
+  defs.forEach(([k]) => {
+    p.querySelector('#s_' + k).addEventListener('input', (e) => {
+      TUNE[k] = parseFloat(e.target.value);
+      p.querySelector('#o_' + k).textContent = TUNE[k];
+      requestRender();
+    });
+  });
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', 'Налаштування');
+  b.style.cssText = 'position:fixed;right:var(--gutter);bottom:var(--gutter);z-index:9;width:44px;height:44px;' +
+    'border:none;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center;' +
+    'box-shadow:0 1px 2px rgba(28,27,25,.10),0 8px 24px -6px rgba(28,27,25,.22)';
+  b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1b19" stroke-width="1.8" stroke-linecap="round">' +
+    '<path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h13M21 17h-1"/>' +
+    '<circle cx="16" cy="7" r="2.2" fill="#fff"/><circle cx="9" cy="12" r="2.2" fill="#fff"/><circle cx="19" cy="17" r="2.2" fill="#fff"/></svg>';
+  b.addEventListener('click', () => {
+    p.style.display = p.style.display === 'none' ? 'block' : 'none';
+  });
+  document.body.appendChild(b);
+  if (new URLSearchParams(location.search).has('tune')) p.style.display = 'block';
+}
+
+/* ── telegram button language (site-wide setting) ── */
+try {
+  if (localStorage.getItem('shain.lang') === 'en') {
+    document.getElementById('tgLabel').textContent = 'TG for designers';
+  }
+} catch {}
+
+resize();
+})();
+</script>
+</body>
+</html>

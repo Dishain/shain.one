@@ -6,6 +6,9 @@
 
 <title>Килим</title>
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <style>
   :root {
     --bg: #2C4639;
@@ -159,7 +162,7 @@
   }
 </style>
 </head>
-<body class="glass-on snow-on">
+<body class="snow-on">
 
 <div class="garland" aria-hidden="true"></div>
 <div class="stage">
@@ -276,7 +279,9 @@ function fitRect() {
   let w = x1 - x0, h = y1 - y0;
   if (w / h > ASPECT) w = h * ASPECT; else h = w / ASPECT;
   const left = x0 + (x1 - x0 - w) / 2;
-  const top = y0 + (y1 - y0 - h) / 2;
+  let top = y0 + (y1 - y0 - h) / 2;
+  // the frame hangs a touch lower than dead centre
+  top = Math.max(top, Math.min(top + 26, y1 - h));
   return { w: Math.round(w), h: Math.round(h), left: Math.round(left), top: Math.round(top) };
 }
 
@@ -515,6 +520,9 @@ function resize() {
   frameEl.style.top = top + 'px';
   frameEl.style.width = w + 'px';
   frameEl.style.height = h + 'px';
+  // snow falls around the frame, never in front of it, and piles up on its top edge
+  frameRect = { x0: left, x1: left + w, y: top };
+  capBins = null;
   // the glass pane sits in the frame opening, above the carpet and the hand
   const gp = CLOSE ? FRAME_PAD : 0;
   glassEl.style.left = (left + gp) + 'px';
@@ -676,10 +684,23 @@ document.getElementById('smooth').addEventListener('click', () => {
   requestRender();
 });
 
-/* ── falling snow in front of the window ── */
+/* ── falling snow: around the frame, piling up a little on its top edge ── */
 const snowCv = document.getElementById('snow');
 const sctx = snowCv.getContext('2d');
 let flakes = [], snowRaf = 0, snowLastT = 0;
+let frameRect = null;        // set in resize()
+let capBins = null;          // snow heights along the frame's top edge
+const CAP_INSET = 24, CAP_BIN = 6, CAP_MAX = 9;
+function seedCap() {
+  const n = Math.max(1, Math.round((frameRect.x1 - frameRect.x0 - CAP_INSET * 2) / CAP_BIN));
+  capBins = new Float32Array(n);
+  for (let i = 0; i < n; i++) capBins[i] = 1.5 + Math.random() * 1.5;
+}
+function capIndex(x) {
+  if (!capBins || !frameRect) return -1;
+  const i = Math.floor((x - frameRect.x0 - CAP_INSET) / CAP_BIN);
+  return (i >= 0 && i < capBins.length) ? i : -1;
+}
 function newFlake(anyY) {
   return {
     x: Math.random() * innerWidth,
@@ -706,15 +727,42 @@ function snowFrame(t) {
   const dt = Math.min((t - snowLastT) / 1000, 0.05);
   snowLastT = t;
   sctx.clearRect(0, 0, snowCv.width, snowCv.height);
+  if (frameRect && !capBins) seedCap();
   sctx.fillStyle = '#fff';
   for (const f of flakes) {
     f.y += f.s * dt;
     f.ph += dt * 0.9;
     f.x += Math.sin(f.ph) * 12 * dt;
     if (f.y > innerHeight + 8) Object.assign(f, newFlake(false));
-    sctx.globalAlpha = f.o;
+    let hidden = false;
+    if (frameRect && f.x > frameRect.x0 && f.x < frameRect.x1) {
+      const bi = capIndex(f.x);
+      if (bi >= 0 && f.y + f.r >= frameRect.y - capBins[bi]) {
+        // lands on the snow cap on top of the frame
+        capBins[bi] = Math.min(CAP_MAX, capBins[bi] + 0.5);
+        Object.assign(f, newFlake(false));
+      } else if (f.y > frameRect.y) {
+        hidden = true; // behind the frame — never in front of the carpet
+      }
+    }
+    if (!hidden) {
+      sctx.globalAlpha = f.o;
+      sctx.beginPath();
+      sctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      sctx.fill();
+    }
+  }
+  // the little snow drift on the frame's top edge
+  if (frameRect && capBins) {
+    const y0 = frameRect.y + 2, xs = frameRect.x0 + CAP_INSET;
+    sctx.globalAlpha = 0.95;
     sctx.beginPath();
-    sctx.arc(f.x, f.y, f.r, 0, 6.2832);
+    sctx.moveTo(xs, y0);
+    for (let i = 0; i < capBins.length; i++) {
+      sctx.lineTo(xs + (i + 0.5) * CAP_BIN, y0 - capBins[i]);
+    }
+    sctx.lineTo(xs + capBins.length * CAP_BIN, y0);
+    sctx.closePath();
     sctx.fill();
   }
   sctx.globalAlpha = 1;
@@ -744,7 +792,7 @@ if (document.body.classList.contains('snow-on')) startSnow();
   p.innerHTML =
     '<b style="font:600 11px var(--sans);letter-spacing:.08em">НАЛАШТУВАННЯ</b>' +
     `<label style="display:flex;align-items:center;gap:7px;margin-top:10px;cursor:pointer">
-       <input id="t_glass" type="checkbox" checked style="margin:0"> Скло поверх килима
+       <input id="t_glass" type="checkbox" style="margin:0"> Скло поверх килима
      </label>
      <label style="display:flex;align-items:center;gap:7px;margin-top:7px;cursor:pointer">
        <input id="t_snow" type="checkbox" checked style="margin:0"> Сніг

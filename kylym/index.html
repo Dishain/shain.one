@@ -154,11 +154,15 @@
   .tg:focus-visible { outline: 2px solid var(--tg); outline-offset: 2px; }
 
   @media (max-width: 720px) {
-    .masthead h1 { font-size: 38px; }
+    .masthead h1 { font-size: 38px; margin-top: 8px; }
     .caption { display: none; }
     .readouts { max-width: 60vw; }
     .hint { font-size: 13px; }
     .tg { padding: 10px 16px 10px 12px; font-size: 12px; }
+    /* the year drops to its own line so the TG button never covers it */
+    .kicker { max-width: calc(100vw - 170px); }
+    .kicker .dot { display: none; }
+    .kicker .yr { display: block; margin-top: 5px; }
   }
 </style>
 </head>
@@ -225,7 +229,7 @@
 <canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
 <header class="masthead">
-  <div class="kicker">Побутовий артефакт · 1992</div>
+  <div class="kicker">Побутовий артефакт<span class="dot"> · </span><span class="yr">1992</span></div>
   <h1>Килим</h1>
   <p class="caption">Він висів над диваном у кожної бабусі. Візерунок, який роздивлялись замість стелі.</p>
 </header>
@@ -269,7 +273,7 @@ function fitRect() {
   const m = document.querySelector('.masthead').getBoundingClientRect();
   if (narrow) {
     x0 = 10; x1 = vw - 10;
-    y0 = m.bottom + 22; y1 = vh - 140;
+    y0 = m.bottom + 18; y1 = vh - 140;
   } else {
     const pad = Math.min(vw, vh) * 0.045;
     x0 = m.right + Math.max(26, vw * 0.025);
@@ -277,6 +281,10 @@ function fitRect() {
     y0 = pad; y1 = vh - pad;
   }
   let w = x1 - x0, h = y1 - y0;
+  if (narrow && CLOSE) {
+    // mobile: a portrait frame takes the whole column, the carpet fills it
+    return { w: Math.round(w), h: Math.round(h), left: Math.round(x0), top: Math.round(y0) };
+  }
   if (w / h > ASPECT) w = h * ASPECT; else h = w / ASPECT;
   const left = x0 + (x1 - x0 - w) / 2;
   let top = y0 + (y1 - y0 - h) / 2;
@@ -533,7 +541,9 @@ function resize() {
   if (CLOSE) {
     // oversized carpet, its lower part hanging inside the frame window
     const ww = w - FRAME_PAD * 2, wh = h - FRAME_PAD * 2;
-    cw = Math.round(ww * ZOOM);
+    // on a narrow screen zoom in harder and make sure the carpet overfills the tall window
+    const zoom = innerWidth < 720 ? 2.2 : ZOOM;
+    cw = Math.round(Math.max(ww * zoom, (wh + 26) * ASPECT));
     ch = Math.round(cw / ASPECT);
     hx = Math.round((ww - cw) / 2);
     hy = Math.round(wh - ch - Math.max(14, wh * 0.045)); // carpet bottom just above the frame edge

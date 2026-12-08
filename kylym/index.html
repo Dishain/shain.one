@@ -187,6 +187,10 @@
     /* fullscreen carpet: text moves into the burger menu */
     body.close .masthead, body.close .readouts { display: none; }
     body.close .burger { display: grid; }
+    /* no wallpaper on phones — if anything ever peeks out, it's the page green */
+    body.close .window { background: var(--bg); }
+    body.close .window::after { display: none; }
+    .menu { max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); overflow: auto; }
     .menu .kicker { max-width: none; }
     .menu .kicker .dot { display: inline; }
     .menu .kicker .yr { display: inline; margin-top: 0; }
@@ -342,6 +346,10 @@ const KL = KL_EN ? {
   burger.setAttribute('aria-label', KL.menuAria);
   burger.addEventListener('click', () => { menu.hidden = !menu.hidden; });
   document.getElementById('smooth2').addEventListener('click', () => { menu.hidden = true; });
+  // a tap anywhere else folds the menu away
+  document.addEventListener('pointerdown', (e) => {
+    if (!menu.hidden && !menu.contains(e.target) && !burger.contains(e.target)) menu.hidden = true;
+  });
 })();
 </script>
 
@@ -645,12 +653,14 @@ function resize() {
   if (CLOSE) {
     // oversized carpet, its lower part hanging inside the frame window
     // on a narrow screen zoom in much harder and make sure the carpet overfills the tall window
-    const zoom = innerWidth < 720 ? 5 : ZOOM;
-    cw = Math.round(Math.max(ww * zoom, (wh + 26) * ASPECT));
+    const narrow = innerWidth < 720;
+    const zoom = narrow ? 5 : ZOOM;
+    cw = Math.round(Math.max(ww * zoom, (wh + (narrow ? 86 : 26)) * ASPECT));
     ch = Math.round(cw / ASPECT);
     hx = Math.round((ww - cw) / 2);
-    // carpet bottom just above the frame edge; on mobile the frame is off-screen, so no gap
-    const gap = innerWidth < 720 ? 0 : Math.max(14, wh * 0.045);
+    // carpet bottom just above the frame edge; on mobile it overshoots both edges,
+    // so viewport-height quirks (Safari toolbars) never expose the wall behind it
+    const gap = narrow ? -30 : Math.max(14, wh * 0.045);
     hy = Math.round(wh - ch - gap);
   }
   // the canvas covers only the visible slice of the carpet; the shader crops into it,
@@ -901,6 +911,8 @@ function startSnow() {
   if (!snowRaf) { snowLastT = performance.now(); snowRaf = requestAnimationFrame(snowFrame); }
 }
 addEventListener('resize', snowResize);
+// phones get a calm carpet by default; the toggle can bring the snow back
+if (innerWidth < 720) document.body.classList.remove('snow-on');
 if (document.body.classList.contains('snow-on')) startSnow();
 
 /* ── settings: floating button that unfolds snow/glass toggles and the pile sliders ── */
@@ -938,7 +950,16 @@ if (document.body.classList.contains('snow-on')) startSnow();
        <button id="b_uk" type="button" style="${KL_EN ? pill : pillOn}">UK</button>
        <button id="b_en" type="button" style="${KL_EN ? pillOn : pill}">EN</button>
      </div>`;
-  document.body.appendChild(p);
+  const narrowUi = innerWidth < 720;
+  if (narrowUi) {
+    // on phones the settings live inside the burger menu, below the smooth button
+    p.style.cssText = 'display:block;margin-top:14px;padding:14px 0 0;border-top:1px solid rgba(28,27,25,.14);' +
+      'font:11px/1.4 var(--mono);color:#1c1b19';
+    document.getElementById('menu').appendChild(p);
+  } else {
+    document.body.appendChild(p);
+  }
+  p.querySelector('#t_snow').checked = document.body.classList.contains('snow-on');
   p.querySelector('#b_uk').addEventListener('click', () => {
     try { localStorage.setItem('shain.lang', 'uk'); } catch {}
     location.href = location.pathname;
@@ -961,20 +982,28 @@ if (document.body.classList.contains('snow-on')) startSnow();
       requestRender();
     });
   });
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.setAttribute('aria-label', KL.settingsAria);
-  b.style.cssText = 'position:fixed;right:var(--gutter);bottom:var(--gutter);z-index:9;width:44px;height:44px;' +
-    'border:none;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center;' +
-    'box-shadow:0 1px 2px rgba(28,27,25,.10),0 8px 24px -6px rgba(28,27,25,.22)';
-  b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1b19" stroke-width="1.8" stroke-linecap="round">' +
-    '<path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h13M21 17h-1"/>' +
-    '<circle cx="16" cy="7" r="2.2" fill="#fff"/><circle cx="9" cy="12" r="2.2" fill="#fff"/><circle cx="19" cy="17" r="2.2" fill="#fff"/></svg>';
-  b.addEventListener('click', () => {
-    p.style.display = p.style.display === 'none' ? 'block' : 'none';
-  });
-  document.body.appendChild(b);
-  if (new URLSearchParams(location.search).has('tune')) p.style.display = 'block';
+  if (!narrowUi) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', KL.settingsAria);
+    b.style.cssText = 'position:fixed;right:var(--gutter);bottom:var(--gutter);z-index:9;width:44px;height:44px;' +
+      'border:none;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center;' +
+      'box-shadow:0 1px 2px rgba(28,27,25,.10),0 8px 24px -6px rgba(28,27,25,.22)';
+    b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c1b19" stroke-width="1.8" stroke-linecap="round">' +
+      '<path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h13M21 17h-1"/>' +
+      '<circle cx="16" cy="7" r="2.2" fill="#fff"/><circle cx="9" cy="12" r="2.2" fill="#fff"/><circle cx="19" cy="17" r="2.2" fill="#fff"/></svg>';
+    b.addEventListener('click', () => {
+      p.style.display = p.style.display === 'none' ? 'block' : 'none';
+    });
+    document.body.appendChild(b);
+    // a click anywhere else folds the panel away
+    document.addEventListener('pointerdown', (e) => {
+      if (p.style.display !== 'none' && !p.contains(e.target) && !b.contains(e.target)) {
+        p.style.display = 'none';
+      }
+    });
+    if (new URLSearchParams(location.search).has('tune')) p.style.display = 'block';
+  }
 }
 
 resize();

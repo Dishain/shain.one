@@ -62,6 +62,10 @@ window.I18N = {
     "products.architect.meta": "GitHub · Open source",
     "products.course-ua.tag": "Course · UA",
     "products.course-en.tag": "Course · EN",
+    "products.kylym.tag": "Fun project",
+    "products.kylym.title": "Kylym - the wall carpet",
+    "products.kylym.sub": "An interactive Soviet wall carpet you can pet with your finger - the pile remembers every stroke, then slowly settles back. Raw WebGL, no libraries, zero practical value.",
+    "products.kylym.meta": "Web toy · Just for fun",
 
     /* Course copy (used inside Products cards) */
     "courses.ua.title": "AI for Designers · Ukrainian",
@@ -142,6 +146,10 @@ window.I18N = {
     "products.architect.meta": "GitHub · Open source",
     "products.course-ua.tag": "Курс · UA",
     "products.course-en.tag": "Курс · EN",
+    "products.kylym.tag": "Фан-проєкт",
+    "products.kylym.title": "Килим",
+    "products.kylym.sub": "Інтерактивний радянський килим, який можна гладити пальцем - ворс запам'ятовує кожен рух і повільно осідає назад. Чистий WebGL, без бібліотек, нуль практичної користі.",
+    "products.kylym.meta": "Веб-іграшка · Просто для фану",
 
     /* Course copy (used inside Products cards) */
     "courses.ua.title": "AI for Designers · Українською",

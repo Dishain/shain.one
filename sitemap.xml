@@ -126,4 +126,12 @@
     <priority>0.7</priority>
   </url>
 
+  <!-- Fun projects -->
+  <url>
+    <loc>https://shain.one/kylym/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
 </urlset>

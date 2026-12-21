@@ -55,6 +55,11 @@
   // i18n bag is provided per-page as window.I18N = { en: {...}, uk: {...} }
   const applyLang = (lang) => {
     const root = document.documentElement;
+    // Translated articles have crawlable URLs and a fixed content language.
+    if (root.dataset.pageLang && root.dataset.pageLang !== lang && root.dataset.alternateUrl) {
+      window.location.assign(root.dataset.alternateUrl);
+      return;
+    }
     root.setAttribute("lang", lang === "uk" ? "uk" : "en");
 
     const bag = window.I18N;
@@ -101,7 +106,7 @@
   const initialTheme = getStoredTheme() || detectTheme();
   applyTheme(initialTheme, false);
 
-  const initialLang = getStoredLang() || detectLang();
+  const initialLang = document.documentElement.dataset.pageLang || getStoredLang() || detectLang();
   // Apply lang attr only at this point - i18n DOM swap happens after DOM ready
   document.documentElement.setAttribute("lang", initialLang === "uk" ? "uk" : "en");
 

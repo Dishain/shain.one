@@ -2,7 +2,7 @@
    Home page uses i18n.home.js which carries the full bag (incl. these keys). */
 window.I18N = {
   en: {
-    "blog.ai_slop.title": "20-point guide: How to build an AI website that does not look like AI slop",
+    "blog.ai_slop.title": "How to build an AI website that does not look like AI slop",
     "blog.ai_slop.body": "20 visual examples, practical advice, and a copyable prompt. Review structure, typography, decoration, and copy. UA + EN.",
     "blog.ai_slop.url": "ai-slop-en.html",
     "nav.about": "About",
@@ -25,7 +25,7 @@ window.I18N = {
     "cta.tg.btn":   "Open channel"
   },
   uk: {
-    "blog.ai_slop.title": "Гайд на 20 пунктів: Як зробити сайт з AI, щоб він не виглядав як AI-slop",
+    "blog.ai_slop.title": "Як зробити сайт з AI, щоб він не виглядав як AI-slop",
     "blog.ai_slop.body": "20 прикладів, рекомендації та готовий промпт для ШІ. Перевірка структури, типографіки, декору й текстів. UA + EN.",
     "blog.ai_slop.url": "ai-slop.html",
     "nav.about": "Про мене",

@@ -5,8 +5,8 @@
 .article-shell section{margin-top:52px}
 .article-shell figure{margin:20px 0}
 .article-shell figure img{border:0;border-radius:8px;aspect-ratio:auto}
-.article-shell .cover{margin:30px 0 36px}
-.article-shell .cover img{aspect-ratio:16/9;object-fit:cover}
+.article-shell .cover{margin:30px 0 36px;aspect-ratio:4/3}
+.article-shell .cover img{height:auto;aspect-ratio:4/3;object-fit:contain}
 .article-shell .lede{font-size:20px;line-height:1.6}
 .article-shell .source-note{font-size:14px;color:var(--text-secondary)}
 .article-shell .toc{padding:24px 0;border-block:1px solid var(--line);margin:32px 0}

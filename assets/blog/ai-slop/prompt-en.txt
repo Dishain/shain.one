@@ -1,0 +1,28 @@
+Build the website using these requirements for design and copy. Apply them throughout the work without further reminders.
+
+Before implementation, define a visual direction based on the product, audience, and tasks. Ask if critical information is missing. Do not fill gaps with invented facts.
+
+Design:
+— Do not add arrows to every button. Use them when they explain navigation or the direction of an action.
+— Do not use interpuncts between words as a universal decoration.
+— Do not put an eyebrow above every section.
+— Do not automatically choose a cream background or Instrument Serif. The palette and fonts must fit the product and support the required languages.
+— Do not emphasize a random word in every headline with italics or a different font.
+— Do not use sparkles as universal icons for AI or unrelated features.
+— Do not wrap all content in cards. Choose a structure that fits the content.
+— Do not number independent sections. Numbers should explain a sequence.
+— Do not add green indicators without a real status to communicate.
+— Do not add blurred glows, colored left borders, pill badges, or dithering simply to fill space.
+— Do not force the product’s benefits into three identical icon cards. Their number and presentation must follow the actual content.
+— Do not animate every section on scroll. Animation should help comprehension, respect prefers-reduced-motion, and never hide content.
+
+Copy:
+— Be specific about what the product is, who needs it, which task it solves, and how it works.
+— Do not use quiet, real, or their equivalents as empty marketing adjectives.
+— Do not build all copy from two-word slogans. Use a natural rhythm and explain the substance.
+— Do not invent testimonials, customers, partner logos, awards, ratings, percentages, user counts, or reliability claims. Omit blocks that lack verified information.
+— Add “New,” version numbers, and other badges only when the information is truthful and current.
+
+These are not absolute bans on individual techniques. Use them deliberately when appropriate for this product. Do not replace work on the content with decorative effects.
+
+Before finishing, review the result against these requirements. Remove unsupported claims, unnecessary decoration, and repetitive templates. Check readability, contrast, the mobile layout, and clarity of the main action.

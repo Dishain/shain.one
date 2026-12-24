@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=active-3">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dark patterns. 20 ways interfaces steal your time, money, and data. · Dmytro Shain</title>
+<meta name="description" content="Explore 20 dark patterns in UX with concrete examples of deceptive checkout, consent and subscription flows.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="third.css">
+<script defer src="common.js"></script>
+<link rel="stylesheet" href="motion.css">
+<script defer src="motion.js"></script>
+<link rel="stylesheet" href="design.css"><script defer src="design.js"></script><!-- seo -->
+<link rel="canonical" href="https://shain.one/blog/dark-patterns.html">
+<link rel="alternate" hreflang="en" href="https://shain.one/blog/dark-patterns.html">
+<link rel="alternate" hreflang="uk" href="https://shain.one/blog/dark-patterns-uk.html">
+<link rel="alternate" hreflang="x-default" href="https://shain.one/blog/dark-patterns.html">
+<meta property="og:title" content="Dark patterns. 20 ways interfaces steal your time, money, and data. · Dmytro Shain">
+<meta property="og:description" content="Explore 20 dark patterns in UX with concrete examples of deceptive checkout, consent and subscription flows.">
+<meta property="og:url" content="https://shain.one/blog/dark-patterns.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://shain.one/media/blog/dark-patterns/cover.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Dark patterns. 20 ways interfaces steal your time, money, and data.","description":"Explore 20 dark patterns in UX with concrete examples of deceptive checkout, consent and subscription flows.","datePublished":"2026-04-30","image":"https://shain.one/media/blog/dark-patterns/cover.webp","mainEntityOfPage":"https://shain.one/blog/dark-patterns.html","inLanguage":"en","author":{"@type":"Person","name":"Dmytro Shain","url":"https://shain.one/"}}</script>
+<!-- end seo -->
+</head><body class="detail"><header class="island" aria-label="Site navigation">
+  <a class="wordmark" href="index.html#home" aria-label="Dmytro Shain, home"><span class="mark"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 14 14 2h27l-8 9H17l-3 3h25L39 21 26 34H0l8-9h15l4-4H2Z"/></svg></span><span class="brand-name">SHAIN</span></a>
+  <nav id="navlinks" aria-label="Main navigation">
+    <a href="index.html#work"><span>Work</span></a>
+    <a href="index.html#experience"><span>Experience</span></a>
+    <a href="index.html#products"><span>Products</span></a>
+    <a href="blog/index.html"><span>Blog</span></a>
+    <a href="index.html#contacts" class="nav-cta"><span>Contact</span></a>
+  <div class="mobile-lang"><a href="blog/dark-patterns.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="blog/dark-patterns-uk.html" hreflang="uk" lang="uk"><span aria-hidden="true">🇺🇦</span> Українська</a></div></nav>
+  <div class="actions"><details class="language"><summary lang="en">EN</summary><div><a href="blog/dark-patterns.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="blog/dark-patterns-uk.html" hreflang="uk" lang="uk"><span aria-hidden="true">🇺🇦</span> Українська</a></div></details><a class="cv" href="https://drive.google.com/file/d/127bQoLxlEWGCxUCNFdW9AwNd5LukdI6K/view" target="_blank" rel="noopener">CV ↗</a><button id="expand" class="icon" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks" data-icon="menu"></button></div>
+</header><main><div class="column"><div class="reading"><article class="story post" data-list-title="20 dark patterns in interface design"><a class="back" href="blog/index.html">← Blog</a><div class="kicker">Dmytro Shain　/　30.04.2026</div><h1>Dark patterns. 20 ways interfaces steal your time, money, and data.</h1>
+
+
+    <figure>
+      <img src="media/blog/dark-patterns/cover.webp" alt="Dark patterns - article cover" />
+    </figure>
+
+    <p>Good UX is honest UX.</p>
+    <p>Not really.</p>
+    <p>Half the products you use every day are designed so you do what the business wants, not what you want. This isn't a bug. It's a feature. Designers have a name for it: dark patterns. Harry Brignull mapped them out in 2010 and runs the catalog at deceptive.design. Modern taxonomy groups them into five families.</p>
+    <p>Twenty patterns you bump into every week. By family.</p>
+
+    <!-- ========== SNEAKING ========== -->
+    <div class="dp-cat">
+      <div class="dp-cat-h">Sneaking</div>
+      <div class="dp-cat-sub">Hiding information that would change your decision.</div>
+    </div>
+
+    <h2>01 / Hidden costs</h2>
+    <h3>The checkout surprise.</h3>
+    <p>Price on the page: $89. At checkout: $112. Service fee, processing fee, bullshit fee. Resort fee, urban destination fee. EU regulates this through the Digital Services Act. From January 2024 the displayed price must include all mandatory fees. Fines are still symbolic, so companies keep doing it.</p>
+    <figure>
+      <img src="media/blog/dark-patterns/hidden-costs.svg" alt="Cart price vs checkout total" />
+      <figcaption>FIG · CART VS CHECKOUT TOTAL</figcaption>
+    </figure>
+
+    <h2>02 / Sneak into basket</h2>
+    <h3>Things you didn't ask for, in your cart.</h3>
+    <p>You added a $40 jacket. At checkout an "extended return protection" is pre-checked at $7. EU consumer surveys in 2023 found this in roughly 30% of fashion checkouts. Default greed, monetized.</p>
+    <figure>
+      <img src="media/blog/dark-patterns/sneak-into-basket.svg" alt="Pre-checked extra item in basket" />
+      <figcaption>FIG · AN ITEM YOU NEVER ADDED</figcaption>
+    </figure>
+
+    <h2>03 / Bait and switch</h2>
+    <h3>The promise wasn't the product.</h3>
+    <p>"Get free trial" → enter card → fine print: "$49 charged after 7 days unless cancelled." The promise was free, the action triggered a paid path. Microsoft was sued in 2016 over Windows 10 upgrade prompts where clicking the X to close counted as consent.</p>
+
+    <h2>04 / Forced continuity</h2>
+    <h3>Auto-renewal you'll forget.</h3>
+    <p>Free trial. No reminder before the charge. Day 8 - $99 gone. The FTC sued Adobe in 2024 over hidden cancellation fees on annual subscriptions disguised as monthly billing.</p>
+    <figure>
+      <img src="media/blog/dark-patterns/forced-continuity.svg" alt="Trial timeline with no reminder before charge" />
+      <figcaption>FIG · NO REMINDER BETWEEN SIGNUP AND CHARGE</figcaption>
+    </figure>
+
+    <!-- ========== URGENCY ========== -->
+    <div class="dp-cat">
+      <div class="dp-cat-h">Urgency</div>
+      <div class="dp-cat-sub">Pushing a decision before you're ready.</div>
+    </div>
+
+    <h2>05 / Confirmshaming</h2>
+    <h3>They shame you for saying no.</h3>
+    <p>Popup: "Subscribe for deals!" Two buttons. <em>Yes, save me money</em> - bright, green, in your face. <em>No, I don't want to save money</em> - tiny, gray, bottom of the modal. Most people just click yes to make the tone go away.</p>
+    <figure>
+      <img src="media/blog/dark-patterns/confirmshaming.svg" alt="Confirmshaming dialog with demoted decline option" />
+      <figcaption>FIG · DECLINE OPTION DEMOTED</figcaption>
+    </figure>
+
+    <h2>06 / Manufactured urgency</h2>
+    <h3>Fake countdowns.</h3>
+    <p><em>5 people are looking at this room right now.</em> <em>Only 1 ticket left at this price.</em> Booking got a warning from the EU Commission in 2019 - part of those counters weren't from real data. Pure RNG. Works through FOMO. Works even on people who know how it works.</p>
+    <figure>
+      <img src="media/blog/dark-patterns/urgency.svg" alt="Urgency banner with fake counter" />
+      <figcaption>FIG · A COUNTER WITHOUT A REAL SOURCE</figcaption>
+    </figure>
+
+    <h2>07 / Fake social proof</h2>
+    <h3>Invented testimonials.</h3>
+    <p>"Sarah from Berlin just bought this!" Notification slides in every 30 seconds. The data is fake. Most "social proof" plugins on Shopify generate from a name list and a city list. No real purchases happening, just RNG.</p>
+    <figure>
+      <img src="media/blog/dark-patterns/fake-social-proof.svg" alt="Fake notification stream from a name and city list" />
+      <figcaption>FIG · NAMES + CITIES, GENERATED ON LOAD</figcaption>
+    </figure>
+
+    <h2>08 / Nagging</h2>
+    <h3>They wear you down.</h3>
+    <p>You said no to the email signup. Three pages later, same popup. After cookies set, the "no" expires in 24 hours. Some sites refresh the prompt every session. Persistent enough that you eventually cave.</p>
+
+    <!-- ========== OBSTRUCTION ========== -->
+    <div class="dp-cat">
+      <div class="dp-cat-h">Obstruction</div>
+      <div class="dp-cat-sub">Making it artificially hard to do what you want.</div>
+    </div>
+
+    <h2>09 / Roach motel</h2>
+    <h3>Easy to enter, impossible to leave.</h3>
+    <p>Subscribe: three clicks. Cancel: seven screens, a support chat, a call to your bank. The FTC sued Amazon in 2023 - court docs revealed an internal project called <em>Iliad</em> (the long Greek epic). Designers were asked to deliberately complicate the cancellation flow. Not an accident.</p>
+    <figure>
+      <img src="media/blog/dark-patterns/roach-motel.svg" alt="Cancel funnel with seven steps" />
+      <figcaption>FIG · ASYMMETRIC ENTRY VS EXIT</figcaption>
+    </figure>
+
+    <h2>10 / Disguised unsubscribe</h2>
+    <h3>The link you can't find.</h3>
+    <p>Unsubscribe is gray-on-gray, 9px, at the bottom of an 800px-tall email. Or "Manage preferences" → seventeen toggles → "Save changes" → confirmation popup. CAN-SPAM and GDPR both require easy unsubscribe. Still everywhere.</p>
+
+    <h2>11 / Privacy maze</h2>
+    <h3>Settings scattered across six menus.</h3>
+    <p>"Adjust privacy" → Account, Ads, Apps, Notifications, Personalization, Activity. Six tabs, each with their own opt-out. By design - discouraging users from completing the full opt-out journey.</p>
+    <figure>
+      <img src="media/blog/dark-patterns/privacy-maze.svg" alt="Privacy settings scattered across six tabs" />
+      <figcaption>FIG · DROP-OFF BY DESIGN</figcaption>
+    </figure>
+
+    <h2>12 / Cookie consent maze</h2>
+    <h3>One-click yes, twenty-click no.</h3>
+    <p>"Accept all" - one big button, top right. "Reject all" - hidden behind "Manage preferences" → 47 vendor toggles → "Save changes". GDPR enforcement letters in 2023-2024 specifically called out this asymmetry as a violation.</p>
+
+    <!-- ========== FORCED ACTION ========== -->
+    <div class="dp-cat">
+      <div class="dp-cat-h">Forced action</div>
+      <div class="dp-cat-sub">Demanding more than the task requires.</div>
+    </div>
+
+    <h2>13 / Forced enrollment</h2>
+    <h3>Account before content.</h3>
+    <p>You wanted one article. The site demands email signup before the page loads. Or "Continue with Google" is the only visible option - email signup hidden behind a tiny gray link.</p>
+
+    <h2>14 / Friend spam</h2>
+    <h3>Your address book gets weaponized.</h3>
+    <p>LinkedIn settled a $13M class action in 2015 over "Add Connections" - the feature pulled users' entire address books and sent invites to all contacts as if from the user. Legally framed as opt-in. Almost nobody understood what they consented to.</p>
+
+    <h2>15 / Privacy zuckering</h2>
+    <h3>Defaults that leak more than you expect.</h3>
+    <p>Defaults set to maximum data collection. Settings can be tightened, but you have to know they exist. Facebook ran this playbook for years - posts default to "everyone" instead of "friends," ad personalization on by default, location tracking quietly enabled.</p>
+
+    <h2>16 / Forced disclosure</h2>
+    <h3>Required fields with no relation to the service.</h3>
+    <p>Signup asks for phone, address, birthday, gender, household size, occupation. None of it required to deliver the service. All of it sold to data brokers or fed to ad targeting. The required-field asterisk doesn't ask why.</p>
+
+    <!-- ========== MISDIRECTION ========== -->
+    <div class="dp-cat">
+      <div class="dp-cat-h">Misdirection</div>
+      <div class="dp-cat-sub">Visual and verbal sleight of hand.</div>
+    </div>
+
+    <h2>17 / Misdirection</h2>
+    <h3>The design already decided.</h3>
+    <p><em>Cancel</em> - tiny, gray, on the left. <em>Confirm subscription at $99/mo</em> - big, colored, on the right. You haven't decided anything yet - the design already decided for you. This isn't called manipulation in the industry. It's "good visual hierarchy."</p>
+    <figure>
+      <img src="media/blog/dark-patterns/misdirection.svg" alt="Imbalanced cancel vs confirm CTAs" />
+      <figcaption>FIG · WEIGHT IS THE OPINION OF THE DESIGN</figcaption>
+    </figure>
+
+    <h2>18 / Preselection</h2>
+    <h3>Default opt-ins.</h3>
+    <p>Five checkboxes on signup. Three pre-checked: marketing emails, partner offers, data sharing with third parties. You miss them, sign up, leak. GDPR explicitly bans pre-ticked boxes for consent. Enforcement is patchy outside major regulators.</p>
+    <figure>
+      <img src="media/blog/dark-patterns/preselection.svg" alt="Pre-checked checkboxes for consent" />
+      <figcaption>FIG · CONSENT BY DEFAULT</figcaption>
+    </figure>
+
+    <h2>19 / Visual interference</h2>
+    <h3>Important info, deliberately hard to read.</h3>
+    <p>Fee disclosure rendered at 8px gray-on-gray. The decline button styled as if disabled. Critical terms behind "Learn more" that doesn't render on mobile. Anti-readability is a design choice, not an accident.</p>
+
+    <h2>20 / Trick questions</h2>
+    <h3>Double negatives in checkboxes.</h3>
+    <p>Checkbox: <em>I do not want to not receive emails.</em> Yes or no? Written that way on purpose so you fumble and tick "in favor of" the service. Classic case: free software installers. Toolbar, browser hijacker, antivirus trial - all bundled under one big "Next" and three confusing boxes.</p>
+    <figure>
+      <img src="media/blog/dark-patterns/trick-questions.svg" alt="Confusing double-negative checkboxes" />
+      <figcaption>FIG · A CHECKBOX YOU CANNOT PARSE</figcaption>
+    </figure>
+
+    <hr />
+
+    <p>The worst part - none of this is a mistake. Not "bad UX." It's deliberate design. Metric first, interface second. Conversion ↑, NPS ↓ three months later. But nobody checks NPS in a sprint review.</p>
+    <p>What do you do as a designer? Say no, with conviction, when a brief tries to turn you into a mechanic for stealing time and money. In 2024 the EU sues for this. In 2025 - the US. The debt comes due eventually.</p>
+    <p>For now, just notice. Next time you see a button labeled <em>No thanks, I love overpaying</em> - remember it's not an accident. It's the work.</p>
+
+
+  <div class="channel end-invite"><img src="media/typing.webp" loading="lazy" alt=""><div><p>More on design, AI and coding in my Telegram channel.</p><a class="telegram-button" data-icon="tg" href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer">Join Telegram · UA</a></div><div class="signed" tabindex="0" aria-label="Dmytro Lehkov (Shain)"><svg class="autograph" aria-hidden="true" viewBox="0 0 260 121" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M17 70 Q12 113 37 78 Q65 39 63 17 Q55 54 38 84 C66 13 111 2 88 51 C65 105 36 77 61 67 Q72 62 77 75 Q83 85 115 45 Q88 87 126 63 C167 42 204 11 179 25 Q116 60 136 62 C182 68 64 132 95 92 Q111 68 209 10 Q146 73 160 60 Q172 48 170 56 Q170 65 193 44 Q178 68 199 51 T218 43"/><path pathLength="1" d="M31 99 Q102 61 242 55"/><path pathLength="1" d="M192 33l2 -3"/></svg><span>Dmytro Lehkov (Shain)</span></div></div></article><div class="channel rail"><div><p>I share design decisions, AI tools and experiments in code on my Ukrainian Telegram channel.</p><a class="telegram-button" data-icon="tg" href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer">Join Telegram · UA</a></div></div></div><footer class="story-end"><a href="blog/index.html">← Blog</a><div class="connect"><button class="address" type="button" aria-label="Copy email web.shain@gmail.com"><span data-icon="mail">web.shain@gmail.com</span><i data-icon="copy"></i><output aria-live="polite"></output></button><a href="https://t.me/d_shain" target="_blank" rel="noopener noreferrer" class="tele" data-icon="tg" title="Message me on Telegram" aria-label="Message me on Telegram" data-contact="telegram"></a></div></footer><div class="footline"><div class="socials"><a href="https://github.com/Dishain" target="_blank" rel="noopener noreferrer" data-icon="git" aria-label="GitHub" title="GitHub"></a><a href="https://x.com/DimaShain" target="_blank" rel="noopener noreferrer" data-icon="x" aria-label="X" title="X"></a><a href="https://dribbble.com/DShain" target="_blank" rel="noopener noreferrer" data-icon="dribbble" aria-label="Dribbble" title="Dribbble"></a><a href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer" data-icon="tg" aria-label="Telegram channel" title="Telegram channel"></a></div><div><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a></div><button class="icon" id="theme" data-icon="moon" aria-label="Change theme"></button></div><small>© 2026 Dmytro Shain <span aria-hidden="true">❤️</span></small><button class="up" aria-label="Back to top" hidden>↑</button></div></main></body></html>

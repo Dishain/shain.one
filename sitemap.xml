@@ -1,139 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- Home -->
-  <url>
-    <loc>https://shain.one/</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <!-- Blog -->
-  <url>
-    <loc>https://shain.one/blog/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://shain.one/blog/dark-patterns.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://shain.one/blog/figma-ne-vmerla.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Products -->
-  <url>
-    <loc>https://shain.one/diivo/</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://shain.one/diivo/ua/</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Portfolio cases -->
-  <url>
-    <loc>https://shain.one/case/nexoball.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://shain.one/case/nexo-dashboard.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://shain.one/case/vibecode-adn.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://shain.one/case/nexovoice.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://shain.one/case/nexobackup.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://shain.one/case/nexomc.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://shain.one/case/adbear.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://shain.one/case/memodremo.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://shain.one/case/ukrzoloto.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://shain.one/case/telegram-list.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://shain.one/case/gig-radar.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://shain.one/case/carbimba.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://shain.one/case/wattabuy.html</loc>
-    <lastmod>2026-05-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- Fun projects -->
-  <url>
-    <loc>https://shain.one/kylym/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <url><loc>https://shain.one/blog/ai-slop.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://shain.one/blog/ai-slop-en.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://shain.one/blog/ai-slop.html</loc></url>
+  <url><loc>https://shain.one/blog/ai-slop-en.html</loc></url>
+  <url><loc>https://shain.one/blog/uk.html</loc></url>
+  <url><loc>https://shain.one/blog/</loc></url>
+  <url><loc>https://shain.one/course-uk.html</loc></url>
+  <url><loc>https://shain.one/course.html</loc></url>
+  <url><loc>https://shain.one/blog/dark-patterns-uk.html</loc></url>
+  <url><loc>https://shain.one/blog/dark-patterns.html</loc></url>
+  <url><loc>https://shain.one/diivo-uk.html</loc></url>
+  <url><loc>https://shain.one/diivo.html</loc></url>
+  <url><loc>https://shain.one/blog/figma-ne-vmerla.html</loc></url>
+  <url><loc>https://shain.one/</loc></url>
+  <url><loc>https://shain.one/uk.html</loc></url>
+  <url><loc>https://shain.one/diivo/</loc></url>
+  <url><loc>https://shain.one/diivo/ua/</loc></url>
+  <url><loc>https://shain.one/kylym/</loc></url>
 </urlset>

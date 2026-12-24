@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420">
+<defs>
+<linearGradient id="sky" x2="1" y2=".6"><stop stop-color="#081336"/><stop offset=".6" stop-color="#183ac4"/><stop offset="1" stop-color="#7197ff"/></linearGradient>
+<linearGradient id="line"><stop stop-color="#fff" stop-opacity=".04"/><stop offset=".65" stop-color="#c5eaff"/><stop offset="1" stop-color="white" stop-opacity=".08"/></linearGradient>
+<path id="arc" d="M-200 230 Q450 -140 1020 230 T1900 240" fill="none" stroke="url(#line)" stroke-width="1.5"/>
+<g id="wave"><use href="#arc"/><use href="#arc" y="6"/><use href="#arc" y="12"/><use href="#arc" y="18"/><use href="#arc" y="24"/></g>
+<g id="fan"><use href="#wave"/><use href="#wave" transform="rotate(5 650 380)"/><use href="#wave" transform="rotate(10 650 380)"/><use href="#wave" transform="rotate(15 650 380)"/><use href="#wave" transform="rotate(20 650 380)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h960v420H0z"/>
+<g transform="translate(45 30) rotate(-43 660 200)"><use href="#fan"/><use href="#fan" transform="rotate(25 650 380)"/><use href="#fan" transform="rotate(50 650 380)"/><use href="#fan" transform="rotate(75 650 380)"/></g>
+<text x="60" y="232" fill="white" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="76" letter-spacing="-4">NexoBall</text></svg>

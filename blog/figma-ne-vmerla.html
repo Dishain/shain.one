@@ -1,190 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="uk">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Figma не вмерла. Не зовсім. - Shain</title>
-  <meta name="description" content="Чому Figma все ще потрібна, навіть якщо ти шипиш дизайн прямо в коді через Claude Code. Реальний кейс з PR і токенами." />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=active-3">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figma не вмерла. Не зовсім. · Dmytro Shain</title>
+<meta name="description" content="Чи замінить Claude Design роботу у Figma? Розбираю на прикладах, де команді потрібен дизайн у коді та що залишається дизайнеру.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="../third.css">
+<script defer src="../common.js"></script>
+<link rel="stylesheet" href="../motion.css">
+<script defer src="../motion.js"></script>
+<link rel="stylesheet" href="../design.css"><script defer src="../design.js"></script><!-- seo -->
+<link rel="canonical" href="https://shain.one/blog/figma-ne-vmerla.html">
+<meta property="og:title" content="Figma не вмерла. Не зовсім. · Dmytro Shain">
+<meta property="og:description" content="Чи замінить Claude Design роботу у Figma? Розбираю на прикладах, де команді потрібен дизайн у коді та що залишається дизайнеру.">
+<meta property="og:url" content="https://shain.one/blog/figma-ne-vmerla.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://shain.one/media/blog/figma-ne-vmerla/cover.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Figma не вмерла. Не зовсім.","description":"Чи замінить Claude Design роботу у Figma? Розбираю на прикладах, де команді потрібен дизайн у коді та що залишається дизайнеру.","datePublished":"2026-04-29","image":"https://shain.one/media/blog/figma-ne-vmerla/cover.webp","mainEntityOfPage":"https://shain.one/blog/figma-ne-vmerla.html","inLanguage":"uk","author":{"@type":"Person","name":"Dmytro Shain","url":"https://shain.one/"}}</script>
+<!-- end seo -->
+</head><body class="detail"><header class="island" aria-label="Site navigation">
+  <a class="wordmark" href="../uk.html#home" aria-label="Dmytro Shain, home"><span class="mark"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 14 14 2h27l-8 9H17l-3 3h25L39 21 26 34H0l8-9h15l4-4H2Z"/></svg></span><span class="brand-name">SHAIN</span></a>
+  <nav id="navlinks" aria-label="Main navigation">
+    <a href="../uk.html#work"><span>Портфоліо</span></a>
+    <a href="../uk.html#experience"><span>Досвід</span></a>
+    <a href="../uk.html#products"><span>Мої продукти</span></a>
+    <a href="../blog/uk.html"><span>Блог</span></a>
+    <a href="../uk.html#contacts" class="nav-cta"><span>Контакти</span></a>
+  <div class="mobile-lang"><a href="../blog/figma-ne-vmerla-en.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="../blog/figma-ne-vmerla.html" hreflang="uk" lang="uk"><span aria-hidden="true">🇺🇦</span> Українська</a></div></nav>
+  <div class="actions"><details class="language"><summary lang="uk">UA</summary><div><a href="../blog/figma-ne-vmerla-en.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="../blog/figma-ne-vmerla.html" hreflang="uk" lang="uk"><span aria-hidden="true">🇺🇦</span> Українська</a></div></details><a class="cv" href="https://drive.google.com/file/d/127bQoLxlEWGCxUCNFdW9AwNd5LukdI6K/view" target="_blank" rel="noopener">CV ↗</a><button id="expand" class="icon" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks" data-icon="menu"></button></div>
+</header><main><div class="column"><div class="reading"><article class="story post" data-list-title="Figma не вмерла. Не зовсім." lang="uk"><a class="back" href="../blog/uk.html">← Блог</a><div class="kicker">Dmytro Shain　/　29.04.2026</div><h1>Figma не вмерла. Не зовсім.</h1>
 
-
-  <!-- Set theme before first paint (theme.js re-applies + wires toggles) -->
-  <script>
-    (function(){
-      document.documentElement.classList.add("js");
-      try{
-        var t = localStorage.getItem("shain.theme")
-          || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        if (t === "light") document.documentElement.setAttribute("data-theme","light");
-      }catch(e){}
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Doto:wght@700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="../assets/inner.css" />
-  <script src="../assets/i18n.shell.js" defer></script>
-  <script src="../assets/theme.js" defer></script>
-  <script src="../assets/nav.js" defer></script>
-
-<!-- SHAIN_SEO_BLOCK -->
-  <meta name="robots" content="index,follow,max-image-preview:large" />
-  <link rel="canonical" href="https://shain.one/blog/figma-ne-vmerla.html" />
-
-  <!-- Open Graph -->
-  <meta property="og:site_name" content="shain.one" />
-  <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://shain.one/blog/figma-ne-vmerla.html" />
-  <meta property="og:title" content="Figma не вмерла. Не зовсім. - Shain" />
-  <meta property="og:description" content="Чому Figma все ще потрібна, навіть якщо ти шипиш дизайн прямо в коді через Claude Code. Реальний кейс з PR і токенами." />
-  <meta property="og:image" content="https://shain.one/assets/blog/figma-ne-vmerla/cover.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:locale" content="uk_UA" />
-  <meta property="og:locale:alternate" content="en_US" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@DimaShain" />
-  <meta name="twitter:creator" content="@DimaShain" />
-  <meta name="twitter:title" content="Figma не вмерла. Не зовсім. - Shain" />
-  <meta name="twitter:description" content="Чому Figma все ще потрібна, навіть якщо ти шипиш дизайн прямо в коді через Claude Code. Реальний кейс з PR і токенами." />
-  <meta name="twitter:image" content="https://shain.one/assets/blog/figma-ne-vmerla/cover.png" />
-
-  <!-- Structured data -->
-  <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Figma не вмерла. Не зовсім. - Shain",
-  "description": "Чому Figma все ще потрібна, навіть якщо ти шипиш дизайн прямо в коді через Claude Code. Реальний кейс з PR і токенами.",
-  "image": "https://shain.one/assets/blog/figma-ne-vmerla/cover.png",
-  "url": "https://shain.one/blog/figma-ne-vmerla.html",
-  "datePublished": "2026-04-29",
-  "dateModified": "2026-04-30",
-  "author": {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Dmytro Shain",
-    "alternateName": "Дмитро Шейн",
-    "url": "https://shain.one/",
-    "image": "https://shain.one/assets/photo.jpeg",
-    "jobTitle": "Product Design Lead",
-    "email": "web.shain@gmail.com",
-    "sameAs": [
-      "https://www.linkedin.com/in/dmytro-shain/",
-      "https://x.com/DimaShain",
-      "https://github.com/Dishain",
-      "https://t.me/+WhImivUyzWs1YTBi"
-    ]
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "shain.one",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://shain.one/assets/og-default.png"
-    }
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://shain.one/blog/figma-ne-vmerla.html"
-  },
-  "inLanguage": "uk"
-}</script>
-  <!-- SHAIN_SEO_BLOCK -->
-<!-- SHAIN_FAVICON -->
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
-</head>
-<body>
-
-  <nav class="top">
-    <div class="nav-inner">
-      <a href="../index.html" class="brand">
-        <span class="dot" aria-hidden="true"></span>
-        SHAIN
-      </a>
-      <div class="nav-links">
-        <a href="../index.html#about" data-i18n="nav.about">About</a>
-        <a href="../index.html#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-        <div class="has-menu" role="none">
-          <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">
-            <span data-i18n="nav.products">Products</span> <span class="caret" aria-hidden="true"></span>
-          </button>
-          <div class="menu" role="menu">
-            <a href="/shainbox?utm_source=shain.one&amp;utm_medium=nav_dropdown&amp;utm_campaign=shainbox" target="_blank" rel="noopener noreferrer" role="menuitem">
-              <span class="ttl">ShainBox</span>
-              <span class="arr" aria-hidden="true">↗</span>
-              <span class="sub" data-i18n="nav.products.shainbox.sub">Desktop · Design refs</span>
-            </a>
-            <a href="https://github.com/Dishain/Shain-Design-System-Skill" target="_blank" rel="noopener noreferrer" role="menuitem">
-              <span class="ttl">Design Architect</span>
-              <span class="arr" aria-hidden="true">↗</span>
-              <span class="sub" data-i18n="nav.products.architect.sub">Claude Code skill · GitHub</span>
-            </a>
-            <a href="https://dishain.github.io/ai-designers/?utm_source=shain.one&amp;utm_medium=nav_dropdown&amp;utm_campaign=ai-for-designers-ua" target="_blank" rel="noopener noreferrer" role="menuitem">
-              <span class="ttl">AI for Designers</span>
-              <span class="arr" aria-hidden="true">↗</span>
-              <span class="sub" data-i18n="nav.courses.ua.sub">Ukrainian · Self-paced</span>
-            </a>
-            <a href="https://dishain.github.io/ai-for-designers-en/?utm_source=shain.one&amp;utm_medium=nav_dropdown&amp;utm_campaign=ai-for-designers-en" target="_blank" rel="noopener noreferrer" role="menuitem">
-              <span class="ttl">AI for Designers</span>
-              <span class="arr" aria-hidden="true">↗</span>
-              <span class="sub" data-i18n="nav.courses.en.sub">English · Self-paced</span>
-            </a>
-          </div>
-        </div>
-        <a href="../blog/index.html" class="active" data-i18n="nav.blog">Blog</a>
-        <a href="../index.html#contacts" data-i18n="nav.contacts">Contacts</a>
-      </div>
-      <div class="nav-right" style="display:inline-flex;align-items:center;gap:8px;justify-self:end;">
-        <div class="tools" aria-label="Site preferences">
-          <button class="tool-btn" type="button" data-theme-btn aria-label="Toggle color theme">
-            <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          </button>
-          <button class="tool-btn lang-btn" type="button" data-lang-btn aria-label="Switch language">
-            <span class="lang-current">EN</span><span class="lang-sep">/</span><span class="lang-other">UA</span>
-          </button>
-        </div>
-        <a href="mailto:web.shain@gmail.com" class="nav-cta">
-          <span class="dot" aria-hidden="true"></span>
-          <span data-i18n="nav.email_cta">Email me</span>
-        </a>
-      </div>
-    </div>
-  </nav>
-
-  <div class="back-bar">
-    <div class="wrap">
-      <a class="back" href="index.html">
-        <span class="arr" aria-hidden="true"></span>
-        <span data-i18n="nav.back_to_blog">Back to blog</span>
-      </a>
-    </div>
-  </div>
-
-  <section class="article-hero">
-    <div class="wrap">
-      <div class="article-kicker">
-        <span class="lbl">Design · Code · Workflow</span>
-        <span class="hair" aria-hidden="true"></span>
-        <span class="mono-sm">2026 · APR</span>
-      </div>
-    </div>
-  </section>
-
-  <article class="article-shell">
-    <h1>Figma не вмерла. Не зовсім.</h1>
-    <div class="article-meta">
-      <span><span class="accent">●</span>&nbsp;&nbsp;DMYTRO SHAIN</span>
-      <span>2026 · 04 · 29</span>
-      <span>5 MIN READ</span>
-    </div>
 
     <figure>
-      <img src="../assets/blog/figma-ne-vmerla/cover.svg" alt="Figma vs Code - блог-обкладинка" />
+      <img src="../media/blog/figma-ne-vmerla/cover.webp" alt="Figma vs Code - блог-обкладинка" />
     </figure>
 
     <p>Цього тижня вкотре чую: навіщо Figma, якщо є Claude Code.</p>
@@ -196,7 +46,7 @@
     <p>В мене зараз так. Скетчу в Figma. Як тільки розумію форму - йду в Claude Code, відкриваю компонент, переписую state, передивляюсь у браузері. Через 20 хвилин у мене PR на ревью, де engineer бачить не моки, а живі дифи в дизайн-системі. Він пингує "слухай, тут хеш від токена не сходиться з продом". Я перевіряю - дійсно, поплив <code>--bg-2</code> після останнього merge.</p>
 
     <figure>
-      <img src="../assets/blog/figma-ne-vmerla/01.svg" alt="PR diff - один тред, один merge" />
+      <img src="../media/blog/figma-ne-vmerla/01.svg" alt="PR diff - один тред, один merge" />
       <figcaption>Раніше це було б розмазано на тиждень. Тепер - один PR, один thread, один merge.</figcaption>
     </figure>
 
@@ -216,35 +66,5 @@
 
     <p>Шипи там, де зростає продукт. Не там, де зручно показати скрін.</p>
 
-    <aside class="tg-cta" aria-label="Telegram channel">
-      <div class="tg-cta-tag" data-i18n="cta.tg.tag">TELEGRAM</div>
-      <p class="tg-cta-h" data-i18n="cta.tg.title">Більше такого - у Telegram.</p>
-      <p class="tg-cta-sub" data-i18n="cta.tg.body">Коротше, частіше, без штампів. Пости, які сюди не доходять.</p>
-      <a class="tg-cta-btn" href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer">
-        <span data-i18n="cta.tg.btn">Відкрити канал</span>
-        <span class="arr" aria-hidden="true">↗</span>
-      </a>
-    </aside>
-  </article>
 
-  <footer class="foot">
-    <div class="wrap">
-      <div class="foot-inner">
-        <div class="foot-left">
-          <span>SHAIN</span>
-          <span class="hair" aria-hidden="true"></span>
-          <span>© 2026 · Dmytro Shain</span>
-        </div>
-        <div class="foot-right">
-          <a href="../index.html#about" data-i18n="nav.about">About</a>
-          <a href="../index.html#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-          <a href="./" data-i18n="nav.blog">Blog</a>
-          <a href="../index.html#contacts" data-i18n="nav.contacts">Contacts</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../assets/analytics.js" defer></script>
-</body>
-</html>
+  <div class="channel end-invite"><img src="../media/typing.webp" loading="lazy" alt=""><div><p>Більше про дизайн, AI та роботу з кодом у моєму каналі.</p><a class="telegram-button" data-icon="tg" href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer">Приєднатися в Telegram</a></div><div class="signed" tabindex="0" aria-label="Dmytro Lehkov (Shain)"><svg class="autograph" aria-hidden="true" viewBox="0 0 260 121" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M17 70 Q12 113 37 78 Q65 39 63 17 Q55 54 38 84 C66 13 111 2 88 51 C65 105 36 77 61 67 Q72 62 77 75 Q83 85 115 45 Q88 87 126 63 C167 42 204 11 179 25 Q116 60 136 62 C182 68 64 132 95 92 Q111 68 209 10 Q146 73 160 60 Q172 48 170 56 Q170 65 193 44 Q178 68 199 51 T218 43"/><path pathLength="1" d="M31 99 Q102 61 242 55"/><path pathLength="1" d="M192 33l2 -3"/></svg><span>Dmytro Lehkov (Shain)</span></div></div></article><div class="channel rail"><div><p>Обговорюю дизайн, AI-інструменти та власні експерименти в Telegram.</p><a class="telegram-button" data-icon="tg" href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer">Приєднатися в Telegram</a></div></div></div><footer class="story-end"><a href="../blog/uk.html">← Блог</a><div class="connect"><button class="address" type="button" aria-label="Скопіювати пошту web.shain@gmail.com"><span data-icon="mail">web.shain@gmail.com</span><i data-icon="copy"></i><output aria-live="polite"></output></button><a href="https://t.me/d_shain" target="_blank" rel="noopener noreferrer" class="tele" data-icon="tg" title="Написати мені в Telegram" aria-label="Написати мені в Telegram" data-contact="telegram"></a></div></footer><div class="footline"><div class="socials"><a href="https://github.com/Dishain" target="_blank" rel="noopener noreferrer" data-icon="git" aria-label="GitHub" title="GitHub"></a><a href="https://x.com/DimaShain" target="_blank" rel="noopener noreferrer" data-icon="x" aria-label="X" title="X"></a><a href="https://dribbble.com/DShain" target="_blank" rel="noopener noreferrer" data-icon="dribbble" aria-label="Dribbble" title="Dribbble"></a><a href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer" data-icon="tg" aria-label="Telegram-канал" title="Telegram-канал"></a></div><div><a href="../privacy-uk.html">Конфіденційність</a><a href="../credits-uk.html">Авторство</a></div><button class="icon" id="theme" data-icon="moon" aria-label="Змінити тему"></button></div><small>© 2026 Dmytro Shain <span aria-hidden="true">❤️</span></small><button class="up" aria-label="Вгору" hidden>↑</button></div></main></body></html>

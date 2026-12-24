@@ -1,216 +1,35 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Blog - Dmytro Shain</title>
-  <meta name="description" content="Статті про дизайн, AI-tools, design systems і шипінг прямо з коду." />
-
-
-  <!-- Set theme before first paint (theme.js re-applies + wires toggles) -->
-  <script>
-    (function(){
-      document.documentElement.classList.add("js");
-      try{
-        var t = localStorage.getItem("shain.theme")
-          || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        if (t === "light") document.documentElement.setAttribute("data-theme","light");
-      }catch(e){}
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Doto:wght@700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="../assets/inner.css" />
-  <script src="../assets/i18n.shell.js?v=3" defer></script>
-  <script src="../assets/theme.js" defer></script>
-  <script src="../assets/nav.js" defer></script>
-
-<!-- SHAIN_SEO_BLOCK -->
-  <meta name="robots" content="index,follow,max-image-preview:large" />
-  <link rel="canonical" href="https://shain.one/blog/" />
-
-  <!-- Open Graph -->
-  <meta property="og:site_name" content="shain.one" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://shain.one/blog/" />
-  <meta property="og:title" content="Blog - Dmytro Shain" />
-  <meta property="og:description" content="Заметки про дизайн, AI-tools, design systems і шипінг прямо з коду." />
-  <meta property="og:image" content="https://shain.one/assets/og-default.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="uk_UA" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@DimaShain" />
-  <meta name="twitter:creator" content="@DimaShain" />
-  <meta name="twitter:title" content="Blog - Dmytro Shain" />
-  <meta name="twitter:description" content="Заметки про дизайн, AI-tools, design systems і шипінг прямо з коду." />
-  <meta name="twitter:image" content="https://shain.one/assets/og-default.png" />
-
-  <!-- Structured data -->
-  <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "Blog",
-  "url": "https://shain.one/blog/",
-  "name": "Shain Blog",
-  "description": "Заметки про дизайн, AI-tools, design systems і шипінг прямо з коду.",
-  "author": {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Dmytro Shain",
-    "alternateName": "Дмитро Шейн",
-    "url": "https://shain.one/",
-    "image": "https://shain.one/assets/photo.jpeg",
-    "jobTitle": "Product Design Lead",
-    "email": "web.shain@gmail.com",
-    "sameAs": [
-      "https://www.linkedin.com/in/dmytro-shain/",
-      "https://x.com/DimaShain",
-      "https://github.com/Dishain",
-      "https://t.me/+WhImivUyzWs1YTBi"
-    ]
-  },
-  "inLanguage": [
-    "uk",
-    "en"
-  ]
-}</script>
-  <!-- SHAIN_SEO_BLOCK -->
-<!-- SHAIN_FAVICON -->
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
-</head>
-<body>
-
-  <nav class="top">
-    <div class="nav-inner">
-      <a href="../index.html" class="brand">
-        <span class="dot" aria-hidden="true"></span>
-        SHAIN
-      </a>
-      <div class="nav-links">
-        <a href="../index.html#about" data-i18n="nav.about">About</a>
-        <a href="../index.html#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-        <div class="has-menu" role="none">
-          <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">
-            <span data-i18n="nav.products">Products</span> <span class="caret" aria-hidden="true"></span>
-          </button>
-          <div class="menu" role="menu">
-            <a href="/shainbox?utm_source=shain.one&amp;utm_medium=nav_dropdown&amp;utm_campaign=shainbox" target="_blank" rel="noopener noreferrer" role="menuitem">
-              <span class="ttl">ShainBox</span>
-              <span class="arr" aria-hidden="true">↗</span>
-              <span class="sub" data-i18n="nav.products.shainbox.sub">Desktop · Design refs</span>
-            </a>
-            <a href="https://github.com/Dishain/Shain-Design-System-Skill" target="_blank" rel="noopener noreferrer" role="menuitem">
-              <span class="ttl">Design Architect</span>
-              <span class="arr" aria-hidden="true">↗</span>
-              <span class="sub" data-i18n="nav.products.architect.sub">Claude Code skill · GitHub</span>
-            </a>
-            <a href="https://dishain.github.io/ai-designers/?utm_source=shain.one&amp;utm_medium=nav_dropdown&amp;utm_campaign=ai-for-designers-ua" target="_blank" rel="noopener noreferrer" role="menuitem">
-              <span class="ttl">AI for Designers</span>
-              <span class="arr" aria-hidden="true">↗</span>
-              <span class="sub" data-i18n="nav.courses.ua.sub">Ukrainian · Self-paced</span>
-            </a>
-            <a href="https://dishain.github.io/ai-for-designers-en/?utm_source=shain.one&amp;utm_medium=nav_dropdown&amp;utm_campaign=ai-for-designers-en" target="_blank" rel="noopener noreferrer" role="menuitem">
-              <span class="ttl">AI for Designers</span>
-              <span class="arr" aria-hidden="true">↗</span>
-              <span class="sub" data-i18n="nav.courses.en.sub">English · Self-paced</span>
-            </a>
-          </div>
-        </div>
-        <a href="./" class="active" data-i18n="nav.blog">Blog</a>
-        <a href="../index.html#contacts" data-i18n="nav.contacts">Contacts</a>
-      </div>
-      <div class="nav-right" style="display:inline-flex;align-items:center;gap:8px;justify-self:end;">
-        <div class="tools" aria-label="Site preferences">
-          <button class="tool-btn" type="button" data-theme-btn aria-label="Toggle color theme">
-            <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          </button>
-          <button class="tool-btn lang-btn" type="button" data-lang-btn aria-label="Switch language">
-            <span class="lang-current">EN</span><span class="lang-sep">/</span><span class="lang-other">UA</span>
-          </button>
-        </div>
-        <a href="mailto:web.shain@gmail.com" class="nav-cta">
-          <span class="dot" aria-hidden="true"></span>
-          <span data-i18n="nav.email_cta">Email me</span>
-        </a>
-      </div>
-    </div>
-  </nav>
-
-  <section class="blog-head">
-    <div class="wrap">
-      <div class="blog-kicker">
-        <span class="lbl">Blog</span>
-        <span class="hair" aria-hidden="true"></span>
-        <span class="lbl" style="color:var(--text-disabled);">2026 -</span>
-      </div>
-
-      <h1 class="blog-mark">BLOG.</h1>
-
-      <p class="blog-tag">
-        <em>Статті про дизайн, AI-tools, design systems і шипінг прямо з коду.</em>
-      </p>
-    </div>
-  </section>
-
-  <section class="posts">
-    <div class="wrap">
-      <div class="posts-grid">
-<a class="post-card" href="ai-slop.html" data-i18n-attr="href:blog.ai_slop.url"><div class="idx">B / 03</div><div class="thumb" style="aspect-ratio:4/3"><img src="../assets/blog/ai-slop/cover-trash-can.jpg" data-i18n-attr="src:blog.ai_slop.cover,alt:blog.ai_slop.cover_alt" alt="AI-slop: 20 прикладів і промпт для створення сайту" width="1448" height="1086"></div><h2 data-i18n="blog.ai_slop.title">Як зробити сайт з AI, щоб він не виглядав як AI-slop</h2><p data-i18n="blog.ai_slop.body">20 прикладів, рекомендації та готовий промпт для ШІ. Перевірка структури, типографіки, декору й текстів. UA + EN.</p><div class="meta"><span>2026 · 12 · 21</span><span class="arr">→</span></div></a>
-
-        <a class="post-card" href="dark-patterns.html">
-          <div class="thumb">
-            <img src="../assets/blog/dark-patterns/cover.svg" alt="Dark patterns - cover" />
-          </div>
-          <h2>Dark patterns. 20 способів, як інтерфейси крадуть твій час, гроші і дані.</h2>
-          <p>Двадцять патернів у п'яти родинах: Sneaking, Urgency, Obstruction, Forced Action, Misdirection. Кейси - Amazon (FTC 2023), Booking (EU 2019), Adobe (FTC 2024). UA + EN.</p>
-          <div class="meta">
-            <span>2026 · 04 · 30</span>
-            <span class="arr">→</span>
-          </div>
-        </a>
-
-        <a class="post-card" href="figma-ne-vmerla.html">
-          <div class="thumb">
-            <img src="../assets/blog/figma-ne-vmerla/cover.svg" alt="Figma не вмерла - cover" />
-          </div>
-          <h2>Figma не вмерла. Не зовсім.</h2>
-          <p>Чому Figma все ще потрібна, навіть коли ти шипиш дизайн прямо в коді через Claude Code. Реальний кейс з PR і токенами.</p>
-          <div class="meta">
-            <span>2026 · 04 · 29</span>
-            <span class="arr">→</span>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <div class="wrap">
-      <div class="foot-inner">
-        <div class="foot-left">
-          <span>SHAIN</span>
-          <span class="hair" aria-hidden="true"></span>
-          <span>© 2026 · Dmytro Shain</span>
-        </div>
-        <div class="foot-right">
-          <a href="../index.html#about" data-i18n="nav.about">About</a>
-          <a href="../index.html#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-          <a href="../index.html#products" data-i18n="nav.products">Products</a>
-          <a href="../index.html#contacts" data-i18n="nav.contacts">Contacts</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../assets/analytics.js" defer></script>
-</body>
-</html>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=active-3">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog · Dmytro Shain</title>
+<meta name="description" content="Dmytro Shain on product design, AI and building interfaces in code.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="../third.css">
+<script defer src="../common.js"></script>
+<link rel="stylesheet" href="../motion.css">
+<script defer src="../motion.js"></script>
+<link rel="stylesheet" href="../design.css"><script defer src="../design.js"></script><!-- seo -->
+<link rel="canonical" href="https://shain.one/blog/">
+<link rel="alternate" hreflang="en" href="https://shain.one/blog/">
+<link rel="alternate" hreflang="uk" href="https://shain.one/blog/uk.html">
+<link rel="alternate" hreflang="x-default" href="https://shain.one/blog/">
+<meta property="og:title" content="Blog · Dmytro Shain">
+<meta property="og:description" content="Dmytro Shain on product design, AI and building interfaces in code.">
+<meta property="og:url" content="https://shain.one/blog/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shain.one/media/small/p0.webp">
+<!-- end seo -->
+</head><body class="detail"><header class="island" aria-label="Site navigation">
+  <a class="wordmark" href="../index.html#home" aria-label="Dmytro Shain, home"><span class="mark"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 14 14 2h27l-8 9H17l-3 3h25L39 21 26 34H0l8-9h15l4-4H2Z"/></svg></span><span class="brand-name">SHAIN</span></a>
+  <nav id="navlinks" aria-label="Main navigation">
+    <a href="../index.html#work"><span>Work</span></a>
+    <a href="../index.html#experience"><span>Experience</span></a>
+    <a href="../index.html#products"><span>Products</span></a>
+    <a href="../blog/index.html" aria-current="page" class="active"><span>Blog</span></a>
+    <a href="../index.html#contacts" class="nav-cta"><span>Contact</span></a>
+  <div class="mobile-lang"><a href="../blog/index.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="../blog/uk.html" hreflang="uk" lang="uk"><span aria-hidden="true">🇺🇦</span> Українська</a></div></nav>
+  <div class="actions"><details class="language"><summary lang="en">EN</summary><div><a href="../blog/index.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="../blog/uk.html" hreflang="uk" lang="uk"><span aria-hidden="true">🇺🇦</span> Українська</a></div></details><a class="cv" href="https://drive.google.com/file/d/127bQoLxlEWGCxUCNFdW9AwNd5LukdI6K/view" target="_blank" rel="noopener">CV ↗</a><button id="expand" class="icon" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks" data-icon="menu"></button></div>
+</header><main><div class="column"><article class="story journal" id="blog"><a class="back" href="../index.html">← Home</a><h1>Blog</h1><a href="../blog/ai-slop-en.html" class="row"><img alt="" src="../media/blog/ai-slop/cover-trash-can-en.jpg" loading="lazy"><div><h3>How to build an AI website that doesn’t look like AI slop</h3><time datetime="2026-12-21">21.12.2026</time></div></a><a href="../blog/dark-patterns.html" class="row"><img alt="" src="../media/blog/dark-patterns/cover.webp" loading="lazy"><div><h3>20 dark patterns in interface design</h3><time datetime="2026-04-30">30.04.2026</time></div></a><a href="../blog/figma-ne-vmerla-en.html" class="row"><img alt="" src="../media/blog/figma-ne-vmerla/cover.webp" loading="lazy"><div><h3>Figma isn’t dead. Not quite.</h3><time datetime="2026-04-29">29.04.2026 · Українською</time></div></a></article><footer class="story-end"><a href="../index.html">← Home</a><div class="connect"><button class="address" type="button" aria-label="Copy email web.shain@gmail.com"><span data-icon="mail">web.shain@gmail.com</span><i data-icon="copy"></i><output aria-live="polite"></output></button><a href="https://t.me/d_shain" target="_blank" rel="noopener noreferrer" class="tele" data-icon="tg" title="Message me on Telegram" aria-label="Message me on Telegram" data-contact="telegram"></a></div></footer><div class="footline"><div class="socials"><a href="https://github.com/Dishain" target="_blank" rel="noopener noreferrer" data-icon="git" aria-label="GitHub" title="GitHub"></a><a href="https://x.com/DimaShain" target="_blank" rel="noopener noreferrer" data-icon="x" aria-label="X" title="X"></a><a href="https://dribbble.com/DShain" target="_blank" rel="noopener noreferrer" data-icon="dribbble" aria-label="Dribbble" title="Dribbble"></a><a href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer" data-icon="tg" aria-label="Telegram channel" title="Telegram channel"></a></div><div><a href="../privacy.html">Privacy</a><a href="../credits.html">Credits</a></div><button class="icon" id="theme" data-icon="moon" aria-label="Change theme"></button></div><small>© 2026 Dmytro Shain <span aria-hidden="true">❤️</span></small><button class="up" aria-label="Back to top" hidden>↑</button></div></main></body></html>

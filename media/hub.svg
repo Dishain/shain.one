@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+<defs>
+<linearGradient id="edge" x2=".45" y2="1"><stop stop-color="#f8faff"/><stop offset=".45" stop-color="#967eff"/><stop offset=".8" stop-color="#6246e5"/><stop offset="1" stop-color="#252196"/></linearGradient>
+<radialGradient id="face" cx=".35" cy=".35" r=".7"><stop stop-color="#9384ff"/><stop offset=".72" stop-color="#6451ed"/><stop offset="1" stop-color="#4632bf"/></radialGradient>
+<path id="gem" d="M53 5 Q60 1 67 5 L110 30 Q118 35 118 44 V96 Q118 105 110 110 L67 135 Q60 139 53 135 L10 110 Q2 105 2 96 V44 Q2 35 10 30Z"/>
+</defs>
+<use href="#gem" fill="url(#edge)" stroke="#8773ff" stroke-width="1.6"/>
+<use href="#gem" transform="translate(4 4.5) scale(.933)" fill="url(#face)" stroke="#d4cbff" stroke-width="1.5"/>
+<use href="#gem" transform="translate(4 4.5) scale(.933)" fill="none" stroke="#fff" stroke-dasharray="36 355" stroke-width="2.2"><animate attributeName="stroke-dashoffset" from="0" to="-391" dur="6s" repeatCount="indefinite"/></use>
+<style>@media(prefers-reduced-motion:reduce){use:last-of-type{display:none}}</style></svg>

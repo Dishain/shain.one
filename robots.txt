@@ -1,52 +1,7 @@
-# shain.one - robots.txt
-# https://www.rfc-editor.org/rfc/rfc9309
-# Per Brignull/Vercel-MERJ research, robots.txt is honored by major AI crawlers.
-
-# ===== Search & general crawlers =====
-User-agent: *
-Allow: /
-
-# Apple (Siri, Spotlight) - renders JS, indexes
-User-agent: AppleBot
-Allow: /
-
-# ===== AI search assistants (allow - they cite sources) =====
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: Claude-SearchBot
+User-agent: *
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
-
-# ===== AI training crawlers (allow - we want models to know DIIVO) =====
-User-agent: GPTBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-User-agent: Meta-ExternalAgent
-Allow: /
-
-User-agent: Amazonbot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: cohere-ai
-Allow: /
-
-# ===== Sitemap =====
 Sitemap: https://shain.one/sitemap.xml

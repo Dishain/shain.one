@@ -1,123 +1,66 @@
 <!doctype html>
-<html lang="en" data-page-lang="en" data-alternate-url="ai-slop.html">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How to build an AI website that does not look like AI slop · SHAIN</title>
-<meta name="description" content="20 signs of AI slop in web design, with visual examples, practical advice, and a copyable prompt for building more considered AI websites."><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=active-3">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to build an AI website that does not look like AI slop · Dmytro Shain</title>
+<meta name="description" content="A 20-point design checklist with interface examples and a reusable prompt to improve typography, layout and copy on AI-generated websites.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="../third.css">
+<script defer src="../common.js"></script>
+<link rel="stylesheet" href="../motion.css">
+<script defer src="../motion.js"></script>
+<link rel="stylesheet" href="../design.css"><script defer src="../design.js"></script><!-- seo -->
 <link rel="canonical" href="https://shain.one/blog/ai-slop-en.html">
-<link rel="alternate" hreflang="uk" href="https://shain.one/blog/ai-slop.html">
 <link rel="alternate" hreflang="en" href="https://shain.one/blog/ai-slop-en.html">
-<link rel="alternate" hreflang="x-default" href="https://shain.one/blog/ai-slop.html">
-<meta property="og:site_name" content="shain.one"><meta property="og:type" content="article"><meta property="og:url" content="https://shain.one/blog/ai-slop-en.html">
-<meta property="og:title" content="How to build an AI website that does not look like AI slop"><meta property="og:description" content="20 signs of AI slop in web design, with visual examples, practical advice, and a copyable prompt for building more considered AI websites.">
-<meta property="og:image" content="https://shain.one/assets/blog/ai-slop/cover-trash-can-en.jpg"><meta property="og:image:alt" content="Generic website design examples in a metal trash can">
-<meta property="og:image:width" content="1448"><meta property="og:image:height" content="1086"><meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-12-21T15:00:00+01:00"><meta property="article:author" content="Dmytro Shain">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to build an AI website that does not look like AI slop"><meta name="twitter:description" content="20 signs of AI slop in web design, with visual examples, practical advice, and a copyable prompt for building more considered AI websites."><meta name="twitter:image" content="https://shain.one/assets/blog/ai-slop/cover-trash-can-en.jpg">
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Doto:wght@700&amp;display=swap" rel="stylesheet">
-  <!-- Set theme before first paint (theme.js re-applies + wires toggles) -->
-  <script>
-    (function(){
-      document.documentElement.classList.add("js");
-      try{
-        var t = localStorage.getItem("shain.theme")
-          || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        if (t === "light") document.documentElement.setAttribute("data-theme","light");
-      }catch(e){}
-    })();
-  </script>
-<link rel="stylesheet" href="../assets/inner.css"><link rel="stylesheet" href="../assets/ai-slop.css?v=2">
-<script src="../assets/i18n.shell.js" defer></script><script src="../assets/theme.js" defer></script><script src="../assets/nav.js" defer></script><script src="../assets/article-tools.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to build an AI website that does not look like AI slop","description":"20 signs of AI slop in web design, with visual examples, practical advice, and a copyable prompt for building more considered AI websites.","image":"https://shain.one/assets/blog/ai-slop/cover-trash-can-en.jpg","url":"https://shain.one/blog/ai-slop-en.html","mainEntityOfPage":"https://shain.one/blog/ai-slop-en.html","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Person","name":"Dmytro Shain","url":"https://shain.one/"},"publisher":{"@type":"Person","name":"Dmytro Shain","url":"https://shain.one/"}}</script>
-</head><body>
-  <nav class="top">
-    <div class="nav-inner">
-      <a href="../index.html" class="brand">
-        <span class="dot" aria-hidden="true"></span>
-        SHAIN
-      </a>
-      <div class="nav-links">
-        <a href="../index.html#about" data-i18n="nav.about">About</a>
-        <a href="../index.html#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-        <div class="has-menu" role="none">
-          <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">
-            <span data-i18n="nav.products">Products</span> <span class="caret" aria-hidden="true"></span>
-          </button>
-          <div class="menu" role="menu">
-            <a href="/shainbox?utm_source=shain.one&amp;utm_medium=nav_dropdown&amp;utm_campaign=shainbox" target="_blank" rel="noopener noreferrer" role="menuitem">
-              <span class="ttl">ShainBox</span>
-              <span class="arr" aria-hidden="true">↗</span>
-              <span class="sub" data-i18n="nav.products.shainbox.sub">Desktop · Design refs</span>
-            </a>
-            <a href="https://github.com/Dishain/Shain-Design-System-Skill" target="_blank" rel="noopener noreferrer" role="menuitem">
-              <span class="ttl">Design Architect</span>
-              <span class="arr" aria-hidden="true">↗</span>
-              <span class="sub" data-i18n="nav.products.architect.sub">Claude Code skill · GitHub</span>
-            </a>
-            <a href="https://dishain.github.io/ai-designers/?utm_source=shain.one&amp;utm_medium=nav_dropdown&amp;utm_campaign=ai-for-designers-ua" target="_blank" rel="noopener noreferrer" role="menuitem">
-              <span class="ttl">AI for Designers</span>
-              <span class="arr" aria-hidden="true">↗</span>
-              <span class="sub" data-i18n="nav.courses.ua.sub">Ukrainian · Self-paced</span>
-            </a>
-            <a href="https://dishain.github.io/ai-for-designers-en/?utm_source=shain.one&amp;utm_medium=nav_dropdown&amp;utm_campaign=ai-for-designers-en" target="_blank" rel="noopener noreferrer" role="menuitem">
-              <span class="ttl">AI for Designers</span>
-              <span class="arr" aria-hidden="true">↗</span>
-              <span class="sub" data-i18n="nav.courses.en.sub">English · Self-paced</span>
-            </a>
-          </div>
-        </div>
-        <a href="./" class="active" data-i18n="nav.blog">Blog</a>
-        <a href="../index.html#contacts" data-i18n="nav.contacts">Contacts</a>
-      </div>
-      <div class="nav-right" style="display:inline-flex;align-items:center;gap:8px;justify-self:end;">
-        <div class="tools" aria-label="Site preferences">
-          <button class="tool-btn" type="button" data-theme-btn aria-label="Toggle color theme">
-            <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          </button>
-          <button class="tool-btn lang-btn" type="button" data-lang-btn aria-label="Switch language">
-            <span class="lang-current">EN</span><span class="lang-sep">/</span><span class="lang-other">UA</span>
-          </button>
-        </div>
-        <a href="mailto:web.shain@gmail.com" class="nav-cta">
-          <span class="dot" aria-hidden="true"></span>
-          <span data-i18n="nav.email_cta">Email me</span>
-        </a>
-      </div>
-    </div>
-  </nav>
-<main id="main"><article class="article-shell">
-<p><a href="index.html" data-i18n="nav.back_to_blog">Back to blog</a></p>
-<h1>How to build an AI website that does not look like AI slop</h1>
-<div class="article-meta"><span>Dmytro Shain</span><time datetime="2026-12-21">21.12.2026</time><span>20 examples + prompt</span></div>
-<p class="lede">These techniques are not mistakes on their own and do not prove a website was made with AI.<br>The question is why you use them and how they work together.</p>
+<link rel="alternate" hreflang="uk" href="https://shain.one/blog/ai-slop.html">
+<link rel="alternate" hreflang="x-default" href="https://shain.one/blog/ai-slop-en.html">
+<meta property="og:title" content="How to build an AI website that does not look like AI slop · Dmytro Shain">
+<meta property="og:description" content="A 20-point design checklist with interface examples and a reusable prompt to improve typography, layout and copy on AI-generated websites.">
+<meta property="og:url" content="https://shain.one/blog/ai-slop-en.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://shain.one/media/blog/ai-slop/cover-trash-can-en.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to build an AI website that does not look like AI slop","description":"A 20-point design checklist with interface examples and a reusable prompt to improve typography, layout and copy on AI-generated websites.","datePublished":"2026-12-21","image":"https://shain.one/media/blog/ai-slop/cover-trash-can-en.jpg","mainEntityOfPage":"https://shain.one/blog/ai-slop-en.html","inLanguage":"en","author":{"@type":"Person","name":"Dmytro Shain","url":"https://shain.one/"}}</script>
+<!-- end seo -->
+</head><body class="detail"><header class="island" aria-label="Site navigation">
+  <a class="wordmark" href="../index.html#home" aria-label="Dmytro Shain, home"><span class="mark"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 14 14 2h27l-8 9H17l-3 3h25L39 21 26 34H0l8-9h15l4-4H2Z"/></svg></span><span class="brand-name">SHAIN</span></a>
+  <nav id="navlinks" aria-label="Main navigation">
+    <a href="../index.html#work"><span>Work</span></a>
+    <a href="../index.html#experience"><span>Experience</span></a>
+    <a href="../index.html#products"><span>Products</span></a>
+    <a href="../blog/index.html"><span>Blog</span></a>
+    <a href="../index.html#contacts" class="nav-cta"><span>Contact</span></a>
+  <div class="mobile-lang"><a href="../blog/ai-slop-en.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="../blog/ai-slop.html" hreflang="uk" lang="uk"><span aria-hidden="true">🇺🇦</span> Українська</a></div></nav>
+  <div class="actions"><details class="language"><summary lang="en">EN</summary><div><a href="../blog/ai-slop-en.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="../blog/ai-slop.html" hreflang="uk" lang="uk"><span aria-hidden="true">🇺🇦</span> Українська</a></div></details><a class="cv" href="https://drive.google.com/file/d/127bQoLxlEWGCxUCNFdW9AwNd5LukdI6K/view" target="_blank" rel="noopener">CV ↗</a><button id="expand" class="icon" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks" data-icon="menu"></button></div>
+</header><main><div class="column"><div class="reading"><article class="story post" data-list-title="How to build an AI website that doesn’t look like AI slop"><a class="back" href="../blog/index.html">← Blog</a><div class="kicker">Dmytro Shain　/　21.12.2026</div><h1>How to build an AI website that does not look like AI slop</h1>
 
-<figure class="cover"><img src="../assets/blog/ai-slop/cover-trash-can-en.jpg" alt="Generic website design examples in a metal trash can" width="1448" height="1086" fetchpriority="high"></figure>
+<p class="lead">These techniques are not mistakes on their own and do not prove a website was made with AI.<br>The question is why you use them and how they work together.</p>
+
+<figure class="cover"><img src="../media/blog/ai-slop/cover-trash-can-en.jpg" alt="Generic website design examples in a metal trash can" width="1448" height="1086" fetchpriority="high"></figure>
 <details class="toc"><summary>Contents: 20 checks and a ready-to-use prompt</summary><ol><li><a href="#point-1">Arrows on every button</a></li><li><a href="#point-2">Dots between words</a></li><li><a href="#point-3">Eyebrows above every section</a></li><li><a href="#point-4">Cream backgrounds by default</a></li><li><a href="#point-5">One italic word in the headline</a></li><li><a href="#point-6">Sparkle icons everywhere</a></li><li><a href="#point-7">Everything in cards</a></li><li><a href="#point-8">The word quiet in marketing copy</a></li><li><a href="#point-9">Numbering every section</a></li><li><a href="#point-10">Pulsing green dots</a></li><li><a href="#point-11">Blurred glows behind the hero</a></li><li><a href="#point-12">Instrument Serif by default</a></li><li><a href="#point-13">Colored left borders</a></li><li><a href="#point-14">Three cards with icons in a row</a></li><li><a href="#point-15">Pill badges above headlines</a></li><li><a href="#point-16">The word real in headlines</a></li><li><a href="#point-17">Invented metrics</a></li><li><a href="#point-18">Two-word sentences</a></li><li><a href="#point-19">Sections fading in on scroll</a></li><li><a href="#point-20">Dithering: images made of dots</a></li><li><a href="#prompt">Prompt for your AI agent</a></li><li><a href="#questions">Frequently asked questions</a></li></ol></details>
-<section aria-labelledby="point-1"><h2 id="point-1">1. Arrows on every button</h2><figure><a href="../assets/blog/ai-slop/01.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/01.jpg" alt="Arrows on every button" loading="lazy" decoding="async" width="1600" height="631"></a></figure><p>Do not automatically add an arrow to every action. Keep it where it helps explain a direction or navigation.</p></section>
-<section aria-labelledby="point-2"><h2 id="point-2">2. Dots between words</h2><figure><a href="../assets/blog/ai-slop/02.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/02.jpg" alt="Dots between words" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Separators such as “macOS · Linux · Windows” can make sense. Check whether they are repeated everywhere as a decorative template.</p></section>
-<section aria-labelledby="point-3"><h2 id="point-3">3. Eyebrows above every section</h2><figure><a href="../assets/blog/ai-slop/03.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/03.jpg" alt="Eyebrows above every section" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>A small label above a heading is useful when it adds context. Not every block needs another layer of text.</p></section>
-<section aria-labelledby="point-4"><h2 id="point-4">4. Cream backgrounds by default</h2><figure><a href="../assets/blog/ai-slop/04.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/04.jpg" alt="Cream backgrounds by default" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Choose a palette that fits the product. A cream background is fine, but it should not be the automatic answer to “make it stylish.”</p></section>
-<section aria-labelledby="point-5"><h2 id="point-5">5. One italic word in the headline</h2><figure><a href="../assets/blog/ai-slop/05.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/05.jpg" alt="One italic word in the headline" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Do not italicize a random word just for effect. Emphasis should follow the meaning and the overall typography.</p></section>
-<section aria-labelledby="point-6"><h2 id="point-6">6. Sparkle icons everywhere</h2><figure><a href="../assets/blog/ai-slop/06.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/06.jpg" alt="Sparkle icons everywhere" loading="lazy" decoding="async" width="1600" height="632"></a></figure><p>A sparkle does not explain every feature better than text. Use it where it has a clear meaning.</p></section>
-<section aria-labelledby="point-7"><h2 id="point-7">7. Everything in cards</h2><figure><a href="../assets/blog/ai-slop/07.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/07.jpg" alt="Everything in cards" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Do not wrap every paragraph in a rectangle. Choose a format that fits the content: a list, an example, a product screenshot, a comparison, or plain text.</p></section>
-<section aria-labelledby="point-8"><h2 id="point-8">8. The word quiet in marketing copy</h2><figure><a href="../assets/blog/ai-slop/08.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/08.jpg" alt="The word quiet in marketing copy" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Check whether “quiet” and “calm” actually describe the user experience or merely create a mood.</p></section>
-<section aria-labelledby="point-9"><h2 id="point-9">9. Numbering every section</h2><figure><a href="../assets/blog/ai-slop/09.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/09.jpg" alt="Numbering every section" loading="lazy" decoding="async" width="1600" height="631"></a></figure><p>Numbers help explain a sequence of steps. If blocks can be read in any order, numbering may be unnecessary.</p></section>
-<section aria-labelledby="point-10"><h2 id="point-10">10. Pulsing green dots</h2><figure><a href="../assets/blog/ai-slop/10.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/10.jpg" alt="Pulsing green dots" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>An indicator should communicate a real status: online, availability, or system health. Do not add it just to make a page feel “alive.”</p></section>
-<section aria-labelledby="point-11"><h2 id="point-11">11. Blurred glows behind the hero</h2><figure><a href="../assets/blog/ai-slop/11.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/11.jpg" alt="Blurred glows behind the hero" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Check whether the glow supports the composition and the product’s style. If it is just another effect, try a version without it.</p></section>
-<section aria-labelledby="point-12"><h2 id="point-12">12. Instrument Serif by default</h2><figure><a href="../assets/blog/ai-slop/12.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/12.jpg" alt="Instrument Serif by default" loading="lazy" decoding="async" width="1600" height="631"></a></figure><p>Choose a font for its character and readability, and check support for the languages you need. Popularity alone is no reason to use it in every project.</p></section>
-<section aria-labelledby="point-13"><h2 id="point-13">13. Colored left borders</h2><figure><a href="../assets/blog/ai-slop/13.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/13.jpg" alt="Colored left borders" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>A colored left border can identify a quote, a warning, or a category. Without meaning, it is simply repeated decoration.</p></section>
-<section aria-labelledby="point-14"><h2 id="point-14">14. Three cards with icons in a row</h2><figure><a href="../assets/blog/ai-slop/14.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/14.jpg" alt="Three cards with icons in a row" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>This was common even before AI. Do not force the product’s benefits into three identical columns. The number and structure of blocks should follow the actual content.</p></section>
-<section aria-labelledby="point-15"><h2 id="point-15">15. Pill badges above headlines</h2><figure><a href="../assets/blog/ai-slop/15.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/15.jpg" alt="Pill badges above headlines" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Keep “New,” “v2.4,” and similar badges when they communicate information that is both relevant and current.</p></section>
-<section aria-labelledby="point-16"><h2 id="point-16">16. The word real in headlines</h2><figure><a href="../assets/blog/ai-slop/16.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/16.jpg" alt="The word real in headlines" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Phrases such as “for real work” sound convincing but explain little. Name a specific task or outcome.</p></section>
-<section aria-labelledby="point-17"><h2 id="point-17">17. Invented metrics</h2><figure><a href="../assets/blog/ai-slop/17.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/17.jpg" alt="Invented metrics" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Do not publish percentages, customer counts, or reliability claims invented by AI for a mockup. Use verified data or remove the block.</p></section>
-<section aria-labelledby="point-18"><h2 id="point-18">18. Two-word sentences</h2><figure><a href="../assets/blog/ai-slop/18.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/18.jpg" alt="Two-word sentences" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Short phrases can work. Check whether readers still understand what you offer behind the rhythmic slogans.</p></section>
-<section aria-labelledby="point-19"><h2 id="point-19">19. Sections fading in on scroll</h2><figure><a href="../assets/blog/ai-slop/19.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/19.jpg" alt="Sections fading in on scroll" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Not every block needs to slide or fade in. Animation should help people understand the content without delaying access to it.</p></section>
-<section aria-labelledby="point-20"><h2 id="point-20">20. Dithering: images made of dots</h2><figure><a href="../assets/blog/ai-slop/20.jpg" target="_blank" rel="noopener"><img src="../assets/blog/ai-slop/20.jpg" alt="Dithering: images made of dots" loading="lazy" decoding="async" width="1600" height="631"></a></figure><p>This effect represents an image through patterns of dots. Use it as a deliberate stylistic choice, and check that it does not hide important details.</p></section>
+<section aria-labelledby="point-1"><h2 id="point-1">1. Arrows on every button</h2><figure><a href="../media/blog/ai-slop/01.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/01.jpg" alt="Arrows on every button" loading="lazy" decoding="async" width="1600" height="631"></a></figure><p>Do not automatically add an arrow to every action. Keep it where it helps explain a direction or navigation.</p></section>
+<section aria-labelledby="point-2"><h2 id="point-2">2. Dots between words</h2><figure><a href="../media/blog/ai-slop/02.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/02.jpg" alt="Dots between words" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Separators such as “macOS · Linux · Windows” can make sense. Check whether they are repeated everywhere as a decorative template.</p></section>
+<section aria-labelledby="point-3"><h2 id="point-3">3. Eyebrows above every section</h2><figure><a href="../media/blog/ai-slop/03.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/03.jpg" alt="Eyebrows above every section" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>A small label above a heading is useful when it adds context. Not every block needs another layer of text.</p></section>
+<section aria-labelledby="point-4"><h2 id="point-4">4. Cream backgrounds by default</h2><figure><a href="../media/blog/ai-slop/04.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/04.jpg" alt="Cream backgrounds by default" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Choose a palette that fits the product. A cream background is fine, but it should not be the automatic answer to “make it stylish.”</p></section>
+<section aria-labelledby="point-5"><h2 id="point-5">5. One italic word in the headline</h2><figure><a href="../media/blog/ai-slop/05.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/05.jpg" alt="One italic word in the headline" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Do not italicize a random word just for effect. Emphasis should follow the meaning and the overall typography.</p></section>
+<section aria-labelledby="point-6"><h2 id="point-6">6. Sparkle icons everywhere</h2><figure><a href="../media/blog/ai-slop/06.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/06.jpg" alt="Sparkle icons everywhere" loading="lazy" decoding="async" width="1600" height="632"></a></figure><p>A sparkle does not explain every feature better than text. Use it where it has a clear meaning.</p></section>
+<section aria-labelledby="point-7"><h2 id="point-7">7. Everything in cards</h2><figure><a href="../media/blog/ai-slop/07.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/07.jpg" alt="Everything in cards" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Do not wrap every paragraph in a rectangle. Choose a format that fits the content: a list, an example, a product screenshot, a comparison, or plain text.</p></section>
+<section aria-labelledby="point-8"><h2 id="point-8">8. The word quiet in marketing copy</h2><figure><a href="../media/blog/ai-slop/08.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/08.jpg" alt="The word quiet in marketing copy" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Check whether “quiet” and “calm” actually describe the user experience or merely create a mood.</p></section>
+<section aria-labelledby="point-9"><h2 id="point-9">9. Numbering every section</h2><figure><a href="../media/blog/ai-slop/09.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/09.jpg" alt="Numbering every section" loading="lazy" decoding="async" width="1600" height="631"></a></figure><p>Numbers help explain a sequence of steps. If blocks can be read in any order, numbering may be unnecessary.</p></section>
+<section aria-labelledby="point-10"><h2 id="point-10">10. Pulsing green dots</h2><figure><a href="../media/blog/ai-slop/10.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/10.jpg" alt="Pulsing green dots" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>An indicator should communicate a real status: online, availability, or system health. Do not add it just to make a page feel “alive.”</p></section>
+<section aria-labelledby="point-11"><h2 id="point-11">11. Blurred glows behind the hero</h2><figure><a href="../media/blog/ai-slop/11.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/11.jpg" alt="Blurred glows behind the hero" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Check whether the glow supports the composition and the product’s style. If it is just another effect, try a version without it.</p></section>
+<section aria-labelledby="point-12"><h2 id="point-12">12. Instrument Serif by default</h2><figure><a href="../media/blog/ai-slop/12.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/12.jpg" alt="Instrument Serif by default" loading="lazy" decoding="async" width="1600" height="631"></a></figure><p>Choose a font for its character and readability, and check support for the languages you need. Popularity alone is no reason to use it in every project.</p></section>
+<section aria-labelledby="point-13"><h2 id="point-13">13. Colored left borders</h2><figure><a href="../media/blog/ai-slop/13.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/13.jpg" alt="Colored left borders" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>A colored left border can identify a quote, a warning, or a category. Without meaning, it is simply repeated decoration.</p></section>
+<section aria-labelledby="point-14"><h2 id="point-14">14. Three cards with icons in a row</h2><figure><a href="../media/blog/ai-slop/14.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/14.jpg" alt="Three cards with icons in a row" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>This was common even before AI. Do not force the product’s benefits into three identical columns. The number and structure of blocks should follow the actual content.</p></section>
+<section aria-labelledby="point-15"><h2 id="point-15">15. Pill badges above headlines</h2><figure><a href="../media/blog/ai-slop/15.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/15.jpg" alt="Pill badges above headlines" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Keep “New,” “v2.4,” and similar badges when they communicate information that is both relevant and current.</p></section>
+<section aria-labelledby="point-16"><h2 id="point-16">16. The word real in headlines</h2><figure><a href="../media/blog/ai-slop/16.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/16.jpg" alt="The word real in headlines" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Phrases such as “for real work” sound convincing but explain little. Name a specific task or outcome.</p></section>
+<section aria-labelledby="point-17"><h2 id="point-17">17. Invented metrics</h2><figure><a href="../media/blog/ai-slop/17.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/17.jpg" alt="Invented metrics" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Do not publish percentages, customer counts, or reliability claims invented by AI for a mockup. Use verified data or remove the block.</p></section>
+<section aria-labelledby="point-18"><h2 id="point-18">18. Two-word sentences</h2><figure><a href="../media/blog/ai-slop/18.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/18.jpg" alt="Two-word sentences" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Short phrases can work. Check whether readers still understand what you offer behind the rhythmic slogans.</p></section>
+<section aria-labelledby="point-19"><h2 id="point-19">19. Sections fading in on scroll</h2><figure><a href="../media/blog/ai-slop/19.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/19.jpg" alt="Sections fading in on scroll" loading="lazy" decoding="async" width="1600" height="640"></a></figure><p>Not every block needs to slide or fade in. Animation should help people understand the content without delaying access to it.</p></section>
+<section aria-labelledby="point-20"><h2 id="point-20">20. Dithering: images made of dots</h2><figure><a href="../media/blog/ai-slop/20.jpg" target="_blank" rel="noopener"><img src="../media/blog/ai-slop/20.jpg" alt="Dithering: images made of dots" loading="lazy" decoding="async" width="1600" height="631"></a></figure><p>This effect represents an image through patterns of dots. Use it as a deliberate stylistic choice, and check that it does not hide important details.</p></section>
 <p class="source-note">Inspired by <a href="https://www.instagram.com/reel/DhGox1tOboV/" target="_blank" rel="noopener noreferrer">maxaieveryday</a>.<br>Explanations and recommendations are my adaptation. The examples were recreated from the original video with AI to improve readability.</p>
-<section aria-labelledby="prompt"><h2 id="prompt">A prompt to keep these patterns out of your website</h2><p>Copy these requirements into your task before building a website. Include your product, audience, and the main action you want users to take.</p><div class="copy-row"><button type="button" class="copy-prompt" data-copy-prompt>Copy prompt</button><a href="../assets/blog/ai-slop/prompt-en.txt" download>Download .txt</a></div><p class="prompt-status" data-copy-status role="status" aria-live="polite"></p><pre tabindex="0" aria-label="Copyable prompt"><code id="agent-prompt">Build the website using these requirements for design and copy. Apply them throughout the work without further reminders.
+<section aria-labelledby="prompt"><h2 id="prompt">A prompt to keep these patterns out of your website</h2><p>Copy these requirements into your task before building a website. Include your product, audience, and the main action you want users to take.</p><div class="copy-row"><button type="button" class="copy-prompt" data-copy-prompt>Copy prompt</button><a href="../media/blog/ai-slop/prompt-en.txt" download>Download .txt</a></div><p class="prompt-status" data-copy-status role="status" aria-live="polite"></p><pre tabindex="0" aria-label="Copyable prompt"><code id="agent-prompt">Build the website using these requirements for design and copy. Apply them throughout the work without further reminders.
 
 Before implementation, define a visual direction based on the product, audience, and tasks. Ask if critical information is missing. Do not fill gaps with invented facts.
 
@@ -147,24 +90,5 @@ These are not absolute bans on individual techniques. Use them deliberately when
 Before finishing, review the result against these requirements. Remove unsupported claims, unnecessary decoration, and repetitive templates. Check readability, contrast, the mobile layout, and clarity of the main action.</code></pre></section>
 <section class="faq" aria-labelledby="questions"><h2 id="questions">How to avoid AI slop when building a website</h2><p>This AI website design checklist helps review page structure, typography, animation, and copy. Start with product tasks and real content, then work through the 20 examples above. The prompt can be included in your AI agent’s task.</p><details><summary>What is AI slop in web design?</summary><p>The term describes generic or shallow generated output. A website may look polished while explaining very little about the product. This guide focuses on repeated choices in structure, typography, decoration, and marketing copy.</p></details><details><summary>How can I build an AI website without a generic look?</summary><p>Give the agent product and audience context, real content, and visual references. Review whether each choice helps readers understand the offer, find information, or complete an action. Use this checklist during that review.</p></details><details><summary>Are cards, italics, and cream backgrounds forbidden?</summary><p>No. None of these techniques makes a design bad on its own. Consider how appropriate they are, how often they repeat, and how they work together for the specific product.</p></details><details><summary>Does the prompt work with Claude Code, Cursor, or Codex?</summary><p>Yes. These are plain-language requirements for the output. Add them to your AI agent’s task along with product context. The prompt sets constraints but does not replace reviewing the finished website.</p></details></section>
 
-<p class="source-note">Read next: <a href="dark-patterns.html">Dark patterns: how interfaces influence user choices</a> · <a href="figma-ne-vmerla.html">Figma is not dead. Not quite.</a></p>
-</article></main>
-  <footer class="foot">
-    <div class="wrap">
-      <div class="foot-inner">
-        <div class="foot-left">
-          <span>SHAIN</span>
-          <span class="hair" aria-hidden="true"></span>
-          <span>© 2026 · Dmytro Shain</span>
-        </div>
-        <div class="foot-right">
-          <a href="../index.html#about" data-i18n="nav.about">About</a>
-          <a href="../index.html#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-          <a href="../index.html#products" data-i18n="nav.products">Products</a>
-          <a href="../index.html#contacts" data-i18n="nav.contacts">Contacts</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-<script src="../assets/analytics.js" defer></script>
-</body></html>
+<p class="source-note">Read next: <a href="../blog/dark-patterns.html">Dark patterns: how interfaces influence user choices</a> · <a href="../blog/figma-ne-vmerla-en.html">Figma is not dead. Not quite.</a></p>
+<div class="channel end-invite"><img src="../media/typing.webp" loading="lazy" alt=""><div><p>More on design, AI and coding in my Telegram channel.</p><a class="telegram-button" data-icon="tg" href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer">Join Telegram · UA</a></div><div class="signed" tabindex="0" aria-label="Dmytro Lehkov (Shain)"><svg class="autograph" aria-hidden="true" viewBox="0 0 260 121" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M17 70 Q12 113 37 78 Q65 39 63 17 Q55 54 38 84 C66 13 111 2 88 51 C65 105 36 77 61 67 Q72 62 77 75 Q83 85 115 45 Q88 87 126 63 C167 42 204 11 179 25 Q116 60 136 62 C182 68 64 132 95 92 Q111 68 209 10 Q146 73 160 60 Q172 48 170 56 Q170 65 193 44 Q178 68 199 51 T218 43"/><path pathLength="1" d="M31 99 Q102 61 242 55"/><path pathLength="1" d="M192 33l2 -3"/></svg><span>Dmytro Lehkov (Shain)</span></div></div></article><div class="channel rail"><div><p>I share design decisions, AI tools and experiments in code on my Ukrainian Telegram channel.</p><a class="telegram-button" data-icon="tg" href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer">Join Telegram · UA</a></div></div></div><footer class="story-end"><a href="../blog/index.html">← Blog</a><div class="connect"><button class="address" type="button" aria-label="Copy email web.shain@gmail.com"><span data-icon="mail">web.shain@gmail.com</span><i data-icon="copy"></i><output aria-live="polite"></output></button><a href="https://t.me/d_shain" target="_blank" rel="noopener noreferrer" class="tele" data-icon="tg" title="Message me on Telegram" aria-label="Message me on Telegram" data-contact="telegram"></a></div></footer><div class="footline"><div class="socials"><a href="https://github.com/Dishain" target="_blank" rel="noopener noreferrer" data-icon="git" aria-label="GitHub" title="GitHub"></a><a href="https://x.com/DimaShain" target="_blank" rel="noopener noreferrer" data-icon="x" aria-label="X" title="X"></a><a href="https://dribbble.com/DShain" target="_blank" rel="noopener noreferrer" data-icon="dribbble" aria-label="Dribbble" title="Dribbble"></a><a href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer" data-icon="tg" aria-label="Telegram channel" title="Telegram channel"></a></div><div><a href="../privacy.html">Privacy</a><a href="../credits.html">Credits</a></div><button class="icon" id="theme" data-icon="moon" aria-label="Change theme"></button></div><small>© 2026 Dmytro Shain <span aria-hidden="true">❤️</span></small><button class="up" aria-label="Back to top" hidden>↑</button></div></main></body></html>

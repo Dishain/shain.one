@@ -1,0 +1,84 @@
+*{box-sizing:border-box}
+:root{--ink:#131311;--paper:#f4f3ef;--accent:#fa4a19;--gap:4vw}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.35 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em}
+a,button{color:inherit;text-decoration:none;cursor:pointer;transition:color .2s,background .2s}
+button{border:0;background:none;padding:0;font:inherit}
+a:hover,button:hover{color:#d83400}
+svg,img{display:block;width:100%;height:auto;fill:currentColor}
+header,footer,.tools,.logo,nav,.contact,.caption,#writing>a{display:flex;align-items:center;justify-content:space-between}
+header,footer{margin:0 var(--gap);height:clamp(78px,7vw,125px);font-size:clamp(15px,1.14vw,22px)}
+.logo{font-size:1.26em;font-weight:700;letter-spacing:-.06em;gap:.55em}
+.logo svg{width:1.83em}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:2.6vw}
+.tools{gap:2vw}
+#lang{font-size:.84em;font-weight:600;word-spacing:.12em}
+#lang span{color:#888}
+.contact{gap:1em;padding:.78em 1.36em;border-radius:4em;background:var(--ink);color:white}
+.contact:hover{background:#d83400;color:white}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2,h3,p{margin:0}
+.hero{height:51vw;position:relative;overflow:hidden;border-bottom:1px solid var(--ink);isolation:isolate;user-select:none}
+h1{position:absolute;inset:1.4vw var(--gap) auto}
+.portrait{position:absolute;bottom:0;left:50%;width:32vw;transform:translateX(-50%);pointer-events:none}
+.portrait:before{content:"";position:absolute;inset:74% -20% -24%;background:#090909;border-radius:50% 50% 0 0/78% 78% 0 0}
+#face{position:relative;mask-image:linear-gradient(to bottom,black 74%,transparent 99%),linear-gradient(to right,transparent,black 12% 88%,transparent);mask-composite:intersect}
+.object{position:absolute;pointer-events:none;will-change:transform;filter:drop-shadow(0 .8vw .65vw #21120324)}
+.arrow{width:14vw;left:23%;bottom:13vw;rotate:-11deg}
+.star{width:12vw;right:20%;bottom:19vw;rotate:12deg}
+.role,.intro{position:absolute;bottom:3.4vw}
+.role{left:var(--gap)}
+.role h2{font-size:2.75vw;line-height:1.01;font-weight:550;letter-spacing:-.064em}
+.role p{color:#595955;font-size:1.19vw;margin-top:1.2vw}
+.intro{right:var(--gap);width:20.8%;font-size:1.44vw;line-height:1.24;letter-spacing:-.038em}
+.line{display:inline-flex;gap:1em;border-bottom:1px solid;padding-bottom:.24em;margin-top:1.45em;font-size:.86em;font-weight:550}
+main>section:not(.hero){padding:6vw var(--gap) 8vw}
+.caption{font:500 clamp(12px,.96vw,18px)/1.4 Menlo,monospace;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:4vw;align-self:start;gap:2em}
+#about{display:grid;grid-template-columns:20% 1fr;gap:6%}
+.story h2{font-size:4.7vw;line-height:1.01;font-weight:500;letter-spacing:-.063em}
+em{color:#be380d;font-style:normal}
+.story p{max-width:31em;font-size:clamp(20px,1.8vw,38px);margin-top:2em;line-height:1.3}
+.story a{font-size:clamp(16px,1.25vw,24px)}
+#work{background:#171715;color:var(--paper)}
+#work h2,#writing h2{font-size:8vw;line-height:1;letter-spacing:-.075em;font-weight:500;margin-bottom:4vw}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:5vw 2.4vw}
+.projects a:first-child{grid-column:1/-1}
+.projects div{overflow:hidden}
+.projects img{transition:transform .65s;aspect-ratio:1.6;object-fit:cover}
+.projects a:hover img{transform:scale(1.035)}
+.projects h3,#writing>a{font-size:clamp(24px,2.4vw,48px);font-weight:500;letter-spacing:-.05em}
+.projects h3{margin:.65em 0 .1em}
+.projects p{font-size:clamp(16px,1.32vw,26px);color:#c7c7c3}
+#writing>a{padding:.8em 0;border-top:1px solid #aaa}
+footer{border-top:1px solid}
+footer a:first-child{margin-right:auto}
+footer a+a{margin-left:3vw}
+:lang(uk) .role h2{font-size:2.22vw}
+@media(max-width:760px){
+:root{--gap:5vw}
+header{height:75px;font-size:14px}
+.logo{font-size:17px}
+nav{top:76px;width:90%;justify-content:space-evenly;border-block:1px solid #cbc9c4;padding:10px 0}
+.tools{gap:3vw}
+.contact{padding:10px 14px;gap:6px}
+.hero{margin-top:60px;height:calc(100vw + 170px)}
+.portrait{width:65vw;bottom:170px}
+h1{top:3vw}
+.arrow{width:24vw;bottom:calc(170px + 24vw);left:2%}
+.star{width:22vw;bottom:calc(170px + 45vw);right:2%}
+.role,.intro{background:var(--paper);bottom:0;height:170px;width:50%;padding:22px 4vw 0 var(--gap);border-top:1px solid;left:0}
+.intro{left:50%;font-size:clamp(14px,3.8vw,20px);padding-left:0}
+.role h2,:lang(uk) .role h2{font-size:clamp(18px,5.1vw,30px)}
+.role p{font-size:14px;margin-top:16px}
+.line{margin-top:1em}
+main>section:not(.hero){padding-block:52px}
+#about,.projects{display:block}
+.caption{margin-bottom:35px}
+.story h2{font-size:8.4vw}
+.story p{font-size:18px;margin-top:22px}
+#work h2,#writing h2{font-size:11vw;margin-bottom:26px}
+.projects a{display:block;margin-top:35px}
+footer{font-size:13px}
+}
+@media(max-width:380px){.logo{font-size:14px}.contact{padding:8px}.role h2,:lang(uk) .role h2{font-size:16px}.intro{font-size:13px}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

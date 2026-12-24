@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=active-3">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dark patterns. 20 способів, як інтерфейси крадуть твій час, гроші і дані. · Dmytro Shain</title>
+<meta name="description" content="20 темних патернів у дизайні інтерфейсів із прикладами. Як розпізнати приховані платежі, пастки підписок і маніпуляції вибором.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="../third.css">
+<script defer src="../common.js"></script>
+<link rel="stylesheet" href="../motion.css">
+<script defer src="../motion.js"></script>
+<link rel="stylesheet" href="../design.css"><script defer src="../design.js"></script><!-- seo -->
+<link rel="canonical" href="https://shain.one/blog/dark-patterns-uk.html">
+<link rel="alternate" hreflang="en" href="https://shain.one/blog/dark-patterns.html">
+<link rel="alternate" hreflang="uk" href="https://shain.one/blog/dark-patterns-uk.html">
+<link rel="alternate" hreflang="x-default" href="https://shain.one/blog/dark-patterns.html">
+<meta property="og:title" content="Dark patterns. 20 способів, як інтерфейси крадуть твій час, гроші і дані. · Dmytro Shain">
+<meta property="og:description" content="20 темних патернів у дизайні інтерфейсів із прикладами. Як розпізнати приховані платежі, пастки підписок і маніпуляції вибором.">
+<meta property="og:url" content="https://shain.one/blog/dark-patterns-uk.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://shain.one/media/blog/dark-patterns/cover.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Dark patterns. 20 способів, як інтерфейси крадуть твій час, гроші і дані.","description":"20 темних патернів у дизайні інтерфейсів із прикладами. Як розпізнати приховані платежі, пастки підписок і маніпуляції вибором.","datePublished":"2026-04-30","image":"https://shain.one/media/blog/dark-patterns/cover.webp","mainEntityOfPage":"https://shain.one/blog/dark-patterns-uk.html","inLanguage":"uk","author":{"@type":"Person","name":"Dmytro Shain","url":"https://shain.one/"}}</script>
+<!-- end seo -->
+</head><body class="detail"><header class="island" aria-label="Site navigation">
+  <a class="wordmark" href="../uk.html#home" aria-label="Dmytro Shain, home"><span class="mark"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 14 14 2h27l-8 9H17l-3 3h25L39 21 26 34H0l8-9h15l4-4H2Z"/></svg></span><span class="brand-name">SHAIN</span></a>
+  <nav id="navlinks" aria-label="Main navigation">
+    <a href="../uk.html#work"><span>Портфоліо</span></a>
+    <a href="../uk.html#experience"><span>Досвід</span></a>
+    <a href="../uk.html#products"><span>Мої продукти</span></a>
+    <a href="../blog/uk.html"><span>Блог</span></a>
+    <a href="../uk.html#contacts" class="nav-cta"><span>Контакти</span></a>
+  <div class="mobile-lang"><a href="../blog/dark-patterns.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="../blog/dark-patterns-uk.html" hreflang="uk" lang="uk"><span aria-hidden="true">🇺🇦</span> Українська</a></div></nav>
+  <div class="actions"><details class="language"><summary lang="uk">UA</summary><div><a href="../blog/dark-patterns.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="../blog/dark-patterns-uk.html" hreflang="uk" lang="uk"><span aria-hidden="true">🇺🇦</span> Українська</a></div></details><a class="cv" href="https://drive.google.com/file/d/127bQoLxlEWGCxUCNFdW9AwNd5LukdI6K/view" target="_blank" rel="noopener">CV ↗</a><button id="expand" class="icon" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks" data-icon="menu"></button></div>
+</header><main><div class="column"><div class="reading"><article class="story post" data-list-title="20 темних патернів в інтерфейсах"><a class="back" href="../blog/uk.html">← Блог</a><div class="kicker">Dmytro Shain　/　30.04.2026</div><h1>Dark patterns. 20 способів, як інтерфейси крадуть твій час, гроші і дані.</h1>
+
+
+    <figure>
+      <img src="../media/blog/dark-patterns/cover.webp" alt="Dark patterns - article cover" />
+    </figure>
+
+    <p>Гарний UX - чесний UX.</p>
+    <p>Не зовсім.</p>
+    <p>Половина продуктів, якими ти користуєшся щодня, спроєктована так, щоб ти зробив не те, що хочеш ти, а те, що хоче бізнес. Це не баг. Це фіча. У дизайнерів є для цього термін - dark patterns. Систематизував їх Harry Brignull у 2010, веде каталог на deceptive.design. Сучасна таксономія розкладає їх на п'ять родин.</p>
+    <p>Двадцять патернів, з якими ти стикаєшся щотижня. По родинах.</p>
+
+    <!-- ========== SNEAKING ========== -->
+    <div class="dp-cat">
+      <div class="dp-cat-h">Прокрадання</div>
+      <div class="dp-cat-sub">Ховають інформацію, яка змінила б твоє рішення.</div>
+    </div>
+
+    <h2>01 / Hidden costs</h2>
+    <h3>Сюрприз на чекауті.</h3>
+    <p>Ціна на сторінці $89. На чекауті - $112. Service fee, processing fee, bullshit fee. Resort fee, urban destination fee. EU регулює це через Digital Services Act, з січня 2024 ціна має містити всі обов'язкові збори. Штрафи поки символічні, тому компанії продовжують.</p>
+    <figure>
+      <img src="../media/blog/dark-patterns/hidden-costs.svg" alt="Cart price vs checkout total" />
+      <figcaption>ІЛ · КОШИК VS ФІНАЛЬНА СУМА</figcaption>
+    </figure>
+
+    <h2>02 / Sneak into basket</h2>
+    <h3>Те, що ти не додавав, у твоєму кошику.</h3>
+    <p>Ти додав куртку за $40. На чекауті там же лежить «розширена гарантія повернення» за $7, з пре-чекнутою галочкою. Споживчі дослідження EU у 2023 знайшли цей патерн в ~30% fashion-чекаутів. Жадібність по дефолту, монетизована.</p>
+    <figure>
+      <img src="../media/blog/dark-patterns/sneak-into-basket.svg" alt="Pre-checked extra item in basket" />
+      <figcaption>ІЛ · ТОВАР, ЯКИЙ ТИ НЕ ДОДАВАВ</figcaption>
+    </figure>
+
+    <h2>03 / Bait and switch</h2>
+    <h3>Обіцянка - не продукт.</h3>
+    <p>«Get free trial» → ввів картку → дрібний шрифт: «$49 спишеться через 7 днів, якщо не скасуєш». Обіцянка була безкоштовно, а дія запустила платний шлях. Microsoft судили у 2016 за патерн з Windows 10 - клік на хрестик «закрити» зараховувався як згода на оновлення.</p>
+
+    <h2>04 / Forced continuity</h2>
+    <h3>Авто-продовження, яке ти забудеш.</h3>
+    <p>Free trial. Жодного нагадування перед списанням. День 8 - $99 з картки. FTC судилися з Adobe у 2024 за приховані штрафи за скасування на річних підписках, замаскованих під щомісячну оплату.</p>
+    <figure>
+      <img src="../media/blog/dark-patterns/forced-continuity.svg" alt="Trial timeline with no reminder before charge" />
+      <figcaption>ІЛ · НІ ОДНОГО НАГАДУВАННЯ ДО СПИСАННЯ</figcaption>
+    </figure>
+
+    <!-- ========== URGENCY ========== -->
+    <div class="dp-cat">
+      <div class="dp-cat-h">Терміновість</div>
+      <div class="dp-cat-sub">Тиснуть на рішення раніше, ніж ти готовий.</div>
+    </div>
+
+    <h2>05 / Confirmshaming</h2>
+    <h3>Тебе соромлять за відмову.</h3>
+    <p>Поп-ап: «Підпишись на знижки!» Кнопок дві. <em>Так, хочу економити</em> - яскрава, зелена, одразу впадає в очі. <em>Ні, я не хочу економити</em> - дрібна, сіра, у самому низу. Більшість людей тиснуть «так», просто щоб не бачити цей tone.</p>
+    <figure>
+      <img src="../media/blog/dark-patterns/confirmshaming.svg" alt="Confirmshaming dialog with demoted decline option" />
+      <figcaption>ІЛ · КНОПКА ВІДМОВИ ВТИСНУТА У КУТ</figcaption>
+    </figure>
+
+    <h2>06 / Manufactured urgency</h2>
+    <h3>Вигадана терміновість.</h3>
+    <p><em>5 людей зараз дивляться на цей номер.</em> <em>Залишився 1 квиток за цією ціною.</em> Booking отримав попередження від EU Commission у 2019 - частина цих лічильників не базувалася на реальних даних. Просто рандом. Працює через FOMO. Спрацьовує навіть на людях, які знають, як це працює.</p>
+    <figure>
+      <img src="../media/blog/dark-patterns/urgency.svg" alt="Urgency banner with fake counter" />
+      <figcaption>ІЛ · ЛІЧИЛЬНИК БЕЗ РЕАЛЬНОГО ДЖЕРЕЛА</figcaption>
+    </figure>
+
+    <h2>07 / Fake social proof</h2>
+    <h3>Вигадані відгуки.</h3>
+    <p>«Sarah з Берліну щойно купила це!» Нотифікація з'являється кожні 30 секунд. Дані - вигадка. Більшість «social proof» плагінів на Shopify генерують з name list і city list. Жодних реальних покупок. Просто RNG.</p>
+    <figure>
+      <img src="../media/blog/dark-patterns/fake-social-proof.svg" alt="Fake notification stream from a name and city list" />
+      <figcaption>ІЛ · ІМЕНА + МІСТА, ЗГЕНЕРОВАНІ НА ЛЬОТУ</figcaption>
+    </figure>
+
+    <h2>08 / Nagging</h2>
+    <h3>Тебе перетирають.</h3>
+    <p>Ти сказав «ні» на email-форму. Через три сторінки - той самий поп-ап. Після того як cookies згоріли, твоє «ні» діє 24 години. Деякі сайти оновлюють prompt кожну сесію. Достатньо настирливо, щоб ти зрештою здався.</p>
+
+    <!-- ========== OBSTRUCTION ========== -->
+    <div class="dp-cat">
+      <div class="dp-cat-h">Перешкоди</div>
+      <div class="dp-cat-sub">Штучно ускладнюють те, що ти хочеш зробити.</div>
+    </div>
+
+    <h2>09 / Roach motel</h2>
+    <h3>Легко увійти, неможливо вийти.</h3>
+    <p>Підписатися - три кліки. Скасувати - сім екранів, чат з підтримкою, дзвінок у банк. FTC судилися з Amazon у 2023 - у судових документах був окремий внутрішній проєкт під назвою <em>Iliad</em> (грецька епопея, яку складно завершити). Дизайнерів просили навмисно ускладнити cancellation flow. Не випадковість.</p>
+    <figure>
+      <img src="../media/blog/dark-patterns/roach-motel.svg" alt="Cancel funnel with seven steps" />
+      <figcaption>ІЛ · АСИМЕТРІЯ ВХОДУ І ВИХОДУ</figcaption>
+    </figure>
+
+    <h2>10 / Disguised unsubscribe</h2>
+    <h3>Лінк, який не знайдеш.</h3>
+    <p>Unsubscribe сірим по сірому, 9px, у самому низу email-листа на 800px заввишки. Або «Manage preferences» → сімнадцять тогглів → «Save changes» → підтверджуючий поп-ап. CAN-SPAM і GDPR обидва вимагають легкого unsubscribe. Все одно скрізь.</p>
+
+    <h2>11 / Privacy maze</h2>
+    <h3>Налаштування розкидані по шести меню.</h3>
+    <p>«Adjust privacy» → Account, Ads, Apps, Notifications, Personalization, Activity. Шість табів, у кожній свій opt-out. За дизайном - щоб користувач не дійшов до кінця opt-out шляху.</p>
+    <figure>
+      <img src="../media/blog/dark-patterns/privacy-maze.svg" alt="Privacy settings scattered across six tabs" />
+      <figcaption>ІЛ · ВТРАТА КОРИСТУВАЧА ЗА ДИЗАЙНОМ</figcaption>
+    </figure>
+
+    <h2>12 / Cookie consent maze</h2>
+    <h3>В один клік «так», у двадцять «ні».</h3>
+    <p>«Accept all» - одна велика кнопка зверху-справа. «Reject all» - захована за «Manage preferences» → 47 vendor-тогглів → «Save changes». Лист GDPR-правозастосування у 2023-2024 окремо вказував на цю асиметрію як на порушення.</p>
+
+    <!-- ========== FORCED ACTION ========== -->
+    <div class="dp-cat">
+      <div class="dp-cat-h">Примусова дія</div>
+      <div class="dp-cat-sub">Вимагають більше, ніж потрібно для задачі.</div>
+    </div>
+
+    <h2>13 / Forced enrollment</h2>
+    <h3>Акаунт - перш ніж контент.</h3>
+    <p>Ти хотів прочитати одну статтю. Сайт вимагає реєстрації по email до завантаження сторінки. Або «Continue with Google» - єдина видима опція, а email-реєстрація захована за дрібним сірим лінком.</p>
+
+    <h2>14 / Friend spam</h2>
+    <h3>Твою адресну книгу перетворюють на зброю.</h3>
+    <p>LinkedIn у 2015 заплатили $13M по класовому позову за «Add Connections» - функція тягнула всю адресну книгу користувача і слала запрошення всім контактам, ніби від його імені. Юридично оформлено як opt-in. На практиці майже ніхто не розумів, на що погоджується.</p>
+
+    <h2>15 / Privacy zuckering</h2>
+    <h3>Дефолти, що ллють даних більше, ніж очікуєш.</h3>
+    <p>Дефолти налаштовано на максимальний збір даних. Налаштування можна затиснути, але треба знати, що вони існують. Facebook роками крутив цю плейбуку - пости за замовчуванням «everyone» замість «friends», ad personalization on, location tracking тихо ввімкнений.</p>
+
+    <h2>16 / Forced disclosure</h2>
+    <h3>Обов'язкові поля, які не стосуються сервісу.</h3>
+    <p>Signup просить телефон, адресу, дату народження, стать, кількість людей у родині, рід занять. Нічого з цього не потрібно для роботи сервісу. Все це продається data-брокерам або йде в ad-таргетинг. Зірочка біля required-поля не питає навіщо.</p>
+
+    <!-- ========== MISDIRECTION ========== -->
+    <div class="dp-cat">
+      <div class="dp-cat-h">Спрямування</div>
+      <div class="dp-cat-sub">Візуальна і вербальна підміна.</div>
+    </div>
+
+    <h2>17 / Misdirection</h2>
+    <h3>Дизайн уже все вирішив.</h3>
+    <p>Кнопка <em>Скасувати</em> - маленька, сіра, ліворуч. Кнопка <em>Підтвердити підписку $99/міс</em> - велика, кольорова, праворуч. Ти ще нічого не вирішив - дизайн уже все вирішив за тебе. Це навіть не маніпуляція в індустрії. Це «гарна візуальна ієрархія».</p>
+    <figure>
+      <img src="../media/blog/dark-patterns/misdirection.svg" alt="Imbalanced cancel vs confirm CTAs" />
+      <figcaption>ІЛ · ВАГА КНОПКИ - ЦЕ ДУМКА ДИЗАЙНУ</figcaption>
+    </figure>
+
+    <h2>18 / Preselection</h2>
+    <h3>Opt-in за замовчуванням.</h3>
+    <p>П'ять чекбоксів на signup. Три - пре-чекнуті: marketing emails, partner offers, data sharing з третіми сторонами. Ти проґавив, реєструвався, потік. GDPR явно забороняє пре-чекнуті чекбокси як форму згоди. Правозастосування поки точкове, поза великими регуляторами.</p>
+    <figure>
+      <img src="../media/blog/dark-patterns/preselection.svg" alt="Pre-checked checkboxes for consent" />
+      <figcaption>ІЛ · ЗГОДА ЗА ЗАМОВЧУВАННЯМ</figcaption>
+    </figure>
+
+    <h2>19 / Visual interference</h2>
+    <h3>Важлива інформація, навмисно складно прочитати.</h3>
+    <p>Розкриття плати за послугу 8px сірим по сірому. Кнопка «Decline» стилізована, ніби вона disabled. Критичні умови за «Learn more», який не рендериться на мобільному. Анти-читабельність - це дизайн-вибір, не випадковість.</p>
+
+    <h2>20 / Trick questions</h2>
+    <h3>Подвійні заперечення в чекбоксах.</h3>
+    <p>Галочка: <em>Я не хочу не отримувати email-розсилку.</em> Це згода чи відмова? Спеціально пишуть так, щоб ти заплутався і поставив галочку «на користь» сервісу. Класика - в інсталяторах безкоштовного софту. Toolbar, browser hijacker, antivirus trial - все підписують через одне велике «Next» і три заплутані чекбокси.</p>
+    <figure>
+      <img src="../media/blog/dark-patterns/trick-questions.svg" alt="Confusing double-negative checkboxes" />
+      <figcaption>ІЛ · ЧЕКБОКС, ЯКИЙ НЕ ПАРСИТЬСЯ</figcaption>
+    </figure>
+
+    <hr />
+
+    <p>Найгірше у всьому цьому - це не помилки. Не «поганий UX». Це осмислене проєктування. Спочатку метрика - потім інтерфейс. Conversion ↑, NPS ↓ через 3 місяці. Але NPS ніхто не дивиться на спринті.</p>
+    <p>Що з цим робити як дизайнеру. Гордо казати «ні» на брифі, який намагається зробити з тебе механіка для крадіжки часу і грошей. У 2024 в EU за це вже судять. У 2025 - в США. Цей борг рано чи пізно прийде.</p>
+    <p>А поки - просто помічай. Коли наступного разу побачиш кнопку <em>Не дякую, я люблю переплачувати</em> - згадай, що це не випадковість. Це робота.</p>
+
+
+  <div class="channel end-invite"><img src="../media/typing.webp" loading="lazy" alt=""><div><p>Більше про дизайн, AI та роботу з кодом у моєму каналі.</p><a class="telegram-button" data-icon="tg" href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer">Приєднатися в Telegram</a></div><div class="signed" tabindex="0" aria-label="Dmytro Lehkov (Shain)"><svg class="autograph" aria-hidden="true" viewBox="0 0 260 121" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M17 70 Q12 113 37 78 Q65 39 63 17 Q55 54 38 84 C66 13 111 2 88 51 C65 105 36 77 61 67 Q72 62 77 75 Q83 85 115 45 Q88 87 126 63 C167 42 204 11 179 25 Q116 60 136 62 C182 68 64 132 95 92 Q111 68 209 10 Q146 73 160 60 Q172 48 170 56 Q170 65 193 44 Q178 68 199 51 T218 43"/><path pathLength="1" d="M31 99 Q102 61 242 55"/><path pathLength="1" d="M192 33l2 -3"/></svg><span>Dmytro Lehkov (Shain)</span></div></div></article><div class="channel rail"><div><p>Обговорюю дизайн, AI-інструменти та власні експерименти в Telegram.</p><a class="telegram-button" data-icon="tg" href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer">Приєднатися в Telegram</a></div></div></div><footer class="story-end"><a href="../blog/uk.html">← Блог</a><div class="connect"><button class="address" type="button" aria-label="Скопіювати пошту web.shain@gmail.com"><span data-icon="mail">web.shain@gmail.com</span><i data-icon="copy"></i><output aria-live="polite"></output></button><a href="https://t.me/d_shain" target="_blank" rel="noopener noreferrer" class="tele" data-icon="tg" title="Написати мені в Telegram" aria-label="Написати мені в Telegram" data-contact="telegram"></a></div></footer><div class="footline"><div class="socials"><a href="https://github.com/Dishain" target="_blank" rel="noopener noreferrer" data-icon="git" aria-label="GitHub" title="GitHub"></a><a href="https://x.com/DimaShain" target="_blank" rel="noopener noreferrer" data-icon="x" aria-label="X" title="X"></a><a href="https://dribbble.com/DShain" target="_blank" rel="noopener noreferrer" data-icon="dribbble" aria-label="Dribbble" title="Dribbble"></a><a href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer" data-icon="tg" aria-label="Telegram-канал" title="Telegram-канал"></a></div><div><a href="../privacy-uk.html">Конфіденційність</a><a href="../credits-uk.html">Авторство</a></div><button class="icon" id="theme" data-icon="moon" aria-label="Змінити тему"></button></div><small>© 2026 Dmytro Shain <span aria-hidden="true">❤️</span></small><button class="up" aria-label="Вгору" hidden>↑</button></div></main></body></html>

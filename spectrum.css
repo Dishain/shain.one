@@ -1,0 +1,41 @@
+main {container-type:inline-size;overflow:clip}
+#home {
+  isolation:isolate;
+  position:relative;
+  min-height:clamp(490px,69svh,840px);
+  margin-bottom:clamp(40px,6vw,84px);
+  color:white;
+  padding-block:70px;
+}
+.sky {
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  top:-90px;
+  bottom:0;
+  width:100cqw;
+  left:calc(50% - 50cqw);
+  overflow:hidden;
+  background:radial-gradient(ellipse at 68% 42%,#eee7ff,#7aaff7 9%,transparent 32%),linear-gradient(125deg,#072442,#103443 52%,#268d84);
+}
+.sky canvas {width:100%;height:100%}
+.sky::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(4,13,35,.61),rgba(4,16,30,.37) 36%,transparent 65%);
+}
+#home h1 em {color:#dae9fa}
+#home .intro p,#home .name,#home .copy,#home .copy span {color:#f4f8ff}
+#home .intro p {text-shadow:0 1px 5px #0f24466b}
+#home .mail {background:white;color:#101927}
+#home .copy:hover {background:#ffffff24}
+#home .copy kbd {color:white;background:#ffffff24}
+@media(min-width:681px){
+  #home #print {width:21%;align-self:flex-end;margin-bottom:1em}
+  #home .intro {width:73%}
+}
+@media(max-width:680px){
+  #home {min-height:0;padding:38px 0 52px}
+  .sky::after{background:linear-gradient(0deg,#021531b5,transparent 83%),linear-gradient(90deg,#03163288,transparent)}
+}

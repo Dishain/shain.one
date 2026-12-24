@@ -463,11 +463,29 @@ body.gate{display:grid;place-items:center;min-height:100svh;margin:0;padding:20p
 .footline>div:has(.consent-settings){flex-wrap:wrap;row-gap:8px}
 .consent-settings{font:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer;color:inherit}
 .consent-settings:hover{color:var(--ink)}
-.consent-card{position:fixed;inset:auto auto max(16px,env(safe-area-inset-bottom)) 16px;width:min(385px,calc(100vw - 32px));padding:20px;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 50px #06153025;z-index:90;text-align:left;font:15px/1.45 system-ui;max-height:80dvh;overflow:auto}
+.consent-card{
+ position:fixed;inset:auto auto max(12px,env(safe-area-inset-bottom)) 12px;z-index:90;
+ display:flex;align-items:center;gap:16px;width:fit-content;max-width:calc(100% - 24px);
+ padding:12px 12px 12px 18px;border-radius:20px;border:1px solid var(--line);
+ background:var(--sheet);color:var(--ink);box-shadow:0 6px 32px #06153021;
+ font:400 14px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+ letter-spacing:-.01em;text-align:left;max-height:80dvh;overflow:auto
+}
 .consent-card[hidden],.consent-card button[hidden]{display:none}
-.consent-card strong{font-size:18px;letter-spacing:-.03em}
-.consent-card p{color:var(--sub);margin:.5em 0 1.15em}
-.consent-card a{color:var(--ink);text-decoration:underline}
-.consent-card div{display:flex;gap:8px}
-.consent-card button{flex:1;background:var(--hover);color:var(--ink);border:1px solid var(--line);border-radius:30px;font:inherit;font-weight:550;min-height:44px;cursor:pointer}
-.consent-card button:hover,.consent-card button[aria-pressed=true]{border-color:var(--ink)}
+body .consent-card p{font:inherit;color:inherit;max-width:355px;margin:0}
+.consent-card a{color:var(--sub);text-decoration:underline;text-underline-offset:2px}
+.consent-card a:hover{color:var(--ink)}
+.consent-card div{display:flex;flex:none;gap:8px}
+.consent-card button{flex:1;background:var(--hover);color:var(--ink);border:1px solid transparent;border-radius:30px;font:inherit;font-weight:600;min-height:44px;min-width:100px;padding:0 16px}
+.consent-card button[value=yes]{background:#2763dc;color:white}
+.consent-card button[aria-pressed=true]{border-color:currentColor}
+.consent-card button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(hover:hover){
+ .consent-card button[value=no]:hover{background:var(--line)}
+ .consent-card button[value=yes]:hover{background:#1b51c1}
+}
+@media(max-width:650px){
+ .consent-card{display:grid;gap:10px;padding:12px;width:calc(100% - 24px);max-width:420px}
+ body .consent-card p{max-width:none;padding-inline:3px}
+ .consent-card button{min-width:0;padding:0 6px}
+}

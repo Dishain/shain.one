@@ -54,9 +54,9 @@
  document.querySelector('.footline a[href*="privacy"]')?.parentElement.append(settings)
  const card=document.createElement('section')
  card.className='consent-card'
- card.setAttribute('aria-labelledby','choice-title')
+ card.setAttribute('aria-label',text('Analytics settings','Налаштування аналітики'))
  const policy=(location.pathname.startsWith('/blog/')?'../':'')+(ua?'privacy-uk.html':'privacy.html')
- card.innerHTML='<strong id="choice-title">'+text('Allow analytics?','Дозволити аналітику?')+'</strong><p>'+text('I use Microsoft Clarity cookies and session recordings to understand clicks and scrolling. You can change your choice in the footer.','Я використовую файли cookie та записи сеансів Microsoft Clarity, щоб аналізувати кліки й прокручування. Рішення можна змінити внизу сторінки.')+' <a href="'+policy+'">'+text('Privacy','Конфіденційність')+'</a></p><div><button type="button" value="no">'+text('Decline','Відхилити')+'</button><button type="button" value="yes">'+text('Allow','Дозволити')+'</button></div>'
+ card.innerHTML='<p>'+text('Allow Microsoft Clarity cookies and session recordings for analytics?','Дозволити cookie й запис сеансів для аналітики в Microsoft Clarity?')+' <a href="'+policy+'">'+text('Privacy','Конфіденційність')+'</a></p><div><button type="button" value="no">'+text('Decline','Відхилити')+'</button><button type="button" value="yes">'+text('Allow','Дозволити')+'</button></div>'
  const buttons=card.querySelectorAll('button')
  function show(){
   card.hidden=false

@@ -117,3 +117,24 @@ if (lastInvite && channelRail && 'IntersectionObserver' in window) {
     channelRail.classList.toggle('out-of-view', entry.isIntersecting && !channelRail.matches(':focus-within'))
   }).observe(lastInvite)
 }
+
+;(()=>{
+ const list=document.getElementById('press-list')
+ if(!list)return
+ const nav=document.querySelector('#highlights .press-nav')
+ const [prev,next]=nav.querySelectorAll('button')
+ const sync=()=>{
+   prev.disabled=list.scrollLeft<2
+   next.disabled=list.scrollLeft+list.clientWidth>=list.scrollWidth-2
+ }
+ const move=direction=>{
+   const step=list.children[1].offsetLeft-list.children[0].offsetLeft
+   list.scrollBy({left:step*direction,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ }
+ prev.onclick=()=>move(-1)
+ next.onclick=()=>move(1)
+ list.addEventListener('scroll',sync,{passive:true})
+ new ResizeObserver(sync).observe(list)
+ nav.hidden=false
+ sync()
+})()

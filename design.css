@@ -494,3 +494,23 @@ body .consent-card p{font:inherit;color:inherit;max-width:355px;margin:0}
 .post pre{max-width:100%;box-sizing:border-box;padding:1.1em;background:rgba(127,137,160,.12);border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:clamp(13px,1.3vw,16px)}
 .post code{overflow-wrap:anywhere}
 .post blockquote{margin:1.5em 0;padding:.3em 1em;border-left:3px solid #649dfa;line-height:1.55}
+
+#press-list{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 2em)/3);gap:1em;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:5px;margin-block:-5px;overscroll-behavior-x:contain}
+#press-list::-webkit-scrollbar{display:none}
+#press-list .highlight{scroll-snap-align:start}
+#press-list .highlight:focus-visible{outline:3px solid #6398fc;outline-offset:-4px}
+.press-nav:not([hidden]){display:flex;align-items:center;gap:.45em}
+.press-nav button{background:var(--sheet);color:inherit;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;font:500 22px/1 Arial;padding:0}
+.press-nav button:disabled{opacity:.35;cursor:default}
+.press-nav button:enabled:hover{background:var(--bg)}
+.press-medium,.press-dev{container-type:inline-size}
+.press-medium{background:#121212;color:white}
+.press-medium strong{font:900 19cqw/1 Georgia,serif;letter-spacing:-.08em}
+.press-dev{background:#fd5b35;color:#181313}
+.press-dev strong{font:900 23cqw/1 Arial,sans-serif;letter-spacing:-.085em}
+.story .press-story{margin:2em 0 0;display:flex;align-items:center;gap:1em;text-decoration:none;color:inherit;padding:1em;border:1px solid var(--line);border-radius:1em}
+.press-story b{background:#fd5b35;color:#181313;padding:.7em;border-radius:.65em;letter-spacing:-.05em}
+.press-story span:last-child{margin-left:auto}
+.press-story:hover span:first-of-type{text-decoration:underline}
+@media(max-width:900px){#press-list{grid-auto-columns:calc((100% - 1em)/2)}}
+@media(max-width:620px){#press-list{grid-auto-columns:100%}.press-nav button{width:36px;height:36px}.press-nav{flex-shrink:0}}

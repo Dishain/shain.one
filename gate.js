@@ -26,6 +26,12 @@
    try{sessionStorage.setItem(cache,code)}catch{}
    const sources=[...page.querySelectorAll('script[src]')].map(el=>el.getAttribute('src'))
    page.querySelectorAll('script[src]').forEach(el=>el.remove())
+   // The navigation inside archived cases predates the public PDF.
+   for(const link of page.querySelectorAll('a.cv')){
+    link.href='https://drive.google.com/file/d/1p0EsIBKGG6VYhCof3ne7c7-DQD0S9v-v/view'
+    link.target='_blank'
+    link.rel='noopener noreferrer'
+   }
    document.head.replaceWith(page.head)
    document.body.replaceWith(page.body)
    for(const src of sources){

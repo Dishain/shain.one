@@ -32,6 +32,14 @@
     link.target='_blank'
     link.rel='noopener noreferrer'
    }
+   const privacy=page.querySelector('.footline a[href*="privacy"]')
+   if(privacy&&!page.querySelector('.resume-link')){
+    const resume=page.createElement('a')
+    resume.className='resume-link'
+    resume.href=uk?'resume-uk.html':'resume.html'
+    resume.textContent=uk?'Резюме':'Resume'
+    privacy.before(resume)
+   }
    document.head.replaceWith(page.head)
    document.body.replaceWith(page.body)
    for(const src of sources){

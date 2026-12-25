@@ -90,7 +90,7 @@ function flip(e){
  const tilt=Math.max(-36,Math.min(36,b*90));
  const pose=(angle,pitch,z)=>'translateZ('+z+'px) rotateX('+pitch+'deg) rotateY('+angle+'deg)';
  const facing=from===0;
- if(facing&&!e.preview&&!printCard.dataset.found){printCard.dataset.found='1';metric('event','easter_egg_found')}
+ if(facing&&!e.preview&&window.portfolioAnalyticsConsent&&!printCard.dataset.found){printCard.dataset.found='1';metric('event','easter_egg_found')}
  printCard.setAttribute('aria-pressed',String(facing));
  $('.reverse').setAttribute('aria-hidden',String(!facing));
  $('.front').setAttribute('aria-hidden',String(facing));
@@ -217,6 +217,10 @@ function initZip(){
    ctx.restore()
   })
   const reveal=p>.97
+  if(reveal&&opened&&window.portfolioAnalyticsConsent&&!zip.dataset.found){
+   zip.dataset.found='1'
+   metric('event','zipper_open')
+  }
   zip.classList.toggle('opened',reveal)
   secret.inert=!reveal
   pull.setAttribute('aria-expanded',String(reveal))

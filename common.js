@@ -1,4 +1,4 @@
-// Load Clarity only after explicit analytics opt-in on the live portfolio.
+// Load Clarity and GA4 only after explicit analytics opt-in on the live portfolio.
 ;(()=>{
  const live=location.protocol==='https:'&&['shain.one','www.shain.one'].includes(location.hostname)
  const preview=['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).has('consent-preview')
@@ -7,10 +7,10 @@
  const excluded=!!document.querySelector('meta[name="robots"][content*="noindex" i]')
  if(excluded&&!privacy)return
  const blocked=navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true||/electron/i.test(navigator.userAgent)
- const key=preview?'preview.analytics.choice':'shain.analytics.v1'
+ const key=preview?'preview.analytics.choice':'shain.analytics.v2'
  const ua=document.documentElement.lang==='uk'
  const text=(en,uk)=>ua?uk:en
- function read(){try{return localStorage.getItem(key)}catch{return null}}
+ function read(){try{return localStorage.getItem(key)||(!preview&&localStorage.getItem('shain.analytics.v1')==='no'?'no':null)}catch{return null}}
  let choice=read()
  function start(){
   if(!live||excluded||blocked||choice!=='yes'||window.clarity)return
@@ -24,7 +24,19 @@
   const end=document.querySelector('.story .proposal')
   const kind=end?'case':document.querySelector('.post,.journal')?'blog':document.querySelector('#home')?'home':'other'
   clarity('set','page_type',kind)
-  clarity('event',kind+'_open')
+  const id='G-2448F9E529'
+  window.dataLayer=window.dataLayer||[]
+  function gtag(){window.dataLayer.push(arguments)}
+  window.gtag=gtag
+  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+  gtag('js',new Date())
+  gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,
+   page_type:kind,site_version:'portfolio_v3',site_language:document.documentElement.lang})
+  const google=document.createElement('script')
+  google.async=true
+  google.src='https://www.googletagmanager.com/gtag/js?id='+id
+  document.head.append(google)
+  metric('event',kind+'_open')
   const script=document.createElement('script')
   script.async=true
   script.src='https://www.clarity.ms/tag/wlahfoozk7'
@@ -32,7 +44,7 @@
   if(end && 'IntersectionObserver' in window){
    const observer=new IntersectionObserver(entries=>{
     if(entries.some(entry=>entry.intersectionRatio>=.25)){
-     window.clarity('event','case_end_seen')
+     metric('event','case_end_seen')
      observer.disconnect()
     }
    },{threshold:.25})
@@ -42,7 +54,11 @@
  function deny(){
   window.portfolioAnalyticsConsent=false
   window.clarity?.('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'})
-  if(live)for(const name of ['_clck','_clsk'])for(const domain of ['','; Domain=shain.one']){
+  if(window.gtag){
+   window['ga-disable-G-2448F9E529']=true
+   window.gtag('consent','update',{analytics_storage:'denied'})
+  }
+  if(live)for(const name of ['_clck','_clsk','_ga','_ga_2448F9E529'])for(const domain of ['','; Domain=shain.one']){
    document.cookie=name+'=; Max-Age=0; Path=/; Secure; SameSite=Lax'+domain
   }
   if(window.clarity)location.reload()
@@ -56,7 +72,7 @@
  card.className='consent-card'
  card.setAttribute('aria-label',text('Analytics settings','Налаштування аналітики'))
  const policy=(location.pathname.startsWith('/blog/')?'../':'')+(ua?'privacy-uk.html':'privacy.html')
- card.innerHTML='<p>'+text('Allow Microsoft Clarity cookies and session recordings for analytics?','Дозволити cookie й запис сеансів для аналітики в Microsoft Clarity?')+' <a href="'+policy+'">'+text('Privacy','Конфіденційність')+'</a></p><div><button type="button" value="no">'+text('Decline','Відхилити')+'</button><button type="button" value="yes">'+text('Allow','Дозволити')+'</button></div>'
+ card.innerHTML='<p>'+text('Allow analytics cookies from Google Analytics and Microsoft Clarity, including session recordings by Clarity?','Дозволити аналітичні cookie Google Analytics і Microsoft Clarity та запис сеансів у Clarity?')+' <a href="'+policy+'">'+text('Privacy','Конфіденційність')+'</a></p><div><button type="button" value="no">'+text('Decline','Відхилити')+'</button><button type="button" value="yes">'+text('Allow','Дозволити')+'</button></div>'
  const buttons=card.querySelectorAll('button')
  function show(){
   card.hidden=false
@@ -169,7 +185,11 @@ all('.language a,.mobile-lang a').forEach(a=>a.addEventListener('click',()=>{a.h
 update();
 
 try{localStorage.setItem('shain.lang',root.lang)}catch{}
-const metric=(...args)=>window.clarity?.(...args)
+function metric(type,name,...rest){
+ if(!window.portfolioAnalyticsConsent)return
+ window.clarity?.(type,name,...rest)
+ if(type==='event')window.gtag?.('event',name,{theme_actual:document.documentElement.classList.contains('dark')?'dark':'light'})
+}
 metric('set','language',root.lang)
 $('.cv').addEventListener('click',()=>metric('event','cv_click'))
 $('#theme').addEventListener('click',()=>metric('event',root.classList.contains('dark')?'theme_dark':'theme_light'))

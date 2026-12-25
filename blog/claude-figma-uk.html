@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=active-3">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Як підключити Claude до Figma і створювати макети з чату · Dmytro Shain</title>
+<meta name="description" content="Налаштовуємо Claude Desktop, Figma Console MCP і Desktop Bridge на macOS. Перевіряємо зв’язок на порожньому фреймі.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="../third.css">
+<script defer src="../common.js"></script>
+<link rel="stylesheet" href="../motion.css">
+<script defer src="../motion.js"></script>
+<link rel="stylesheet" href="../design.css"><script defer src="../design.js"></script>
+<!-- seo -->
+<link rel="canonical" href="https://shain.one/blog/claude-figma-uk.html">
+<link rel="alternate" hreflang="en" href="https://shain.one/claude-figma.html">
+<link rel="alternate" hreflang="uk" href="https://shain.one/blog/claude-figma-uk.html">
+<link rel="alternate" hreflang="x-default" href="https://shain.one/claude-figma.html">
+<meta property="og:title" content="Як підключити Claude до Figma і створювати макети з чату · Dmytro Shain">
+<meta property="og:description" content="Налаштовуємо Claude Desktop, Figma Console MCP і Desktop Bridge на macOS. Перевіряємо зв’язок на порожньому фреймі.">
+<meta property="og:url" content="https://shain.one/blog/claude-figma-uk.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://shain.one/media/blog/claude-figma/cover.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Як підключити Claude до Figma і створювати макети з чату","description":"Налаштовуємо Claude Desktop, Figma Console MCP і Desktop Bridge на macOS. Перевіряємо зв’язок на порожньому фреймі.","datePublished":"2026-12-12","image":"https://shain.one/media/blog/claude-figma/cover.webp","mainEntityOfPage":"https://shain.one/blog/claude-figma-uk.html","inLanguage":"uk","author":{"@type":"Person","name":"Dmytro Shain","url":"https://shain.one/"}}</script>
+<!-- end seo -->
+</head><body class="detail"><header class="island" aria-label="Site navigation">
+  <a class="wordmark" href="../uk.html#home" aria-label="Dmytro Shain, home"><span class="mark"><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 14 14 2h27l-8 9H17l-3 3h25L39 21 26 34H0l8-9h15l4-4H2Z"/></svg></span><span class="brand-name">SHAIN</span></a>
+  <nav id="navlinks" aria-label="Main navigation">
+    <a href="../uk.html#work"><span>Портфоліо</span></a>
+    <a href="../uk.html#experience"><span>Досвід</span></a>
+    <a href="../uk.html#products"><span>Мої продукти</span></a>
+    <a href="../blog/uk.html"><span>Блог</span></a>
+    <a href="../uk.html#contacts" class="nav-cta"><span>Контакти</span></a>
+  <div class="mobile-lang"><a href="../blog/claude-figma.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="../blog/claude-figma-uk.html" hreflang="uk" lang="uk"><span aria-hidden="true">🇺🇦</span> Українська</a></div></nav>
+  <div class="actions"><details class="language"><summary lang="uk">UA</summary><div><a href="../blog/claude-figma.html" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a><a href="../blog/claude-figma-uk.html" hreflang="uk" lang="uk"><span aria-hidden="true">🇺🇦</span> Українська</a></div></details><a class="cv" href="https://drive.google.com/file/d/127bQoLxlEWGCxUCNFdW9AwNd5LukdI6K/view" target="_blank" rel="noopener">CV ↗</a><button id="expand" class="icon" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks" data-icon="menu"></button></div>
+</header><main><div class="column"><div class="reading"><article class="story post"><a class="back" href="../blog/uk.html">← Блог</a><div class="kicker">Dmytro Shain　/　12.12.2026</div><h1>Як підключити Claude до Figma і створювати макети з чату</h1><figure><img src="../media/blog/claude-figma/cover.webp" alt=""></figure>
+<p>Для першої перевірки я прошу Claude створити один порожній фрейм. Якщо він з’явився у відкритому файлі Figma, можна переходити до чогось цікавішого. Наприклад, зібрати п’ять станів кнопки з компонентів своєї бібліотеки.</p>
+<p>Ця інструкція для macOS. Знадобляться десктопні версії Claude і Figma та сторонній інструмент <a href="https://github.com/southleft/figma-console-mcp" target="_blank" rel="noopener noreferrer">Figma Console MCP</a>. Для експерименту відкрий окрему чернетку.</p>
+<h2>1. Підготуй термінал</h2>
+<p>Якщо команди <code>node -v</code> і <code>npx -v</code> показують версії, переходь до другого кроку. Інакше встанови Homebrew, якщо його ще немає.</p>
+<pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre>
+<p>Виконай команди з розділу Next steps, який з’явиться в терміналі. Перевір Homebrew і встанови Node.js.</p>
+<pre><code>brew help
+brew install node</code></pre>
+<h2>2. Знайди плагін Desktop Bridge</h2>
+<p>Запусти команду нижче. Уперше npx завантажить пакет. Збережи шлях до manifest.json, він знадобиться у Figma.</p>
+<pre><code>npx -y figma-console-mcp@latest --print-path</code></pre>
+<h2>3. Створи токен Figma</h2>
+<p>У <a href="https://www.figma.com/settings" target="_blank" rel="noopener noreferrer">налаштуваннях Figma</a> відкрий Security → Personal access tokens → Generate new token. Назви його Claude MCP Access і вибери термін дії.</p>
+<p>Для читання файлів і бібліотек вибери Read для File content, File versions, Library content, Library assets і Current user. Дозвіл на запис коментарів додавай лише якщо плануєш їх публікувати. Скопіюй токен одразу. Figma показує його один раз.</p>
+<h2>4. Підключи сервер до Claude Desktop</h2>
+<p>Відкрий Settings → Developer → Edit Config у Claude Desktop. Якщо файл порожній, встав цей JSON. Якщо вже є інші сервери, додай лише запис <code>figma</code> всередину наявного <code>mcpServers</code>.</p>
+<pre><code>{
+  "mcpServers": {
+    "figma": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "figma-console-mcp@latest"
+      ],
+      "env": {
+        "FIGMA_ACCESS_TOKEN": ""
+      }
+    }
+  }
+}</code></pre>
+<p>На своєму Mac встав токен між порожніми лапками після <code>FIGMA_ACCESS_TOKEN</code> і натисни ⌘S. Не надсилай файл із токенами в чат. Якщо Claude не знаходить npx, виконай <code>which npx</code> і встав отриманий шлях замість npx у полі command.</p>
+<h2>5. Імпортуй плагін і перевір зв’язок</h2>
+<p>Перезапусти Claude Desktop через ⌘Q. Відкрий Figma звичайним способом. У меню Plugins → Development → Import plugin from manifest натисни ⌘⇧G і встав шлях із другого кроку. Вибери manifest.json.</p>
+<p>У чернетці відкрий Plugins → Development → Figma Desktop Bridge. Залиш плагін відкритим. У новому чаті Claude перевір, чи ввімкнено конектор figma, та спробуй такий запит.</p>
+<blockquote>Створи на поточній сторінці порожній фрейм 390 × 844 з назвою MCP Test. Інші шари не змінюй.</blockquote>
+<p>Перевір назву та розмір у панелі шарів. Надалі достатньо відкрити потрібний файл, запустити в ньому Desktop Bridge і перейти до Claude. Повторно імпортувати плагін щоразу не потрібно.</p>
+<div class="channel end-invite"><img src="../media/typing.webp" loading="lazy" alt=""><div><p>Більше про дизайн, AI та роботу з кодом у моєму каналі.</p><a class="telegram-button" data-icon="tg" href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer">Приєднатися в Telegram</a></div><div class="signed" tabindex="0" aria-label="Dmytro Lehkov (Shain)"><svg class="autograph" aria-hidden="true" viewBox="0 0 260 121" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M17 70 Q12 113 37 78 Q65 39 63 17 Q55 54 38 84 C66 13 111 2 88 51 C65 105 36 77 61 67 Q72 62 77 75 Q83 85 115 45 Q88 87 126 63 C167 42 204 11 179 25 Q116 60 136 62 C182 68 64 132 95 92 Q111 68 209 10 Q146 73 160 60 Q172 48 170 56 Q170 65 193 44 Q178 68 199 51 T218 43"/><path pathLength="1" d="M31 99 Q102 61 242 55"/><path pathLength="1" d="M192 33l2 -3"/></svg><span>Dmytro Lehkov (Shain)</span></div></div></article><div class="channel rail"><div><p>Обговорюю дизайн, AI-інструменти та власні експерименти в Telegram.</p><a class="telegram-button" data-icon="tg" href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer">Приєднатися в Telegram</a></div></div></div><footer class="story-end"><a href="../blog/uk.html">← Блог</a><div class="connect"><button class="address" type="button" aria-label="Скопіювати пошту web.shain@gmail.com"><span data-icon="mail">web.shain@gmail.com</span><i data-icon="copy"></i><output aria-live="polite"></output></button><a href="https://t.me/d_shain" target="_blank" rel="noopener noreferrer" class="tele" data-icon="tg" title="Написати мені в Telegram" aria-label="Написати мені в Telegram" data-contact="telegram"></a></div></footer><div class="footline"><div class="socials"><a href="https://github.com/Dishain" target="_blank" rel="noopener noreferrer" data-icon="git" aria-label="GitHub" title="GitHub"></a><a href="https://x.com/DimaShain" target="_blank" rel="noopener noreferrer" data-icon="x" aria-label="X" title="X"></a><a href="https://dribbble.com/DShain" target="_blank" rel="noopener noreferrer" data-icon="dribbble" aria-label="Dribbble" title="Dribbble"></a><a href="https://t.me/+WhImivUyzWs1YTBi" target="_blank" rel="noopener noreferrer" data-icon="tg" aria-label="Telegram-канал" title="Telegram-канал"></a></div><div><a href="../privacy-uk.html">Конфіденційність</a><a href="../credits-uk.html">Авторство</a></div><button class="icon" id="theme" data-icon="moon" aria-label="Змінити тему"></button></div><small>© 2026 Dmytro Shain <span aria-hidden="true">❤️</span></small><button class="up" aria-label="Вгору" hidden>↑</button></div></main></body></html>

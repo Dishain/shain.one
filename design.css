@@ -489,3 +489,8 @@ body .consent-card p{font:inherit;color:inherit;max-width:355px;margin:0}
  body .consent-card p{max-width:none;padding-inline:3px}
  .consent-card button{min-width:0;padding:0 6px}
 }
+
+#blog .row{border-radius:0}
+.post pre{max-width:100%;box-sizing:border-box;padding:1.1em;background:rgba(127,137,160,.12);border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:clamp(13px,1.3vw,16px)}
+.post code{overflow-wrap:anywhere}
+.post blockquote{margin:1.5em 0;padding:.3em 1em;border-left:3px solid #649dfa;line-height:1.55}

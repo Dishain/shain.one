@@ -139,8 +139,158 @@ folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z'
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='in'?3:1.7)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
 all('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
 const root=document.documentElement;
-function theme(dark){
- root.classList.toggle('dark',dark);$('#theme').innerHTML=icon(dark?'sun':'moon');
+const themeButton = $('#theme')
+const island = $('.island')
+const arcEnabled = island && themeButton && document.querySelector('link[href*="third.css"]')
+const footerMode=matchMedia('(max-width:900px)')
+let pendingTheme,themeDelay=0
+function theme(dark,animate=false) {
+ clearTimeout(pendingTheme)
+ const apply=()=>{
+   if(animate)root.classList.add('recolor')
+   root.classList.toggle('dark',dark)
+   if(animate)requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('recolor')))
+   if(animate){
+     metric('set','theme_actual',dark?'dark':'light')
+     metric('event',dark?'theme_dark':'theme_light')
+   }
+ }
+ // Let the thumb reach the compositor before repainting the page.
+ if(animate && arcEnabled && !footerMode.matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+   pendingTheme=setTimeout(apply,themeDelay)
+ }else apply()
+ if (!arcEnabled) { themeButton.innerHTML=icon(dark?'sun':'moon'); return }
+ themeButton.setAttribute('aria-checked',String(dark))
+ themeButton.title = root.lang==='uk' ? (dark?'Увімкнути світлу тему':'Увімкнути темну тему') :
+    (dark?'Switch to light mode':'Switch to dark mode')
+}
+if (arcEnabled) {
+ // Keep a single focusable control and put it back in its original footer slot on phones.
+ const footerSlot=document.createComment('theme')
+ themeButton.before(footerSlot)
+ function placeTheme(){
+   themeButton.className=footerMode.matches?'icon theme-footer':'theme-arc'
+   if(footerMode.matches)footerSlot.after(themeButton)
+   else island.after(themeButton)
+ }
+ placeTheme()
+ footerMode.addEventListener('change',placeTheme)
+ themeButton.setAttribute('role','switch')
+ themeButton.setAttribute('aria-label',root.lang==='uk'?'Темна тема':'Dark mode')
+ // The rail, markers and thumb use the same path in a 90-unit square.
+ const size=90, center=20, span=size-2*center, radius=24
+ const run=span-radius, bend=radius*Math.PI/2, travelLength=2*run+bend
+ const path='M'+center+' '+center+' h'+run+' a'+radius+' '+radius+' 0 0 1 '+radius+' '+radius+' v'+run
+ themeButton.style.setProperty('--thumb-size',2*center/size*100+'%')
+ themeButton.style.setProperty('--travel',span/size*100+'%')
+ function along(t){
+   const d=t*travelLength
+   if(d<=run)return [d,0]
+   if(d>=run+bend)return [span,span-(travelLength-d)]
+   const a=(d-run)/radius
+   return [run+radius*Math.sin(a),radius*(1-Math.cos(a))]
+ }
+ const markers=Array.from({length:6},(_,i)=>{
+   const [x,y]=along((i+1)/7)
+   return '<circle cx="'+(center+x)+'" cy="'+(center+y)+'" r="1.45"/>'
+ }).join('')
+ const dots = Array.from({length:24},(_,i)=>{
+   const a=i*2.39996,r=2+8*Math.sqrt(i/24)
+   return '<circle cx="'+(12+r*Math.cos(a))+'" cy="'+(12+r*Math.sin(a))+'" r=".85"/>'
+ }).join('')
+ themeButton.innerHTML='<svg class="rail" viewBox="0 0 '+size+' '+size+'" aria-hidden="true">'+
+   '<path d="'+path+'"/>'+
+   '<g>'+markers+'</g></svg>'+
+   '<span class="pivot" aria-hidden="true"><span class="knob"><span class="symbol">'+icon('sun')+icon('moon')+'</span><svg class="dust" viewBox="0 0 24 24">'+dots+'</svg></span></span>'
+ const pivot=themeButton.querySelector('.pivot'), knob=themeButton.querySelector('.knob')
+ const symbol=knob.querySelector('.symbol'), dust=knob.querySelector('.dust')
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let accents=[]
+ let gesture=null, flight=null, from=null, blockClick=false
+ const side=()=>Number(themeButton.getAttribute('aria-checked')==='true')
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ function position(t){
+   const [x,y]=along(t)
+   return 'translate3d('+(100*x/size)+'%,'+(100*y/size)+'%,0)'
+ }
+ function settle(start,end,changed){
+   flight?.cancel()
+   pivot.style.removeProperty('transform')
+   for(const anim of accents)anim.cancel()
+   accents=[]
+   if(reduce.matches || !pivot.animate)return
+   const distance=Math.abs(end-start)
+   const travel=distance*310
+   const duration=travel+310
+   themeDelay=Math.max(68,travel-25)
+   const frames=[]
+   for(let i=0;i<64 && distance>.001;i++){
+     const t=i/64, eased=t*t*(2.45-1.45*t)
+     frames.push({offset:t*travel/duration,transform:position(start+(end-start)*eased)})
+   }
+   const sign=end?1:-1
+   for(const [ms,rebound] of [[0,0],[86,.051],[174,0],[235,.009],[310,0]]){
+     frames.push({offset:(travel+ms)/duration,transform:position(end-sign*rebound),easing:'ease-in-out'})
+   }
+   flight=pivot.animate(frames,{duration})
+   const squash=end?'scale(1.13,.85)':'scale(.85,1.13)'
+   const stretch=end?'scale(.94,1.07)':'scale(1.07,.94)'
+   accents.push(knob.animate([{transform:'scale(1)'},{transform:stretch,offset:.21},
+     {transform:squash,offset:.37},{transform:stretch,offset:.61},
+     {transform:'scale(1.025,.98)',offset:.8},{transform:'scale(1)'}],
+     {delay:Math.max(0,travel-125),duration:380,easing:'linear'}))
+   if(!changed)return
+   accents.push(symbol.animate([{opacity:0,transform:'scale(.42)'},{opacity:0,offset:.3},{opacity:1,transform:'scale(1)'}],{duration:distance*150+175}))
+   accents.push(dust.animate([{opacity:0,transform:'rotate(-45deg) scale(.5)'},{opacity:.9,transform:'rotate(0) scale(1.1)',offset:.42},
+     {opacity:0,transform:'rotate(65deg) scale(.45)'}],{duration:distance*140+200}))
+ }
+ function progress(e){
+   const g=gesture
+   // Invert x + y, which increases monotonically along the turn.
+   // Preserve the grab offset even when pressing near the rim.
+   const sum=2*span*g.start+(e.clientX-g.x+e.clientY-g.y)*size/g.width
+   if(sum<=run)return clamp(sum/travelLength)
+   if(sum>=span+radius)return clamp(1-(2*span-sum)/travelLength)
+   const angle=Math.PI/4+Math.asin((sum-span)/(radius*Math.SQRT2))
+   return (run+radius*angle)/travelLength
+ }
+ themeButton.addEventListener('pointerdown',e=>{
+   if(footerMode.matches || !e.isPrimary || e.button!==0)return
+   blockClick=false;from=null
+   const b=themeButton.getBoundingClientRect()
+   gesture={x:e.clientX,y:e.clientY,width:b.width,start:side(),id:e.pointerId,dragged:false}
+   themeButton.setPointerCapture(e.pointerId)
+ })
+ themeButton.addEventListener('pointermove',e=>{
+   if(footerMode.matches)return
+   // Do not update the hero portrait or measure its layout while using the switch.
+   e.stopPropagation()
+   if(!gesture || gesture.id!==e.pointerId)return
+   if(!gesture.dragged){
+     if(Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)<5)return
+     gesture.dragged=true
+     flight?.cancel()
+   }
+   pivot.style.transform=position(progress(e))
+ })
+ function finish(e){
+   if(!gesture || gesture.id!==e.pointerId)return
+   if(gesture.dragged){
+     const t=progress(e)
+     blockClick=e.type!=='pointerup'||Number(t>=.5)===side()
+     if(blockClick)settle(t,side(),false)
+     else from=t
+   }
+   gesture=null
+ }
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])themeButton.addEventListener(type,finish)
+ themeButton.addEventListener('click',e=>{
+   if(footerMode.matches)return
+   if(blockClick && e.detail){blockClick=false;e.stopImmediatePropagation();return}
+   const start=from??side()
+   from=null;blockClick=false
+   settle(start,1-side(),true)
+ },true)
 }
 let assigned
 try{
@@ -156,8 +306,9 @@ try{
  theme((choice||assigned)==='dark')
 }catch{theme(false)}
 $('#theme').onclick=()=>{
- theme(!root.classList.contains('dark'))
- try{localStorage.setItem('v3-theme',root.classList.contains('dark')?'dark':'light')}catch{}
+ const dark=arcEnabled?themeButton.getAttribute('aria-checked')!=='true':!root.classList.contains('dark')
+ theme(dark,true)
+ try{localStorage.setItem('v3-theme',dark?'dark':'light')}catch{}
 }
 function toggle(force){
  const open=typeof force==='boolean'?force:!root.classList.contains('open');
@@ -192,7 +343,7 @@ function metric(type,name,...rest){
 }
 metric('set','language',root.lang)
 $('.cv').addEventListener('click',()=>metric('event','cv_click'))
-$('#theme').addEventListener('click',()=>metric('event',root.classList.contains('dark')?'theme_dark':'theme_light'))
+
 all('.language a,.mobile-lang a').forEach(a=>a.addEventListener('click',()=>{
  if(a.hreflang!==root.lang)metric('event','language_'+a.hreflang)
 }))

@@ -86,8 +86,8 @@
  .island .mobile-lang a{font-size:14px}
  html[lang=en] .mobile-lang [lang=en],html[lang=uk] .mobile-lang [lang=uk]{color:white;text-decoration:underline;text-underline-offset:5px}
 }
-#theme{width:40px;height:40px;border-radius:50%;background:var(--bg);color:var(--ink);flex:none;justify-content:center}
-#theme svg{width:19px;height:19px}
+#theme:not(.theme-arc){width:40px;height:40px;border-radius:50%;background:var(--bg);color:var(--ink);flex:none;justify-content:center}
+#theme:not(.theme-arc) svg{width:19px;height:19px}
 .footer-bottom span{margin-right:auto}
 .story-end{align-items:center}
 .ink svg,.intro .ink svg{inset:96% auto auto -1%;height:.24em;width:102%}

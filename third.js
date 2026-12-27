@@ -8,16 +8,30 @@ const arrival=paper.getAnimations().find(a=>a.animationName==='arrival');
 const finishArrival=()=>paper.classList.remove('arriving');
 if(arrival)arrival.finished.then(finishArrival,finishArrival);
 else finishArrival();
-const frames=new Map([[0,face]]);
+const portraitStart=face.src, portraitSources=face.srcset;
+const frames=new Map();
+const allowPrefetch=!navigator.connection?.saveData;
 function frame(n,preload=false){
  if(!frames.has(n)){
   const img=new Image();
   if(preload)img.fetchPriority='low';
-  img.src='media/small/p'+n+'.webp';frames.set(n,img);
+  if(n===0 && portraitSources){
+   img.sizes=face.sizes;
+   img.srcset=portraitSources;
+  }
+  img.src=n===0?portraitStart:'media/small/p'+n+'.webp';
+  frames.set(n,img);
  }
  return frames.get(n);
 }
 let current=0,target=0,last=0,raf=0,dx=0,dy=0,x=0,y=0;
+function displayFrame(n){
+ if(face.dataset.n===String(n))return;
+ if(n===0 && portraitSources)face.srcset=portraitSources;
+ face.src=n===0?portraitStart:frame(n).src;
+ if(n!==0)face.removeAttribute('srcset');
+ face.dataset.n=n;
+}
 const stops=[[-180,39],[-145,58],[-90,92],[-45,111],[0,137],[35,158],[90,185],[125,192],[140,199],[141,26],[180,39]];
 function step(now){
  const dt=Math.min(36,now-last||16);last=now;
@@ -28,10 +42,17 @@ function step(now){
  const delta=(target-current+328.5)%219-109.5;
  const speed=Math.min(Math.abs(delta),dt*.235,Math.max(dt*.035,Math.abs(delta)*(1-Math.exp(-dt/70))));
  const next=Math.abs(delta)<.6?target:(current+Math.sign(delta)*speed+219)%219;
- const n=Math.round(next)%219,pic=frame(n);
+ const n=Math.round(next)%219,pic=n===0 && current===0 ? face : frame(n);
+ // Warm only the next part of the current turn, not the entire 219-frame sequence.
+ if(allowPrefetch && Math.abs(delta)>speed+1 && !turning && !pendingTheme && !themeWave){
+  const direction=Math.sign(delta);
+  for(let ahead=1;ahead<=Math.min(12,Math.abs(delta)-speed);ahead++){
+   frame((n+direction*ahead+219)%219,true);
+  }
+ }
  if(pic.naturalWidth){
   current=next;
-  if(face.dataset.n!==String(n)){face.src='media/small/p'+n+'.webp';face.dataset.n=n}
+  displayFrame(n);
  }else if(pic.complete){current=next}
  raf=current!==target||Math.abs(x-dx)+Math.abs(y-dy)>.002?requestAnimationFrame(step):0;
 }
@@ -50,30 +71,15 @@ function track(e){
  frame(target);start();
 }
 function reset(){
- if(reduced.matches){face.src="media/small/p0.webp";face.dataset.n="0";current=dx=dy=0}
+ if(reduced.matches){displayFrame(0);current=dx=dy=0}
  x=y=0;target=0;start()
 }
+face.dataset.n='0';
 window.addEventListener('pointermove',track,{passive:true});
 document.documentElement.addEventListener('pointerleave',reset);
 window.addEventListener('blur',reset);
 window.addEventListener('pointercancel',reset);
 reduced.addEventListener('change',reset);
-window.addEventListener('load',()=>{
- if(reduced.matches||navigator.connection?.saveData||!matchMedia('(any-hover: hover)').matches)return;
- let i=1;
- const batch=()=>{
-  // Keep speculative frame downloads out of the first flip and palette changes.
-  if(reduced.matches)return;
-  if(turning || pendingTheme || themeWave || themeButton.matches(':active')){
-   setTimeout(batch,120);
-   return;
-  }
-  for(let n=0;n<4&&i<220;n++)frame(i++,true);
-  if(i<220)setTimeout(batch,64);
- };
- if(arrival)arrival.finished.then(batch,batch);
- else batch();
-});
 
 function duration(start,end,now=new Date()){
  const [y,m]=start.split('-').map(Number);

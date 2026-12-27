@@ -67,7 +67,18 @@
    widget.dataset.source='api'
   }catch{ /* The dated HTML calendar stays available offline. */ }
  }
- refresh()
- setInterval(refresh,60000)
- document.addEventListener('visibilitychange',refresh)
+ // Keep the static contribution calendar readable while the live data loads.
+ function start(){
+  refresh()
+  setInterval(refresh,60000)
+  document.addEventListener('visibilitychange',refresh)
+ }
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting)return
+   observer.disconnect()
+   start()
+  },{rootMargin:'800px 0px'})
+  observer.observe(widget)
+ }else start()
 })()

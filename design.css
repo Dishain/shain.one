@@ -22,11 +22,8 @@
 .footline #theme{justify-self:end}
 .footline+small{display:block;color:var(--sub);padding-bottom:2em}
 .up:not([hidden]){display:grid;place-items:center;position:fixed;right:clamp(12px,2.4vw,36px);bottom:max(18px,env(safe-area-inset-bottom));z-index:12;width:44px;height:44px;font-size:22px;box-shadow:0 4px 18px #0002}
-.sculpt{display:block;width:104px;height:104px;background:var(--sprite) 53.333% center/1600% 100% no-repeat;margin:0 0 .7em -7px}
-.code{--sprite:url(media/code-strip.webp)}.system{--sprite:url(media/system-strip.webp)}.ai{--sprite:url(media/ai-strip.webp)}
-@keyframes rotateIcon{0%{background-position-x:0}100%{background-position-x:100%}}
-.sculpt.seen{animation:rotateIcon 1.1s steps(15) alternate 2}
-.principles>div:hover .sculpt{animation:rotateIcon 1.25s steps(15) alternate infinite}
+.sculpt{display:block;width:104px;height:104px;overflow:hidden;margin:0 0 .7em -7px}
+.sculpt img{width:1600%;height:100%;max-width:none;transform:translateX(-50%)}
 #experience .timeline article{grid-template-columns:32px 1fr max-content;gap:12px;align-items:center;padding:13px 0}
 #experience .company-mark{width:32px;height:32px;border-radius:9px}
 .job{font-size:.98em}
@@ -102,7 +99,7 @@
  .frames b{width:40px}
  .labels{font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){.network svg>.pulse,.sculpt.seen,.principles>div:hover .sculpt,.autograph.seen path{animation:none}.autograph path{stroke-dashoffset:0}.pulse{display:none}}
+@media(prefers-reduced-motion:reduce){.network svg>.pulse,.autograph.seen path{animation:none}.autograph path{stroke-dashoffset:0}.pulse{display:none}}
 .address output:empty{display:none}
 #contacts .directory>a{font-size:1.12em;color:var(--ink);font-weight:400}
 #contacts .directory>a:hover{color:#5085eb}
@@ -126,8 +123,9 @@
 .available{position:absolute;bottom:-1px;right:-1px;display:flex;align-items:center;gap:.45em;background:#fff;color:#161a21;font:550 clamp(9px,5.7cqw,14px)/1.15 system-ui;letter-spacing:-.03em;padding:.6em .55em .28em .8em;border-radius:1.05em 0 0 0;z-index:1}
 .available:before,.available:after{content:'';position:absolute;width:.88em;height:.88em;bottom:0;right:100%;background:radial-gradient(circle at 0 0,transparent 69%,white 71%)}
 .available:after{bottom:100%;right:0}
-.available i{width:.56em;height:.56em;background:#1cb269;border-radius:50%;animation:signal 2.8s ease-out infinite}
-@keyframes signal{0%,15%{box-shadow:0 0 0 0 #28bd7477}65%,100%{box-shadow:0 0 0 .4em #28bd7400}}
+.available i{position:relative;width:.56em;height:.56em;background:#1cb269;border-radius:50%}
+.available i::before{content:"";position:absolute;inset:0;z-index:-1;background:#28bd7477;border-radius:inherit;animation:signal 2.8s ease-out infinite}
+@keyframes signal{0%,15%{transform:scale(1);opacity:1}65%,100%{transform:scale(2.43);opacity:0}}
 #home .contact{display:flex;align-items:center;gap:9px}
 .hero-in{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:var(--ink);border:1px solid var(--line);background:var(--sheet);flex:none}
 .hero-in svg{width:20px;height:20px}
@@ -169,12 +167,21 @@
 .story .roles img:is([src*="cursor"],[src*="claude"]){padding:0}
 .network .node.nexoball{aspect-ratio:.866;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);width:min(22%,128px)}
 .network svg>path.tip{stroke:#7692df;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
-@keyframes springTurn{0%{background-position-x:53.33333%;animation-timing-function:steps(7)}29%{background-position-x:100.00000%;animation-timing-function:steps(3)}41%{background-position-x:80.00000%;animation-timing-function:steps(1)}48%{background-position-x:86.66667%;animation-timing-function:steps(13)}78%{background-position-x:0.00000%;animation-timing-function:steps(3)}87%{background-position-x:20.00000%;animation-timing-function:steps(1)}92%{background-position-x:13.33333%;animation-timing-function:steps(6)}100%{background-position-x:53.33333%;animation-timing-function:steps(1)}}
-@media(prefers-reduced-motion:no-preference){
- .sculpt.seen{animation:springTurn 2.25s linear}
- .principles>div:hover .sculpt{animation:springTurn 2.25s linear infinite}
+/* 16 frames across the strip. Each step moves exactly one 104px frame. */
+@keyframes springTurn{
+ 0%,100%{transform:translateX(-50%);animation-timing-function:steps(7)}
+ 29%{transform:translateX(-93.75%);animation-timing-function:steps(3)}
+ 41%{transform:translateX(-75%);animation-timing-function:steps(1)}
+ 48%{transform:translateX(-81.25%);animation-timing-function:steps(13)}
+ 78%{transform:translateX(0);animation-timing-function:steps(3)}
+ 87%{transform:translateX(-18.75%);animation-timing-function:steps(1)}
+ 92%{transform:translateX(-12.5%);animation-timing-function:steps(6)}
 }
-@media(prefers-reduced-motion:reduce){.available i{animation:none}.address:before{transition:none!important}}
+@media(prefers-reduced-motion:no-preference){
+ .sculpt.seen img{animation:springTurn 2.25s linear}
+ .principles>div:hover .sculpt img{animation:springTurn 2.25s linear infinite}
+}
+@media(prefers-reduced-motion:reduce){.available i::before{animation:none}.address:before{transition:none!important}}
 .post{overflow-wrap:anywhere}
 .post h1{max-width:22ch;font-size:clamp(35px,4.4vw,70px);line-height:1.04}
 .post h2{scroll-margin-top:100px;line-height:1.14;letter-spacing:-.04em;font-size:clamp(24px,2.1vw,36px);margin:1.55em 0 .65em;text-wrap:pretty}
@@ -246,7 +253,7 @@
 #experience .timeline article:has(details[open]){align-items:start}
 #experience .positions[open] summary:after,#experience .positions summary:after{opacity:.65}
 #experience .company-mark svg{width:100%;height:100%}
-.additional .by i{background-image:url(media/class.png);background-size:300% 300%}
+.additional .by i{background-image:url(media/thumbs/class-360.webp);background-image:image-set(url(media/thumbs/class-144.webp) 1x,url(media/thumbs/class-264.webp) 2x,url(media/thumbs/class-360.webp) 3x);background-size:300% 300%}
 #work .diivo-window,.diivo-stage{background:radial-gradient(ellipse 75% 100% at 90% 115%,#fb9672,transparent 71%),radial-gradient(ellipse 74% 84% at 20% 5%,#8acaff,#4568db 55%,transparent 90%),linear-gradient(145deg,#3447af,#13154b 75%,#8672df);display:grid;place-items:center}
 #work .diivo-window:before,.diivo-stage:before{content:'';position:absolute;inset:-48% -14%;border-radius:49%;box-shadow:inset -4px 0 12px #fff8,inset -90px 12px 120px #9187ff77;transform:rotate(38deg);pointer-events:none}
 #work .diivo-window>img,.story .diivo-stage img{width:87%;height:auto;max-height:80%;object-fit:contain;position:relative;box-shadow:0 12px 30px #03062775;border-radius:2% / 3%;margin:0}
@@ -368,7 +375,7 @@ body:has(.up:not([hidden])) #tune{translate:-54px 0}
 #home .available{box-shadow:none}
 #home .available:before,#home .available:after{display:none}
 #home .portrait{overflow:visible}
-#home #face{border-radius:inherit}
+#home #face{border-radius:inherit;aspect-ratio:420/514}
 #home .available{bottom:0;right:0;background:transparent}
 #hero-options fieldset+fieldset{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 #hero-options fieldset+fieldset legend{float:left;width:100%;margin-bottom:10px}

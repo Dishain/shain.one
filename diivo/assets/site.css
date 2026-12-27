@@ -2887,3 +2887,8 @@ header.wrap .brand{flex-shrink:0}
 .bring,.hand{position:absolute;inset:0 auto auto 0}
 .bring img{margin:0;width:9.55cqw;height:9.55cqw;box-shadow:0 1cqw 2cqw #19132244;border:.19cqw solid white}
 .hand{width:3.5cqw;filter:drop-shadow(0 .2cqw .4cqw #0004)}
+/* Reserve exactly the live query's space while the interactive hero loads. */
+.hero .example[hidden]{display:block!important;visibility:hidden}
+.hero .example[hidden] .ask{height:59px;overflow:hidden}
+.hero .stage .tilt{position:absolute;inset:0}
+@media(max-width:870px){.hero .example[hidden] .ask{height:49px}}

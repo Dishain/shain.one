@@ -15,7 +15,8 @@
 
 ## Other
 
-- [Blog](https://shain.one/blog/): articles on design (Ukrainian).
+- [Blog](https://shain.one/blog/): design articles in English and Ukrainian.
+- [How I turned a corner of my website into a theme switcher](https://shain.one/blog/corner-theme-switcher.html) · [Українською](https://shain.one/blog/corner-theme-switcher-uk.html)
 - [Portfolio cases](https://shain.one/): product design case studies.
 
 ## Contact

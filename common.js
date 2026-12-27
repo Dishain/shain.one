@@ -198,10 +198,17 @@ if (arcEnabled) {
    const a=i*2.39996,r=2+8*Math.sqrt(i/24)
    return '<circle cx="'+(12+r*Math.cos(a))+'" cy="'+(12+r*Math.sin(a))+'" r=".85"/>'
  }).join('')
+ // One static path follows the knob through dragging, rebound and resizing.
+ const ticks=Array.from({length:50},(_,i)=>{
+   const a=i*Math.PI/25
+   const point=r=>(r*Math.sin(a)).toFixed(2)+' '+(-r*Math.cos(a)).toFixed(2)
+   return 'M'+point(i%5===0?15.35:16.35)+'L'+point(18.35)
+ }).join('')
+ const face='<svg class="dial-ticks" viewBox="-20 -20 40 40" focusable="false" aria-hidden="true"><path d="'+ticks+'"/></svg>'
  themeButton.innerHTML='<svg class="rail" viewBox="0 0 '+size+' '+size+'" aria-hidden="true">'+
    '<path d="'+path+'"/>'+
    '<g>'+markers+'</g></svg>'+
-   '<span class="pivot" aria-hidden="true"><span class="knob"><span class="symbol">'+icon('sun')+icon('moon')+'</span><svg class="dust" viewBox="0 0 24 24">'+dots+'</svg></span></span>'
+   '<span class="pivot" aria-hidden="true"><span class="knob">'+face+'<span class="symbol">'+icon('sun')+icon('moon')+'</span><svg class="dust" viewBox="0 0 24 24">'+dots+'</svg></span></span>'
  const pivot=themeButton.querySelector('.pivot'), knob=themeButton.querySelector('.knob')
  const symbol=knob.querySelector('.symbol'), dust=knob.querySelector('.dust')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')

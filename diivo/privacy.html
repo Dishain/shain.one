@@ -15,20 +15,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
   <link rel="apple-touch-icon" href="favicon-180.png" />
 
-  <!-- Microsoft Clarity analytics -->
-  <script type="text/javascript">
-    (() => {
-    // Only run in a real browser over https. Electron shells (in-app
-    // webviews etc.) execute page scripts too and register phantom
-    // sessions like "https://Electron"; local dev shouldn't count either.
-    if (/electron/i.test(navigator.userAgent) || location.protocol !== "https:") return;
-    (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "xgaq94l7hn");
-    })();
-  </script>
+  <link rel="stylesheet" href="/diivo/assets/common.css"><script defer src="/diivo/assets/common.js"></script>
 
   <!-- Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -243,7 +230,7 @@
 
   <nav class="top">
     <div class="nav-inner">
-      <a href="index.html" class="brand">
+      <a href="/diivo/" class="brand">
         <img class="brand-icon" src="appicon.png" width="40" height="40" alt="" aria-hidden="true" decoding="async" />
         DIIVO
       </a>
@@ -252,7 +239,7 @@
           <span class="lang-opt active">EN</span>
           <a class="lang-opt" href="/diivo/ua/privacy.html" aria-label="Українська">UA</a>
         </div>
-        <a href="index.html" class="nav-back" data-i18n="nav.back">← Home</a>
+        <a href="/diivo/" class="nav-back" data-i18n="nav.back">← Home</a>
       </div>
     </div>
   </nav>
@@ -346,9 +333,9 @@
           <span class="hair" aria-hidden="true"></span>
           <span data-i18n="foot.tag">VseSam Production</span>
         </div>
-        <div class="foot-right">
+        <div class="foot-right"><a href="/diivo/compare/">Compare</a><button type="button" data-settings>Cookie settings</button>
           <a href="privacy.html" data-i18n="foot.privacy">Privacy</a>
-          <a href="index.html" data-i18n="foot.product">Home</a>
+          <a href="/diivo/" data-i18n="foot.product">Home</a>
           <a href="mailto:web.shain@gmail.com" data-i18n="foot.contact">Contact</a>
           <a href="https://x.com/DimaShain" target="_blank" rel="noopener">X</a>
           <a href="https://www.linkedin.com/in/dmytro-shain/" target="_blank" rel="noopener">LinkedIn</a>

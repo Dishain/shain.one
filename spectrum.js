@@ -1,4 +1,13 @@
-document.querySelectorAll('.sky canvas,.aurora').forEach(canvas=>{
+// Compile each WebGL program only as its panel approaches the viewport.
+const spectrumObserver=new IntersectionObserver((entries,observer)=>{
+  for(const entry of entries){
+    if(!entry.isIntersecting)continue
+    observer.unobserve(entry.target)
+    initSpectrum(entry.target)
+  }
+},{rootMargin:'600px 0px'})
+document.querySelectorAll('.sky canvas,.aurora').forEach(canvas=>spectrumObserver.observe(canvas))
+function initSpectrum(canvas){
   const panel=canvas.matches('.aurora')
   const gl = canvas.getContext('webgl', {alpha:false, antialias:false})
   if (!gl) return
@@ -101,4 +110,4 @@ document.querySelectorAll('.sky canvas,.aurora').forEach(canvas=>{
   hero.addEventListener('pointermove',move)
   hero.addEventListener('pointerdown',move)
   hero.addEventListener('pointerleave',()=>{targetX=targetY=0})
-})
+}

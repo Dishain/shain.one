@@ -28,8 +28,6 @@
  let mode='joke'
  try{if(experiments&&localStorage.getItem(modeKey)==='foil')mode='foil'}catch{}
  root.dataset.back=mode
- paper.addEventListener('animationend',e=>{if(e.animationName==='arrival')paper.classList.remove('arriving')})
- if(reduced.matches)paper.classList.remove('arriving')
  const backs=document.createElement('fieldset')
  backs.className='backs'
  backs.innerHTML='<legend>'+(ua?'Зворот фото':'Photo back')+'</legend>'

@@ -143,10 +143,65 @@ const themeButton = $('#theme')
 const island = $('.island')
 const arcEnabled = island && themeButton && document.querySelector('link[href*="third.css"]')
 const footerMode=matchMedia('(max-width:900px)')
-let pendingTheme,themeDelay=0
+const reducedThemeMotion=matchMedia('(prefers-reduced-motion: reduce)')
+// Local comparison only. Both previews use the same dial and interaction code.
+const waveEnabled=typeof document.startViewTransition==='function' &&
+  !(['127.0.0.1','localhost'].includes(location.hostname) && new URLSearchParams(location.search).get('wave')==='off')
+let pendingTheme,themeDelay=0,themeWave=null
+function stopWave(){
+ if(pendingTheme){
+   const {timer,apply}=pendingTheme
+   pendingTheme=null
+   clearTimeout(timer)
+   apply()
+ }
+ themeWave?.skipTransition()
+}
+function revealTheme(apply){
+ if(!waveEnabled || document.hidden || reducedThemeMotion.matches){
+   apply()
+   return
+ }
+ const rect=themeButton.querySelector('.knob').getBoundingClientRect()
+ const x=rect.left+rect.width/2, y=rect.top+rect.height/2
+ const width=innerWidth,height=innerHeight
+ const radius=Math.ceil(Math.hypot(Math.max(x,width-x),Math.max(y,height-y)))
+ if(!rect.width || y<0 || y>height || x<0 || x>width){apply();return}
+ // Only capture the viewport after release. Never duplicate the page or intercept input.
+ let transition
+ try{
+   transition=document.startViewTransition(()=>{
+     if(themeWave===transition){
+       root.style.setProperty('--wave-center',Math.round(x)+'px '+Math.round(y)+'px')
+       root.style.setProperty('--wave-radius',radius+1+'px')
+       root.classList.add('theme-wave')
+     }
+     apply()
+   })
+ }catch{apply();return}
+ themeWave=transition
+ const resized=()=>{
+   if(innerWidth!==width || innerHeight!==height)transition.skipTransition()
+ }
+ window.addEventListener('resize',resized)
+ // Skipping a transition still runs its DOM update.
+ transition.ready.catch(()=>{})
+ const cleanup=()=>{
+   window.removeEventListener('resize',resized)
+   if(themeWave!==transition)return
+   themeWave=null
+   root.classList.remove('theme-wave')
+   root.style.removeProperty('--wave-center')
+   root.style.removeProperty('--wave-radius')
+ }
+ transition.finished.then(cleanup,cleanup)
+}
 function theme(dark,animate=false) {
- clearTimeout(pendingTheme)
+ clearTimeout(pendingTheme?.timer)
+ pendingTheme=null
+ stopWave()
  const apply=()=>{
+   if(animate && arcEnabled && (themeButton.getAttribute('aria-checked')==='true')!==dark)return
    if(animate)root.classList.add('recolor')
    root.classList.toggle('dark',dark)
    if(animate)requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('recolor')))
@@ -156,15 +211,23 @@ function theme(dark,animate=false) {
    }
  }
  // Let the thumb reach the compositor before repainting the page.
- if(animate && arcEnabled && !footerMode.matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-   pendingTheme=setTimeout(apply,themeDelay)
- }else apply()
- if (!arcEnabled) { themeButton.innerHTML=icon(dark?'sun':'moon'); return }
+ if (!arcEnabled) { apply(); themeButton.innerHTML=icon(dark?'sun':'moon'); return }
  themeButton.setAttribute('aria-checked',String(dark))
  themeButton.title = root.lang==='uk' ? (dark?'Увімкнути світлу тему':'Увімкнути темну тему') :
     (dark?'Switch to light mode':'Switch to dark mode')
+ if(!animate || reducedThemeMotion.matches || root.classList.contains('dark')===dark)apply()
+ else if(footerMode.matches)revealTheme(apply)
+ else {
+   const timer=setTimeout(()=>{
+     pendingTheme=null
+     revealTheme(apply)
+   },themeDelay)
+   pendingTheme={timer,apply}
+ }
 }
 if (arcEnabled) {
+ window.addEventListener('scroll',stopWave,{passive:true})
+ reducedThemeMotion.addEventListener('change',stopWave)
  // Keep a single focusable control and put it back in its original footer slot on phones.
  const footerSlot=document.createComment('theme')
  themeButton.before(footerSlot)
@@ -198,20 +261,13 @@ if (arcEnabled) {
    const a=i*2.39996,r=2+8*Math.sqrt(i/24)
    return '<circle cx="'+(12+r*Math.cos(a))+'" cy="'+(12+r*Math.sin(a))+'" r=".85"/>'
  }).join('')
- // One static path follows the knob through dragging, rebound and resizing.
- const ticks=Array.from({length:50},(_,i)=>{
-   const a=i*Math.PI/25
-   const point=r=>(r*Math.sin(a)).toFixed(2)+' '+(-r*Math.cos(a)).toFixed(2)
-   return 'M'+point(i%5===0?15.35:16.35)+'L'+point(18.35)
- }).join('')
- const face='<svg class="dial-ticks" viewBox="-20 -20 40 40" focusable="false" aria-hidden="true"><path d="'+ticks+'"/></svg>'
  themeButton.innerHTML='<svg class="rail" viewBox="0 0 '+size+' '+size+'" aria-hidden="true">'+
    '<path d="'+path+'"/>'+
    '<g>'+markers+'</g></svg>'+
-   '<span class="pivot" aria-hidden="true"><span class="knob">'+face+'<span class="symbol">'+icon('sun')+icon('moon')+'</span><svg class="dust" viewBox="0 0 24 24">'+dots+'</svg></span></span>'
+   '<span class="pivot" aria-hidden="true"><span class="knob"><span class="symbol">'+icon('sun')+icon('moon')+'</span><svg class="dust" viewBox="0 0 24 24">'+dots+'</svg></span></span>'
  const pivot=themeButton.querySelector('.pivot'), knob=themeButton.querySelector('.knob')
  const symbol=knob.querySelector('.symbol'), dust=knob.querySelector('.dust')
- const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const reduce=reducedThemeMotion
  let accents=[]
  let gesture=null, flight=null, from=null, blockClick=false
  const side=()=>Number(themeButton.getAttribute('aria-checked')==='true')
@@ -229,7 +285,8 @@ if (arcEnabled) {
    const distance=Math.abs(end-start)
    const travel=distance*310
    const duration=travel+310
-   themeDelay=Math.max(68,travel-25)
+   // Capture at the first compression, when the slider is almost stationary.
+   themeDelay=waveEnabled ? Math.max(130,travel) : Math.max(68,travel-25)
    const frames=[]
    for(let i=0;i<64 && distance>.001;i++){
      const t=i/64, eased=t*t*(2.45-1.45*t)
@@ -263,6 +320,7 @@ if (arcEnabled) {
  }
  themeButton.addEventListener('pointerdown',e=>{
    if(footerMode.matches || !e.isPrimary || e.button!==0)return
+   themeWave?.skipTransition()
    blockClick=false;from=null
    const b=themeButton.getBoundingClientRect()
    gesture={x:e.clientX,y:e.clientY,width:b.width,start:side(),id:e.pointerId,dragged:false}
@@ -275,6 +333,7 @@ if (arcEnabled) {
    if(!gesture || gesture.id!==e.pointerId)return
    if(!gesture.dragged){
      if(Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)<5)return
+     stopWave()
      gesture.dragged=true
      flight?.cancel()
    }

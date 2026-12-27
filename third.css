@@ -411,6 +411,11 @@ a.highlight:hover{transform:translateY(-3px);box-shadow:0 12px 35px #0f172a10}
    Only the paper edge stays pinned to the viewport. */
 :root { --paper-edge:10px; --paper-radius:24px; --corner-inset:calc(var(--paper-edge) + 12px) }
 @media screen and (min-width:901px){
+  :root {
+    /* The menu stays put. Its 58px height sets the dial's resting centre. */
+    --arc-size:90px;
+    --arc-inset:calc(var(--corner-inset) + 29px - var(--arc-size) * 20 / 90);
+  }
   body:has(> .island + main,> .island + #theme + main)::after {
     content:""; position:fixed; inset:var(--paper-edge); z-index:17; pointer-events:none;
     border-radius:var(--paper-radius); border:1px solid var(--line); box-shadow:0 0 0 22px var(--bg);
@@ -418,13 +423,14 @@ a.highlight:hover{transform:translateY(-3px);box-shadow:0 12px 35px #0f172a10}
   .island,.scrolled .island { top:var(--corner-inset) }
 }
 .theme-arc {
-  --inset:var(--corner-inset); --diameter:90px;
-  position:fixed; z-index:19; top:var(--inset); right:var(--inset);
-  width:var(--diameter); height:var(--diameter); touch-action:none;
+  position:fixed; z-index:19; top:var(--arc-inset); right:var(--arc-inset);
+  width:var(--arc-size); height:var(--arc-size); touch-action:none;
   color:#515968; user-select:none; -webkit-tap-highlight-color:transparent;
   border-radius:22% 48% 22% 65%; isolation:isolate; contain:layout style;
-  transition:none;
+  transition:translate .25s;
 }
+/* The existing compact menu is 10px shorter. Keep the two edge gaps equal. */
+.scrolled .theme-arc { translate:5px -5px }
 .theme-arc .rail { width:100%; height:100%; pointer-events:none;
   overflow:visible }
 .theme-arc .rail path { fill:none; stroke:#f9f9fa; stroke-width:10; stroke-linecap:round }
@@ -437,11 +443,6 @@ a.highlight:hover{transform:translateY(-3px);box-shadow:0 12px 35px #0f172a10}
   display:grid; place-items:center; background:linear-gradient(145deg,#fff,#f8f9fc);
   box-shadow:inset 0 1px 1px #fff,0 2px 6px #131c3224,0 1px 2px #131c3214;
 }
-#theme .knob .dial-ticks {
-  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
-  fill:none; stroke:currentColor; stroke-width:.7; stroke-linecap:round; opacity:.38;
-}
-.dark #theme .knob .dial-ticks { opacity:.33 }
 .theme-arc .symbol,.theme-arc .dust { grid-area:1/1; display:grid; width:54%; height:54% }
 .theme-arc .symbol svg { grid-area:1/1; width:100%; height:100% }
 .theme-arc .symbol svg:last-child { opacity:0; transform:translate(5%,-3%) }
@@ -456,7 +457,7 @@ a.highlight:hover{transform:translateY(-3px);box-shadow:0 12px 35px #0f172a10}
 .dark .theme-arc .dust { filter:drop-shadow(0 0 3px #b5c6ff) }
 .theme-arc:focus-visible { outline:2px solid #6395ee; outline-offset:3px }
 @media(min-width:901px) and (max-width:1199px){
-  .theme-arc { --diameter:68px }
+  :root { --arc-size:68px }
   .island,.scrolled .island { gap:8px; padding-left:12px }
   .island nav a { padding-inline:7px }
 }
@@ -483,3 +484,16 @@ a.highlight:hover{transform:translateY(-3px);box-shadow:0 12px 35px #0f172a10}
 }
 /* Don't start color tweens on every off-screen link during a palette change. */
 .recolor :is(a,button,.address i) { transition-property:transform,translate,opacity!important }
+
+/* The old view stays still while the new palette expands from the dial. */
+:root.theme-wave::view-transition { pointer-events:none }
+:root.theme-wave::view-transition-group(root),
+:root.theme-wave::view-transition-old(root) { animation:none; mix-blend-mode:normal }
+:root.theme-wave::view-transition-new(root) {
+  mix-blend-mode:normal; will-change:clip-path;
+  animation:theme-spread 660ms cubic-bezier(.28,.12,.38,1) both;
+}
+@keyframes theme-spread {
+  from { clip-path:circle(0 at var(--wave-center)) }
+  to { clip-path:circle(var(--wave-radius) at var(--wave-center)) }
+}

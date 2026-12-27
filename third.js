@@ -2,10 +2,17 @@ function clock(){$('figcaption time').textContent=new Date().toLocaleTimeString(
 clock();setInterval(clock,10000);
 const face=$('#face');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const printCard=$('#print'),paper=$('.paper');
+// CSS reveals the portrait independently, even if scripts load after the turn.
+const arrival=paper.getAnimations().find(a=>a.animationName==='arrival');
+const finishArrival=()=>paper.classList.remove('arriving');
+if(arrival)arrival.finished.then(finishArrival,finishArrival);
+else finishArrival();
 const frames=new Map([[0,face]]);
-function frame(n){
+function frame(n,preload=false){
  if(!frames.has(n)){
   const img=new Image();
+  if(preload)img.fetchPriority='low';
   img.src='media/small/p'+n+'.webp';frames.set(n,img);
  }
  return frames.get(n);
@@ -30,7 +37,7 @@ function step(now){
 }
 function start(){if(!raf){last=performance.now()-16;raf=requestAnimationFrame(step)}}
 function track(e){
- if(reduced.matches||turning||printCard.getAttribute('aria-pressed')==='true'||e.pointerType==='touch')return;
+ if(reduced.matches||turning||paper.classList.contains('arriving')||printCard.getAttribute('aria-pressed')==='true'||e.pointerType==='touch')return;
  const r=printCard.getBoundingClientRect();
  if(r.bottom<0)return;
  const u=e.clientX-r.left-r.width/2,v=e.clientY-r.top-r.height*.355;
@@ -52,13 +59,20 @@ window.addEventListener('blur',reset);
 window.addEventListener('pointercancel',reset);
 reduced.addEventListener('change',reset);
 window.addEventListener('load',()=>{
- if(reduced.matches||navigator.connection?.saveData)return;
+ if(reduced.matches||navigator.connection?.saveData||!matchMedia('(any-hover: hover)').matches)return;
  let i=1;
  const batch=()=>{
-  for(let n=0;n<6&&i<220;n++)frame(i++);
-  if(i<220)setTimeout(batch,42);
+  // Keep speculative frame downloads out of the first flip and palette changes.
+  if(reduced.matches)return;
+  if(turning || pendingTheme || themeWave || themeButton.matches(':active')){
+   setTimeout(batch,120);
+   return;
+  }
+  for(let n=0;n<4&&i<220;n++)frame(i++,true);
+  if(i<220)setTimeout(batch,64);
  };
- batch();
+ if(arrival)arrival.finished.then(batch,batch);
+ else batch();
 });
 
 function duration(start,end,now=new Date()){
@@ -76,7 +90,6 @@ function updateDates(){
 updateDates();
 setInterval(updateDates,3600000);
 document.addEventListener('visibilitychange',updateDates);
-const printCard=$('#print'),paper=$('.paper');
 let turning=false;
 function flip(e){
  paper.classList.remove("arriving");
@@ -109,6 +122,7 @@ function flip(e){
 printCard.addEventListener('click',flip);
 printCard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)flip(e)}});
 printCard.addEventListener('pointermove',e=>{
+ if(printCard.getAttribute('aria-pressed')!=='true')return;
  const r=printCard.getBoundingClientRect();
  printCard.style.setProperty('--glint',Math.round(100*(e.clientX-r.left)/r.width)+'%')
 });
@@ -272,4 +286,9 @@ function initZip(){
  resize()
 }
 initAlbum()
-initZip()
+const zipObserver=new IntersectionObserver(([entry],observer)=>{
+ if(!entry.isIntersecting)return
+ observer.disconnect()
+ initZip()
+},{rootMargin:'600px 0px'})
+zipObserver.observe($('.zip'))

@@ -3,7 +3,7 @@
   const mouse = matchMedia('(hover: hover) and (pointer: fine)')
   const buttons = '.address:not(.directory .address),.hero-in,.tele,.mail,.project a,.all-reviews,.telegram-button'
   for (const button of document.querySelectorAll(buttons)) {
-    if(!button.matches('.address,.hero-in,.tele')){
+    if(!button.matches('.address,.hero-in,.tele') && !button.querySelector(':scope > .mag-label')){
     const label = document.createElement('span')
     label.className = 'mag-label'
     label.append(...button.childNodes)

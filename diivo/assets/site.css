@@ -634,12 +634,14 @@ header nav {
   overflow: hidden;
 }
 .flight > div {
+  contain:layout paint;
   position: absolute;
   left: 0;
   top: 0;
   overflow: hidden;
 }
 .flight img {
+  transform-origin:0 0;
   display: block;
   position: absolute;
   max-width: none;
@@ -1674,6 +1676,8 @@ header nav {
     }
   }
 }
+
+.agent-scene .result{opacity:calc(var(--arrival,0) * var(--departure,1))}
 .layouts {
   display: flex;
   align-items: center;

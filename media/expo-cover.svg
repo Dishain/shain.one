@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <title>Expo · Web and iOS</title>
+  <defs>
+    <linearGradient id="sky" x2=".95" y2="1">
+      <stop stop-color="#b0d7ff"/><stop offset=".48" stop-color="#6882ec"/><stop offset="1" stop-color="#251b6a"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#b6fffa"/><stop offset="1" stop-color="#9adfff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x2=".8" y2=".9">
+      <stop stop-color="white"/><stop offset=".35" stop-color="#8f9bbe"/><stop offset=".7" stop-color="#26334a"/><stop offset="1" stop-color="#e2ecff"/>
+    </linearGradient>
+    <filter id="shade" x="-35%" y="-40%" width="180%" height="210%">
+      <feDropShadow dx="0" dy="32" stdDeviation="30" flood-color="#080c49" flood-opacity=".28"/>
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#182067" flood-opacity=".18"/>
+    </filter>
+    <g id="lens" fill="none" stroke="#667088" stroke-width="4" stroke-linecap="round">
+      <circle r="13"/><path d="m10 10 12 12"/>
+    </g>
+    <g id="orb" transform="rotate(-25)">
+      <rect x="-24" y="-24" width="48" height="48" rx="24" fill="#6572ff"/>
+      <ellipse fill="none" rx="12" ry="24" stroke="white" stroke-width="3"/><path d="M-23 0H23" stroke="white" stroke-width="3"/>
+    </g>
+    <g id="peak">
+      <rect x="-24" y="-24" width="48" height="48" rx="15" fill="#ff865b"/>
+      <path d="m-15 10 13-27 4 9-9 18zm12 0 8-14 8 14z" fill="#fff"/>
+    </g>
+    <g id="dot">
+      <rect x="-24" y="-24" width="48" height="48" rx="15" fill="#19384e"/>
+      <circle cx="-6" cy="3" r="10" fill="#3fdad4"/><circle cx="7" cy="-4" r="10" fill="#c6ffdd"/>
+    </g>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <ellipse cx="70" cy="500" rx="800" ry="500" fill="url(#aura)" transform="rotate(-35 70 500)"/>
+  <path d="M-100 899C430 259 650 1040 1300 5" stroke="white" stroke-opacity=".14" stroke-width="130"/>
+  <path d="M-100 906C430 266 650 1047 1300 12" stroke="white" stroke-opacity=".12" stroke-width="265"/>
+  <g font-family="-apple-system,Helvetica Neue,Arial,sans-serif" fill="#171c2c" letter-spacing="-1">
+    <g transform="translate(95 197)" filter="url(#shade)">
+      <rect width="777" height="463" rx="36" fill="#fff"/>
+      <use href="#lens" x="51" y="53"/>
+      <text x="96" y="65" font-size="33" fill="#8690a2">Search workspace</text>
+      <rect x="590" y="32" width="76" height="44" rx="12" fill="#f3f5f8" stroke="#e1e6ef"/>
+      <text x="628" y="62" text-anchor="middle" fill="#5c677c" font-size="23">⌘ K</text>
+      <path d="M0 108H777" stroke="#e7eaf1" stroke-width="2"/>
+      <text x="38" y="167" fill="#79849b" font-size="24">Recent companies</text>
+      <rect x="18" y="190" width="727" height="81" rx="19" fill="#ecefff"/>
+      <use href="#orb" x="61" y="230"/>
+      <use href="#peak" x="61" y="317"/>
+      <use href="#dot" x="61" y="404"/>
+      <g font-size="31" font-weight="500">
+        <text x="111" y="240">Orbit</text><text x="111" y="327">Alpine</text><text x="111" y="414">Lagoon</text>
+      </g>
+      <path d="M641 222v13h-25l8-8m-8 8 8 8" stroke="#6b76d1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <g transform="translate(797 113) rotate(6 150 308)" filter="url(#shade)">
+      <rect width="296" height="614" rx="66" fill="#111622" stroke="url(#edge)" stroke-width="7"/>
+      <rect x="12" y="12" width="272" height="590" rx="55" fill="#f7f8fc"/>
+      <rect x="100" y="23" width="96" height="26" rx="14" fill="#111622"/>
+      <g transform="translate(148 145) scale(1.55)"><use href="#orb"/></g>
+      <text x="148" y="223" font-size="29" text-anchor="middle" font-weight="600">Orbit</text>
+      <g fill="#e2e6f0"><rect x="72" y="244" width="152" height="10" rx="5"/><rect x="90" y="268" width="116" height="10" rx="5"/></g>
+      <path d="M12 346q0-34 34-34h204q34 0 34 34v196q0 60-60 60H72q-60 0-60-60Z" fill="#fff" stroke="#e9ebf4"/>
+      <rect x="122" y="326" width="52" height="5" rx="3" fill="#d2d7e1"/>
+      <text x="38" y="380" font-size="24" font-weight="600">Related notes</text>
+      <g fill="#edf0ff"><rect x="33" y="409" width="42" height="42" rx="12"/><rect x="33" y="476" width="42" height="42" rx="12"/></g>
+      <path d="M46 425h16m-16 7h12m-12 60h16m-16 7h12" stroke-linecap="round" stroke-width="3" stroke="#6375ec"/>
+      <g font-size="21"><text x="87" y="437">Weekly review</text><text x="87" y="504">Product call</text></g>
+      <rect x="99" y="580" width="98" height="7" rx="4" fill="#192332"/>
+    </g>
+  </g>
+</svg>

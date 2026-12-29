@@ -1,0 +1,18 @@
+.post .icon-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em 2em;list-style:none;padding:0;margin:1.55em 0}
+.post .icon-nav a,.post .icon-source h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.post .icon-nav a:hover,.post .icon-source h3 a:hover{color:#467eda}
+.post .icon-hint{margin:1em 0;color:var(--sub);font-size:16px}
+.post .icon-source{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6%;margin:0;padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--line)}
+.post .icon-source h3 a{display:inline-flex;align-items:center;gap:10px;font-size:clamp(20px,1.66vw,26px);font-weight:600;letter-spacing:-.04em}
+.post .icon-source h3 span{color:var(--sub);font-size:.77em;font-weight:450}
+.post .icon-source h3 img{display:block;width:34px;height:34px;margin:0;padding:4px;box-shadow:none;background:white;border-radius:9px;outline:1px solid var(--line);object-fit:contain}
+.post .icon-source p{margin:.65em 0 0;font-size:clamp(16px,1.12vw,19px);line-height:1.55}
+.post .icon-screenshot{display:block;border-radius:15px;overflow:hidden;border:1px solid var(--line);background:var(--bg);cursor:zoom-in}
+.post .icon-screenshot img{display:block;width:100%;height:auto;margin:0;box-shadow:none;border-radius:0}
+.post .icon-source a:focus-visible,.catalog-view button:focus-visible,.icon-nav a:focus-visible{outline:3px solid #477fee;outline-offset:5px}
+.catalog-view{background:transparent;overflow:visible;border:none;padding:0;margin:auto;max-width:95vw;max-height:92dvh;color:white}
+.catalog-view::backdrop{background:#0b0c14d6}
+.catalog-view img{width:auto;height:auto;max-width:min(94vw,1200px);max-height:78dvh;display:block;margin:auto;border-radius:16px}
+.catalog-view form{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 0 10px;font-size:18px}
+.catalog-view button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff3d;background:#ffffff20;color:white;cursor:pointer;font:24px/1 system-ui}
+@media(max-width:740px){.post .icon-source,.post .icon-nav{grid-template-columns:1fr}.post .icon-source{gap:20px}.post .icon-nav{gap:.65em}.post .icon-nav li{padding:0}}

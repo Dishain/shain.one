@@ -21,7 +21,7 @@ Diivo organizes the user's own local collection. Optional MCP integration gives 
 ## Other
 
 - [Blog](https://shain.one/blog/): design articles in English and Ukrainian.
-- [10 SVG icon libraries for UI design, Figma and code](https://shain.one/blog/svg-icon-libraries.html) · [Українською](https://shain.one/blog/svg-icon-libraries-uk.html)
+- [14 SVG icon libraries for UI design, Figma and code](https://shain.one/blog/svg-icon-libraries.html) · [Українською](https://shain.one/blog/svg-icon-libraries-uk.html)
 - [How I turned a corner of my website into a theme switcher](https://shain.one/blog/corner-theme-switcher.html) · [Українською](https://shain.one/blog/corner-theme-switcher-uk.html)
 - [Portfolio cases](https://shain.one/): product design case studies.
 

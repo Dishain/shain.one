@@ -196,6 +196,34 @@ function revealTheme(apply){
  }
  transition.finished.then(cleanup,cleanup)
 }
+// Prepare the short Air cues on interaction. Never play on initial theme restore.
+const airBase = new URL('media/flow-air/', document.currentScript?.src || location.origin + '/')
+const airEnabled = new URLSearchParams(location.search).get('sound') !== 'off'
+let airBank,airLast
+function prepareAir(){
+ if(!airEnabled || airBank || typeof Audio !== 'function')return
+ try{
+   airBank = ['light','dark'].map(mode=>{
+     const clip=new Audio(new URL(mode+'.mp3',airBase).href)
+     clip.preload='auto'
+     return clip
+   })
+ }catch{}
+}
+function playAir(dark){
+ if(!airEnabled||document.hidden)return
+ prepareAir()
+ if(!airBank)return
+ try{
+   airLast?.pause()
+   airLast=airBank[Number(dark)]
+   airLast.currentTime=0
+   airLast.play()?.catch(()=>{})
+ }catch{}
+}
+if(airEnabled){
+ for(const type of ['pointerenter','focus','pointerdown'])themeButton.addEventListener(type,prepareAir,{once:true,passive:true})
+}
 const themeDrags = new WeakSet()
 function theme(dark,animate=false,source='footer') {
  clearTimeout(pendingTheme?.timer)
@@ -208,6 +236,7 @@ function theme(dark,animate=false,source='footer') {
    root.classList.toggle('dark',dark)
    if(animate)requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('recolor')))
    if(animate && changed){
+     playAir(dark)
      metric('set','theme_actual',dark?'dark':'light')
      metric('event',dark?'theme_dark':'theme_light')
      // Use distinct visitors for the corner, without adding the drag count twice.

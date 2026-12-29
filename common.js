@@ -196,18 +196,26 @@ function revealTheme(apply){
  }
  transition.finished.then(cleanup,cleanup)
 }
-function theme(dark,animate=false) {
+const themeDrags = new WeakSet()
+function theme(dark,animate=false,source='footer') {
  clearTimeout(pendingTheme?.timer)
  pendingTheme=null
  stopWave()
  const apply=()=>{
    if(animate && arcEnabled && (themeButton.getAttribute('aria-checked')==='true')!==dark)return
+   const changed = root.classList.contains('dark') !== dark
    if(animate)root.classList.add('recolor')
    root.classList.toggle('dark',dark)
    if(animate)requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('recolor')))
-   if(animate){
+   if(animate && changed){
      metric('set','theme_actual',dark?'dark':'light')
      metric('event',dark?'theme_dark':'theme_light')
+     // Use distinct visitors for the corner, without adding the drag count twice.
+     if(source === 'footer') metric('event','theme_switch_footer')
+     else {
+       metric('event','theme_switch_corner')
+       if(source === 'drag') metric('event','theme_switch_drag')
+     }
    }
  }
  // Let the thumb reach the compositor before repainting the page.
@@ -353,6 +361,7 @@ if (arcEnabled) {
  themeButton.addEventListener('click',e=>{
    if(footerMode.matches)return
    if(blockClick && e.detail){blockClick=false;e.stopImmediatePropagation();return}
+   if(from !== null && e.detail)themeDrags.add(e)
    const start=from??side()
    from=null;blockClick=false
    settle(start,1-side(),true)
@@ -371,9 +380,10 @@ try{
  }
  theme((choice||assigned)==='dark')
 }catch{theme(false)}
-$('#theme').onclick=()=>{
+$('#theme').onclick=e=>{
  const dark=arcEnabled?themeButton.getAttribute('aria-checked')!=='true':!root.classList.contains('dark')
- theme(dark,true)
+ const source=!arcEnabled || footerMode.matches ? 'footer' : themeDrags.has(e) ? 'drag' : 'corner'
+ theme(dark,true,source)
  try{localStorage.setItem('v3-theme',dark?'dark':'light')}catch{}
 }
 function toggle(force){

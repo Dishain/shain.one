@@ -1,4 +1,24 @@
 (() => {
+  // Keep the original URL available for copying and for browsers without JS.
+  const bookmarks = document.querySelector('.bookmark-link[download]')
+  if (bookmarks && window.fetch && URL.createObjectURL) {
+    bookmarks.addEventListener('click', async event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      const file = document.createElement('a')
+      file.download = bookmarks.download
+      file.href = bookmarks.href
+      try {
+        const response = await fetch(bookmarks.href)
+        if (response.ok) file.href = URL.createObjectURL(await response.blob())
+      } catch {
+        // Let the browser handle the direct download if the request failed.
+      }
+      file.click()
+      if (file.protocol === 'blob:') setTimeout(() => URL.revokeObjectURL(file.href), 60000)
+    })
+  }
+
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return
   const viewer = document.createElement('dialog')
   viewer.className = 'catalog-view'

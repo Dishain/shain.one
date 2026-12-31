@@ -1,9 +1,12 @@
 (() => {
   // Keep the original URL available for copying and for browsers without JS.
   const bookmarks = document.querySelector('.bookmark-link[download]')
-  if (bookmarks && window.fetch && URL.createObjectURL) {
+  if (bookmarks) {
     bookmarks.addEventListener('click', async event => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      // Measure the user's request once, including keyboard and native downloads.
+      if (event.isTrusted && event.button === 0) window.metric?.('event', 'icon_bookmarks_download')
+      if (!window.fetch || !URL.createObjectURL) return
       event.preventDefault()
       const file = document.createElement('a')
       file.download = bookmarks.download

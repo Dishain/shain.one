@@ -1,0 +1,3139 @@
+[
+  {
+    "name": "DIIVO",
+    "url": "https://shain.one/diivo/",
+    "category": "references",
+    "price": "paid",
+    "tags": [
+      "macOS",
+      "Windows"
+    ],
+    "en": "Save references locally and find screenshots by describing them.",
+    "uk": "Зберігай референси на комп’ютері й шукай скриншоти за описом.",
+    "id": "diivo",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "shadcn/ui",
+    "url": "https://ui.shadcn.com/",
+    "category": "components",
+    "price": "free",
+    "tags": [
+      "React",
+      "Tailwind"
+    ],
+    "en": "Copy form fields and dialogs into your project and edit the source.",
+    "uk": "Додай до проєкту поля форм і діалоги та зміни їхній код під свої потреби.",
+    "id": "shadcn-ui",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Lucide",
+    "url": "https://lucide.dev/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "SVG",
+      "React"
+    ],
+    "en": "Match the icon stroke to the weight of the text beside it.",
+    "uk": "Підлаштуй товщину ліній іконки під текст поруч.",
+    "id": "lucide",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Rive",
+    "url": "https://rive.app/",
+    "category": "motion",
+    "price": "mixed",
+    "tags": [
+      "Editor",
+      "UI"
+    ],
+    "en": "Build animations that respond to clicks, drags and changes in data.",
+    "uk": "Створюй анімації, що реагують на клік, перетягування та зміну даних.",
+    "id": "rive",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Mobbin",
+    "url": "https://mobbin.com/",
+    "category": "references",
+    "price": "mixed",
+    "tags": [
+      "Mobile",
+      "Web"
+    ],
+    "en": "Compare sign-up flows screen by screen across mobile and web apps.",
+    "uk": "Порівнюй екрани реєстрації в мобільних і вебзастосунках крок за кроком.",
+    "id": "mobbin",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Google Fonts",
+    "url": "https://fonts.google.com/",
+    "category": "typography",
+    "price": "free",
+    "tags": [
+      "Web",
+      "CSS"
+    ],
+    "en": "Preview your own text and check support for Ukrainian characters.",
+    "uk": "Перевір на власному тексті, як у шрифті виглядають ґ, є, і та ї.",
+    "id": "google-fonts",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Mixpanel",
+    "url": "https://mixpanel.com/",
+    "category": "analytics",
+    "price": "mixed",
+    "tags": [
+      "Events",
+      "Retention"
+    ],
+    "en": "Compare how often new and returning users come back to a feature.",
+    "uk": "Порівнюй, як часто нові й постійні користувачі повертаються до функції.",
+    "id": "mixpanel",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "React Bits",
+    "url": "https://reactbits.dev/",
+    "category": "motion",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "WebGL"
+    ],
+    "en": "Try interactive backgrounds, cursor trails and text reveals.",
+    "uk": "Спробуй інтерактивні фони, сліди курсора й анімації появи тексту.",
+    "id": "react-bits",
+    "added": "2027-01-01",
+    "also": [
+      "components"
+    ]
+  },
+  {
+    "id": "chatgpt-codex",
+    "name": "ChatGPT + Codex",
+    "url": "https://chatgpt.com/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "OpenAI",
+      "UI"
+    ],
+    "en": "Sketch the flow in ChatGPT. I prefer Codex for fine-tuning a UI’s layout, spacing and visual details.",
+    "uk": "Продумай сценарій у ChatGPT. Для роботи з композицією, відступами й деталями інтерфейсу я обираю Codex.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "claude-code",
+    "name": "Claude + Claude Code",
+    "url": "https://claude.ai/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Anthropic",
+      "UI"
+    ],
+    "en": "Plan the UI in Claude. I prefer Claude Code for the logic behind interactions, states and edge cases.",
+    "uk": "Сплануй інтерфейс у Claude. Логіку взаємодій, станів і нестандартних сценаріїв я волію доручати Claude Code.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "url": "https://gemini.google.com/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Google",
+      "Photo video"
+    ],
+    "en": "Try different lighting and camera angles for photorealistic product shots and short videos.",
+    "uk": "Поекспериментуй зі світлом і ракурсами для фотореалістичних зображень продукту та коротких відео.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "grok",
+    "name": "Grok",
+    "url": "https://grok.com/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "xAI",
+      "Social listening"
+    ],
+    "en": "Find public reactions to a redesign on X and read the original posts for context.",
+    "uk": "Знайди публічні реакції на редизайн у X і прочитай оригінальні дописи, щоб зрозуміти контекст.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "perplexity",
+    "name": "Perplexity",
+    "url": "https://www.perplexity.ai/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Research",
+      "Citations"
+    ],
+    "en": "A good starting point for research. Follow the citations to check figures and claims against the original data.",
+    "uk": "Зручний старт для дослідження. За посиланнями у відповіді можна звірити цифри й висновки з першоджерелами.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "meta-ai",
+    "name": "Muse by Meta",
+    "url": "https://muse.ai/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Meta AI",
+      "Spaces"
+    ],
+    "en": "Describe a project tracker and let Muse build a custom space for tasks, deadlines and design reviews.",
+    "uk": "Опиши свій проєкт і попроси Muse створити простір із завданнями, термінами й розкладом дизайн-рев’ю.",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Lovable",
+    "url": "https://lovable.dev/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Web",
+      "Prototyping"
+    ],
+    "en": "Build a working web app from a brief and test the flow in a browser.",
+    "uk": "Створи вебзастосунок за описом і перевір сценарій у браузері.",
+    "id": "lovable",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Heroicons",
+    "url": "https://heroicons.com/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "SVG",
+      "Vue"
+    ],
+    "en": "Try the 16 px and 20 px sets in tight toolbars.",
+    "uk": "Спробуй набори на 16 і 20 px для компактних панелей інструментів.",
+    "id": "heroicons",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Unsplash",
+    "url": "https://unsplash.com/",
+    "category": "assets",
+    "price": "mixed",
+    "tags": [
+      "Photo",
+      "Stock"
+    ],
+    "en": "Find a cover photo with enough space for a headline.",
+    "uk": "Знайди фото для обкладинки з вільним місцем для заголовка.",
+    "id": "unsplash",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Userbrain",
+    "url": "https://www.userbrain.com/en/",
+    "category": "research",
+    "price": "paid",
+    "tags": [
+      "Figma",
+      "Testing"
+    ],
+    "en": "Watch testers think aloud as they work through a Figma prototype.",
+    "uk": "Послухай, як учасники тесту коментують свої дії у прототипі Figma.",
+    "id": "userbrain",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Uiverse",
+    "url": "https://uiverse.io/",
+    "category": "components",
+    "price": "free",
+    "tags": [
+      "CSS",
+      "Figma"
+    ],
+    "en": "Find buttons, toggles and loaders you can copy into Figma or code.",
+    "uk": "Добери кнопки, перемикачі й індикатори завантаження для Figma чи коду.",
+    "id": "uiverse",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Lordicon",
+    "url": "https://lordicon.com/",
+    "category": "icons",
+    "price": "mixed",
+    "tags": [
+      "Lottie",
+      "Motion"
+    ],
+    "en": "Recolor animated icons for buttons and try them on hover.",
+    "uk": "Зміни кольори анімованих іконок і перевір їхню реакцію на наведення.",
+    "id": "lordicon",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Google Stitch",
+    "url": "https://stitch.google.com/",
+    "category": "ai",
+    "price": "free",
+    "tags": [
+      "UI",
+      "Prototyping"
+    ],
+    "en": "Sketch a flow in words and compare screen layouts side by side.",
+    "uk": "Опиши сценарій словами й порівняй варіанти екранів поруч.",
+    "id": "google-stitch",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "LottieFiles",
+    "url": "https://lottiefiles.com/",
+    "category": "motion",
+    "price": "mixed",
+    "tags": [
+      "Lottie",
+      "JSON"
+    ],
+    "en": "Find a loading loop or a success animation and preview it in motion.",
+    "uk": "Знайди й переглянь анімації для завантаження чи успішної дії.",
+    "id": "lottiefiles",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Awwwards",
+    "url": "https://www.awwwards.com/websites/",
+    "category": "references",
+    "price": "mixed",
+    "tags": [
+      "Web",
+      "Motion"
+    ],
+    "en": "Find award-winning websites by industry, visual style or technology.",
+    "uk": "Шукай відзначені нагородами сайти за галуззю, стилем чи технологією.",
+    "id": "awwwards",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Amplitude",
+    "url": "https://amplitude.com/",
+    "category": "analytics",
+    "price": "mixed",
+    "tags": [
+      "Funnels",
+      "UX"
+    ],
+    "en": "Find the step where people abandon onboarding.",
+    "uk": "З’ясуй, на якому кроці користувачі переривають онбординг.",
+    "id": "amplitude",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Phosphor Icons",
+    "url": "https://phosphoricons.com/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "Figma",
+      "SVG"
+    ],
+    "en": "Compare six styles, from Thin to Duotone, on the same icon.",
+    "uk": "Порівняй шість стилів однієї іконки, від Thin до Duotone.",
+    "id": "phosphor-icons",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Relume",
+    "url": "https://www.relume.ai/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Figma",
+      "Webflow"
+    ],
+    "en": "Plan a sitemap and export page wireframes to Figma or Webflow.",
+    "uk": "Створи мапу сайту й експортуй каркаси сторінок у Figma чи Webflow.",
+    "id": "relume",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "unDraw",
+    "url": "https://undraw.co/",
+    "category": "assets",
+    "price": "free",
+    "tags": [
+      "SVG",
+      "PNG"
+    ],
+    "en": "Match the accent color of an illustration to an empty state in your app.",
+    "uk": "Добери акцентний колір ілюстрації для порожнього стану в застосунку.",
+    "id": "undraw",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Landbook",
+    "url": "https://land-book.com/design/website/landing-page",
+    "category": "references",
+    "price": "mixed",
+    "tags": [
+      "Web",
+      "Layouts"
+    ],
+    "en": "Filter websites and individual sections by color and layout.",
+    "uk": "Добирай сайти й окремі секції за кольором і композицією.",
+    "id": "landbook",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Aceternity UI",
+    "url": "https://ui.aceternity.com/",
+    "category": "components",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "Tailwind"
+    ],
+    "en": "Try animated backgrounds and cards for a landing page.",
+    "uk": "Приміряй анімовані тла й картки до свого лендингу.",
+    "id": "aceternity-ui",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Magic UI",
+    "url": "https://magicui.design/",
+    "category": "motion",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "Tailwind"
+    ],
+    "en": "Add a scrolling logo strip or a number counter to a landing page.",
+    "uk": "Додай на лендинг рухому стрічку логотипів або анімований лічильник.",
+    "id": "magic-ui",
+    "added": "2027-01-01",
+    "also": [
+      "components"
+    ]
+  },
+  {
+    "name": "Lottielab",
+    "url": "https://www.lottielab.com/",
+    "category": "motion",
+    "price": "mixed",
+    "tags": [
+      "Figma",
+      "Lottie"
+    ],
+    "en": "Animate a Figma frame in the browser. Lottie export requires Pro.",
+    "uk": "Анімуй фрейм із Figma в браузері. Для експорту в Lottie потрібен Pro.",
+    "id": "lottielab",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "v0",
+    "url": "https://v0.app/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "Next.js"
+    ],
+    "en": "Turn a screenshot into an editable React prototype.",
+    "uk": "Перетвори скриншот на React-прототип, який можна редагувати.",
+    "id": "v0",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Tabler Icons",
+    "url": "https://tabler.io/icons",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "SVG",
+      "Figma"
+    ],
+    "en": "Find matching icons for filters, charts and table actions.",
+    "uk": "Добери іконки в одному стилі для фільтрів, графіків і дій у таблицях.",
+    "id": "tabler-icons",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "One Page Love",
+    "url": "https://onepagelove.com/",
+    "category": "references",
+    "price": "free",
+    "tags": [
+      "Web",
+      "Landing"
+    ],
+    "en": "Study how single-page sites lead from the first headline to a call to action.",
+    "uk": "Досліджуй, як односторінкові сайти ведуть від заголовка до заклику до дії.",
+    "id": "one-page-love",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Fontpair",
+    "url": "https://fontpair.co/",
+    "category": "typography",
+    "price": "mixed",
+    "tags": [
+      "Fonts",
+      "Pairings"
+    ],
+    "en": "Compare heading and body fonts side by side before choosing a pair.",
+    "uk": "Порівняй поєднання шрифтів для заголовків і основного тексту.",
+    "id": "fontpair",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Halaska UI",
+    "url": "https://ui.halaska.com/",
+    "category": "components",
+    "price": "free",
+    "tags": [
+      "React",
+      "AI"
+    ],
+    "en": "Show how an AI assistant cites sources and runs tools.",
+    "uk": "Покажи, як ШІ-асистент наводить джерела й запускає інструменти.",
+    "id": "halaska-ui",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "beUI",
+    "url": "https://beui.dev/",
+    "category": "components",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "React Native"
+    ],
+    "en": "Preview animated controls for both web and mobile apps.",
+    "uk": "Перевір анімовані елементи керування для вебу й мобільних застосунків.",
+    "id": "beui",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Rare UI",
+    "url": "https://www.rareui.com/",
+    "category": "components",
+    "price": "free",
+    "tags": [
+      "React",
+      "shadcn"
+    ],
+    "en": "Try a duration picker or a one-time code field before adding it.",
+    "uk": "Спробуй вибір тривалості чи поле для одноразового коду.",
+    "id": "rare-ui",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Lightswind UI",
+    "url": "https://lightswind.com/",
+    "category": "components",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "Tailwind"
+    ],
+    "en": "Build a dashboard from ready-made sidebars and page sections.",
+    "uk": "Збери дашборд із готових бічних панелей і секцій сторінки.",
+    "id": "lightswind-ui",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Cursify",
+    "url": "https://cursify.ui-layouts.com/",
+    "category": "motion",
+    "price": "free",
+    "tags": [
+      "React",
+      "Motion"
+    ],
+    "en": "Test cursor trails, spotlights and spring effects on a canvas.",
+    "uk": "Спробуй підсвітку, шлейф і пружний рух курсора на полотні.",
+    "id": "cursify",
+    "added": "2027-01-01",
+    "also": [
+      "components"
+    ]
+  },
+  {
+    "name": "Its Hover",
+    "url": "https://www.itshover.com/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "React",
+      "Motion"
+    ],
+    "en": "Preview how an icon moves on hover and copy its React code.",
+    "uk": "Наведи курсор на іконку, перевір анімацію та скопіюй код для React.",
+    "id": "its-hover",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Figr",
+    "url": "https://figr.design/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "UX",
+      "Prototyping"
+    ],
+    "en": "Explore edge cases and missing states in a product flow.",
+    "uk": "Знайди пропущені стани й винятки в користувацькому сценарії.",
+    "id": "figr",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Impeccable",
+    "url": "https://impeccable.style/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Claude Code",
+      "Codex"
+    ],
+    "en": "Ask a coding agent to audit contrast, typography and spacing.",
+    "uk": "Попроси ШІ-агента перевірити контраст, типографіку й відступи.",
+    "id": "impeccable",
+    "added": "2027-01-01",
+    "also": [
+      "skills"
+    ]
+  },
+  {
+    "name": "Krea",
+    "url": "https://www.krea.ai/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Image",
+      "Video"
+    ],
+    "en": "Refine a rough sketch in real time, then upscale the result.",
+    "uk": "Доопрацюй ескіз у реальному часі й збільш роздільність зображення.",
+    "id": "krea",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Midjourney",
+    "url": "https://www.midjourney.com/",
+    "category": "ai",
+    "price": "paid",
+    "tags": [
+      "Image",
+      "Video"
+    ],
+    "en": "Explore visual directions for an illustration using style references.",
+    "uk": "Порівняй варіанти ілюстрації за зразками стилю.",
+    "id": "midjourney",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Feather",
+    "url": "https://feathericons.com/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "SVG"
+    ],
+    "en": "Set the size, stroke and color before downloading the SVG.",
+    "uk": "Налаштуй розмір, товщину ліній і колір перед завантаженням SVG.",
+    "id": "feather",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Material Symbols",
+    "url": "https://fonts.google.com/icons",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "Font",
+      "SVG"
+    ],
+    "en": "Adjust optical size to keep small icons legible.",
+    "uk": "Змінюй оптичний розмір, щоб дрібні іконки залишалися чіткими.",
+    "id": "material-symbols",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Hugeicons",
+    "url": "https://hugeicons.com/",
+    "category": "icons",
+    "price": "mixed",
+    "tags": [
+      "Figma",
+      "React"
+    ],
+    "en": "Use the full Stroke Rounded set for free or compare the Pro styles.",
+    "uk": "Весь набір Stroke Rounded безплатний, інші стилі доступні в Pro.",
+    "id": "hugeicons",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Flaticon",
+    "url": "https://www.flaticon.com/",
+    "category": "icons",
+    "price": "mixed",
+    "tags": [
+      "PNG",
+      "SVG"
+    ],
+    "en": "Search themed packs and check which downloads require credit.",
+    "uk": "Знайди тематичний набір і перевір, коли потрібно вказувати автора.",
+    "id": "flaticon",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Animate UI",
+    "url": "https://animate-ui.com/",
+    "category": "motion",
+    "price": "free",
+    "tags": [
+      "React",
+      "shadcn"
+    ],
+    "en": "Add motion to tabs and switches while keeping your existing styles.",
+    "uk": "Анімуй вкладки й перемикачі, зберігаючи стилі своїх компонентів.",
+    "id": "animate-ui",
+    "added": "2027-01-01",
+    "also": [
+      "components",
+      "icons"
+    ]
+  },
+  {
+    "name": "Heroicons Animated",
+    "url": "https://www.heroicons-animated.com/",
+    "category": "icons",
+    "price": "mixed",
+    "tags": [
+      "Heroicons",
+      "SVG"
+    ],
+    "en": "Compare animated outline and solid icons with matching sound effects.",
+    "uk": "Порівняй контурні й залиті іконки з анімацією та звуковими ефектами.",
+    "id": "heroicons-animated",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Navbar Gallery",
+    "url": "https://www.navbar.gallery/",
+    "category": "references",
+    "price": "free",
+    "tags": [
+      "Web",
+      "Mobile"
+    ],
+    "en": "Compare open menus on desktop and mobile versions of the same site.",
+    "uk": "Порівнюй розгорнуті меню одного сайту на комп’ютері й телефоні.",
+    "id": "navbar-gallery",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Footer",
+    "url": "https://www.footer.design/",
+    "category": "references",
+    "price": "free",
+    "tags": [
+      "Web",
+      "Layout"
+    ],
+    "en": "Browse footers by style to see how sites group links and contact details.",
+    "uk": "Порівнюй, як на різних сайтах групують посилання й контакти у футері.",
+    "id": "footer",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Baymard",
+    "url": "https://baymard.com/ecommerce-design-examples",
+    "category": "references",
+    "price": "mixed",
+    "tags": [
+      "UX",
+      "Ecommerce"
+    ],
+    "en": "Compare real carts and checkouts with notes from usability studies.",
+    "uk": "Порівнюй кошики й оформлення замовлень із коментарями UX-дослідників.",
+    "id": "baymard",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Really Good Emails",
+    "url": "https://reallygoodemails.com/",
+    "category": "references",
+    "price": "mixed",
+    "tags": [
+      "Email",
+      "Marketing"
+    ],
+    "en": "See how brands design welcome emails, receipts and renewal reminders.",
+    "uk": "Подивись, як бренди оформлюють вітальні листи, чеки та нагадування.",
+    "id": "really-good-emails",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Fullstory",
+    "url": "https://www.fullstory.com/",
+    "category": "analytics",
+    "price": "mixed",
+    "tags": [
+      "Replay",
+      "Web"
+    ],
+    "en": "Replay sessions to see what happened before a burst of repeated clicks.",
+    "uk": "Переглянь запис сесії та з’ясуй, що передувало серії кліків в одній точці.",
+    "id": "fullstory",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "UXCam",
+    "url": "https://uxcam.com/",
+    "category": "analytics",
+    "price": "paid",
+    "tags": [
+      "Mobile",
+      "Heatmaps"
+    ],
+    "en": "Use tap heatmaps to spot controls people miss on a phone.",
+    "uk": "Знайди на тепловій карті кнопки, яких не помічають на екрані телефона.",
+    "id": "uxcam",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Firebase Analytics",
+    "url": "https://firebase.google.com/products/analytics",
+    "category": "analytics",
+    "price": "free",
+    "tags": [
+      "iOS",
+      "Android"
+    ],
+    "en": "Track custom events to see which app actions people complete.",
+    "uk": "Відстежуй власні події, щоб бачити, які дії в застосунку люди завершують.",
+    "id": "firebase-analytics",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "UserTesting",
+    "url": "https://www.usertesting.com/",
+    "category": "research",
+    "price": "paid",
+    "tags": [
+      "Research",
+      "Testing"
+    ],
+    "en": "Get feedback from your target audience before building a feature.",
+    "uk": "Дізнайся думку цільової аудиторії про нову функцію ще до розробки.",
+    "id": "usertesting",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Loop11",
+    "url": "https://www.loop11.com/",
+    "category": "research",
+    "price": "paid",
+    "tags": [
+      "Testing",
+      "UX"
+    ],
+    "en": "Measure how many people finish a task on a site or in a prototype.",
+    "uk": "Вимірюй, скільки людей виконують завдання на сайті чи в прототипі.",
+    "id": "loop11",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Userfeel",
+    "url": "https://www.userfeel.com/",
+    "category": "research",
+    "price": "mixed",
+    "tags": [
+      "Research",
+      "Testing"
+    ],
+    "en": "Recruit testers by language and compare localized versions of a site.",
+    "uk": "Добирай учасників за мовою та порівнюй різні локалізації сайту.",
+    "id": "userfeel",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Open Doodles",
+    "url": "https://www.opendoodles.com/",
+    "category": "assets",
+    "price": "free",
+    "tags": [
+      "SVG",
+      "PNG"
+    ],
+    "en": "Adapt hand-drawn characters for onboarding screens.",
+    "uk": "Адаптуй мальованих персонажів для першого знайомства із застосунком.",
+    "id": "open-doodles",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Pexels",
+    "url": "https://www.pexels.com/",
+    "category": "assets",
+    "price": "free",
+    "tags": [
+      "Photo",
+      "Video"
+    ],
+    "en": "Find a vertical video for a mobile prototype or a product teaser.",
+    "uk": "Знайди вертикальне відео для мобільного прототипу чи тизера продукту.",
+    "id": "pexels",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Vecteezy",
+    "url": "https://www.vecteezy.com/",
+    "category": "assets",
+    "price": "mixed",
+    "tags": [
+      "Vector",
+      "SVG"
+    ],
+    "en": "Find editable vector patterns and check which ones need credit.",
+    "uk": "Добери векторні візерунки й перевір, де слід вказати автора.",
+    "id": "vecteezy",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Pixabay",
+    "url": "https://pixabay.com/",
+    "category": "assets",
+    "price": "free",
+    "tags": [
+      "Photo",
+      "Vector"
+    ],
+    "en": "Search photos, illustrations and vectors for the same subject.",
+    "uk": "Знайди фото, ілюстрації та векторну графіку на одну тему.",
+    "id": "pixabay",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Typescale",
+    "url": "https://typescale.com/",
+    "category": "typography",
+    "price": "mixed",
+    "tags": [
+      "CSS",
+      "Web"
+    ],
+    "en": "Set a base size and ratio, then copy the CSS for responsive type.",
+    "uk": "Задай базовий розмір і коефіцієнт та скопіюй CSS для адаптивного тексту.",
+    "id": "typescale",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "useAnimations",
+    "url": "https://useanimations.com/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "Lottie",
+      "React"
+    ],
+    "en": "Try icons that loop, play on hover or switch states on click.",
+    "uk": "Перевір, як іконка рухається в циклі, при наведенні чи після кліку.",
+    "id": "useanimations",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "MyFonts",
+    "url": "https://www.myfonts.com/",
+    "category": "typography",
+    "price": "mixed",
+    "tags": [
+      "Fonts",
+      "Web"
+    ],
+    "en": "Identify a font from an image and compare desktop and web licenses.",
+    "uk": "Розпізнай шрифт на зображенні й порівняй ліцензії для вебу та друку.",
+    "id": "myfonts",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "UImaxxing",
+    "url": "https://uimaxx.ing/",
+    "category": "components",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "shadcn"
+    ],
+    "en": "Try animated counters, dot loaders and spinning rewards.",
+    "uk": "Спробуй анімовані лічильники, індикатори з крапок і колеса призів.",
+    "id": "uimaxxing",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Orbkit",
+    "url": "https://orbkit.zzzzshawn.cloud/",
+    "category": "components",
+    "price": "free",
+    "tags": [
+      "React",
+      "WebGL"
+    ],
+    "en": "Try voice orbs. Some shaders are for noncommercial use with credit only.",
+    "uk": "Спробуй сфери для ШІ. Деякі лише для некомерційних робіт зі згадкою автора.",
+    "id": "orbkit",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Bencho",
+    "url": "https://bencho.dev/",
+    "category": "components",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "MCP"
+    ],
+    "en": "Adjust live controls and compare interactions side by side.",
+    "uk": "Налаштуй компоненти й порівняй їхню поведінку на одному полотні.",
+    "id": "bencho",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Libraries.dev",
+    "url": "https://libraries.dev/",
+    "category": "components",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "AI"
+    ],
+    "en": "Add a thinking indicator or a glow that follows the user’s voice.",
+    "uk": "Додай індикатор обробки запиту чи підсвітку, що реагує на голос.",
+    "id": "libraries-dev",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "Beautiful UI",
+    "url": "https://www.beautifului.dev/",
+    "category": "components",
+    "price": "free",
+    "tags": [
+      "AI",
+      "Chat"
+    ],
+    "en": "Preview approval requests, task plans and streamed replies in an AI chat.",
+    "uk": "Перевір, як у чаті з ШІ виглядають запити на дозвіл, план дій і відповіді.",
+    "id": "beautiful-ui",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "Kobra",
+    "url": "https://kobra.systems/",
+    "category": "components",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "Motion"
+    ],
+    "en": "Test animated tabs, one-time codes and resizable panels.",
+    "uk": "Спробуй анімовані вкладки, поля для кодів і панелі зі змінною шириною.",
+    "id": "kobra",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Iconsax",
+    "url": "https://app.iconsax.io/",
+    "category": "icons",
+    "price": "mixed",
+    "tags": [
+      "Lottie",
+      "GIF"
+    ],
+    "en": "Browse free static icons or export animated ones as Lottie or GIF with Pro.",
+    "uk": "Вибери безплатну статичну іконку або завантаж анімовану в Lottie чи GIF з Pro.",
+    "id": "iconsax",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Motion-Primitives",
+    "url": "https://motion-primitives.com/",
+    "category": "motion",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "Tailwind"
+    ],
+    "en": "Animate text changes by moving shared letters into place.",
+    "uk": "Анімуй зміну слів так, щоб спільні літери рухалися на нові місця.",
+    "id": "motion-primitives",
+    "added": "2027-01-01",
+    "also": [
+      "components"
+    ]
+  },
+  {
+    "name": "UIAble",
+    "url": "https://uiable.com/",
+    "category": "components",
+    "price": "mixed",
+    "tags": [
+      "shadcn",
+      "React"
+    ],
+    "en": "Combine dashboard layouts, tables and filters in one design system.",
+    "uk": "Збери дашборд із таблиць і фільтрів однієї дизайн-системи.",
+    "id": "uiable",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "MicroKit UI",
+    "url": "https://microkit.co/",
+    "category": "components",
+    "price": "free",
+    "tags": [
+      "React",
+      "CSS"
+    ],
+    "en": "Try hover effects and copy the interaction into your own button.",
+    "uk": "Спробуй ефекти наведення й перенеси потрібний у свою кнопку.",
+    "id": "microkit-ui",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Lottieflow",
+    "url": "https://finsweet.com/lottieflow",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "Webflow",
+      "Lottie"
+    ],
+    "en": "Recolor a menu or checkbox animation and export it for Webflow.",
+    "uk": "Зміни колір анімації меню чи чекбокса й експортуй її для Webflow.",
+    "id": "lottieflow",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Solace UI",
+    "url": "https://www.solaceui.com/",
+    "category": "components",
+    "price": "free",
+    "tags": [
+      "Next.js",
+      "Tailwind"
+    ],
+    "en": "Build a landing page from hero sections, bento grids and testimonials.",
+    "uk": "Збери лендинг із першого екрана, сітки карток і відгуків.",
+    "id": "solace-ui",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "EasyUI",
+    "url": "https://easyui.site/",
+    "category": "components",
+    "price": "free",
+    "tags": [
+      "React",
+      "Tailwind"
+    ],
+    "en": "Try animated menus and toggles, then copy their TypeScript source.",
+    "uk": "Спробуй анімовані меню й перемикачі та скопіюй їхній код на TypeScript.",
+    "id": "easyui",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "DesignMe.dev",
+    "url": "https://designme.dev/",
+    "category": "components",
+    "price": "free",
+    "tags": [
+      "React",
+      "HTML"
+    ],
+    "en": "Build approval prompts and permission controls for AI agents.",
+    "uk": "Додай запити на підтвердження дій і керування дозволами для ШІ-агентів.",
+    "id": "designme-dev",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "PaceUI",
+    "url": "https://paceui.com/",
+    "category": "components",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "Next.js"
+    ],
+    "en": "Combine animated stat cards, tables and charts into a dashboard.",
+    "uk": "Поєднай анімовані картки показників, таблиці й графіки на дашборді.",
+    "id": "paceui",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Prompt Motion",
+    "url": "https://prompt-motion.com/",
+    "category": "motion",
+    "price": "mixed",
+    "tags": [
+      "AI",
+      "Prompts"
+    ],
+    "en": "Watch a motion graphic and reuse the prompt that generated it.",
+    "uk": "Переглянь анімацію та спробуй промпт, за яким її створили.",
+    "id": "prompt-motion",
+    "added": "2027-01-01",
+    "also": [
+      "ai",
+      "prompts"
+    ]
+  },
+  {
+    "name": "Scrolltide",
+    "url": "https://www.scrolltide.co/",
+    "category": "motion",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "Scroll"
+    ],
+    "en": "Try scroll-driven hero sections and adapt their prompts or React code.",
+    "uk": "Спробуй анімації під час прокручування та адаптуй промпт або код React.",
+    "id": "scrolltide",
+    "added": "2027-01-01",
+    "also": [
+      "components",
+      "prompts"
+    ]
+  },
+  {
+    "name": "ASCII Magic",
+    "url": "https://www.ascii-magic.com/",
+    "category": "assets",
+    "price": "mixed",
+    "tags": [
+      "ASCII",
+      "WebGL"
+    ],
+    "en": "Turn a photo or clip into ASCII, pixel art or halftone in the browser.",
+    "uk": "Перетвори фото чи відео на ASCII-графіку, піксельний малюнок або растр.",
+    "id": "ascii-magic",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Backgrounds Supply",
+    "url": "https://backgrounds.supply/",
+    "category": "assets",
+    "price": "mixed",
+    "tags": [
+      "Gradient",
+      "4K"
+    ],
+    "en": "Create a grainy gradient or a starry background for a landing page.",
+    "uk": "Створи зернистий градієнт або тло із зоряним небом для лендингу.",
+    "id": "backgrounds-supply",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "AnimateIcons",
+    "url": "https://animateicons.in/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "Lucide",
+      "Hugeicons"
+    ],
+    "en": "Give Lucide and Hugeicons the same motion style in React.",
+    "uk": "Налаштуй спільний стиль анімації для іконок Lucide та Hugeicons.",
+    "id": "animateicons",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Arc UI",
+    "url": "https://uiarc.dev/",
+    "category": "components",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "shadcn"
+    ],
+    "en": "Build a dashboard from animated charts, inputs and data tables.",
+    "uk": "Збери дашборд з анімованих графіків, полів і таблиць.",
+    "id": "arc-ui",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Icons Animated",
+    "url": "https://icons.lndev.me/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "Vue",
+      "Svelte"
+    ],
+    "en": "Find animated Tabler and Phosphor icons for React, Vue or Svelte.",
+    "uk": "Знайди анімовані іконки Tabler і Phosphor для React, Vue чи Svelte.",
+    "id": "icons-animated",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Nyx UI",
+    "url": "https://nyxui.com/",
+    "category": "components",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "Next.js"
+    ],
+    "en": "Add a hand-drawn underline, a magnetic button or an animated card.",
+    "uk": "Додай мальоване підкреслення, магнітну кнопку чи анімовану картку.",
+    "id": "nyx-ui",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Microinteractions",
+    "url": "https://microinteractions.dev/",
+    "category": "motion",
+    "price": "free",
+    "tags": [
+      "CSS",
+      "React"
+    ],
+    "en": "Slow down a button animation, inspect its timing and copy the code.",
+    "uk": "Сповільни анімацію кнопки, перевір тривалість руху й скопіюй код.",
+    "id": "microinteractions",
+    "added": "2027-01-01",
+    "also": [
+      "components"
+    ]
+  },
+  {
+    "name": "Hugeicons Animated",
+    "url": "https://hugeicons-animated.com/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "React",
+      "shadcn"
+    ],
+    "en": "Pick a single animated Hugeicon and add its source to your project.",
+    "uk": "Вибери анімовану іконку Hugeicons і додай її код у свій проєкт.",
+    "id": "hugeicons-animated",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Wayglim",
+    "url": "https://wayglim.com/",
+    "category": "motion",
+    "price": "mixed",
+    "tags": [
+      "Video",
+      "Web"
+    ],
+    "en": "Adjust the light and colors of a looping background for a landing page.",
+    "uk": "Налаштуй світло й кольори зацикленого відеофону для лендингу.",
+    "id": "wayglim",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Shadcn UI Kit",
+    "url": "https://shadcnuikit.com/",
+    "category": "components",
+    "price": "mixed",
+    "tags": [
+      "React",
+      "Figma"
+    ],
+    "en": "Build an admin dashboard with tables, charts and animated bento cards.",
+    "uk": "Збери адмінпанель із таблиць, графіків та анімованих карток.",
+    "id": "shadcn-ui-kit",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "DesignBookmark Motion",
+    "url": "https://designbookmark.com/motion",
+    "category": "motion",
+    "price": "mixed",
+    "tags": [
+      "CSS",
+      "AI"
+    ],
+    "en": "Preview animated controls, then copy code or a prompt for your AI editor.",
+    "uk": "Переглянь анімацію елементів керування й скопіюй код або промпт для ШІ.",
+    "id": "designbookmark-motion",
+    "added": "2027-01-01",
+    "also": [
+      "components"
+    ]
+  },
+  {
+    "name": "Magnific Icons",
+    "url": "https://www.magnific.com/icons",
+    "category": "icons",
+    "price": "mixed",
+    "tags": [
+      "PNG",
+      "SVG"
+    ],
+    "en": "Download PNGs with attribution or edit premium SVGs.",
+    "uk": "Завантажуй PNG зі згадкою автора або редагуй SVG на платному плані.",
+    "id": "magnific-icons",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "BnbIcons",
+    "url": "https://bnbicons.com/",
+    "category": "icons",
+    "price": "mixed",
+    "tags": [
+      "AI",
+      "3D"
+    ],
+    "en": "Generate an isometric icon from a prompt or a visual reference.",
+    "uk": "Створи ізометричну іконку за описом або зразком.",
+    "id": "bnbicons",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Iconhub",
+    "url": "https://iconhub.io/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "Figma",
+      "SVG"
+    ],
+    "en": "Adjust stroke width and switch between outline and multicolor icons.",
+    "uk": "Зміни товщину ліній і порівняй контурні й різнокольорові іконки.",
+    "id": "iconhub",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Remix Icon",
+    "url": "https://remixicon.com/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "SVG",
+      "Figma"
+    ],
+    "en": "Pair outline and filled icons for inactive and selected tabs.",
+    "uk": "Підбери пари контурних і заповнених іконок для станів вкладки.",
+    "id": "remix-icon",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Vzy Icons",
+    "url": "https://icons.vzy.co/",
+    "category": "icons",
+    "price": "paid",
+    "tags": [
+      "Figma",
+      "Sketch"
+    ],
+    "en": "Tune the edges and stroke of an SVG before importing it into Figma.",
+    "uk": "Налаштуй кути й товщину ліній SVG перед імпортом у Figma.",
+    "id": "vzy-icons",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Potlab Icons",
+    "url": "https://www.potlabicons.com/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "SVG",
+      "Motion"
+    ],
+    "en": "Preview animated loaders and copy the SVG into your interface.",
+    "uk": "Вибери анімований індикатор завантаження й скопіюй SVG у свій інтерфейс.",
+    "id": "potlab-icons",
+    "added": "2027-01-01",
+    "also": [
+      "motion"
+    ]
+  },
+  {
+    "name": "Emojipedia",
+    "url": "https://emojipedia.org/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "Emoji",
+      "Unicode"
+    ],
+    "en": "Compare how the same emoji appears on Apple, Google and Samsung devices.",
+    "uk": "Порівняй вигляд одного емодзі на пристроях Apple, Google і Samsung.",
+    "id": "emojipedia",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "CSS.GG",
+    "url": "https://css.gg/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "CSS",
+      "SVG"
+    ],
+    "en": "Try drawing a small interface icon in CSS without an image file.",
+    "uk": "Намалюй невелику іконку засобами CSS без окремого файлу зображення.",
+    "id": "css-gg",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Majesticons",
+    "url": "https://majesticons.com/",
+    "category": "icons",
+    "price": "mixed",
+    "tags": [
+      "SVG",
+      "Figma"
+    ],
+    "en": "Compare line, duotone and solid icons on a 24 px grid.",
+    "uk": "Порівняй контурні, двотонові й заповнені іконки на сітці 24 px.",
+    "id": "majesticons",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "iconmonstr",
+    "url": "https://iconmonstr.com/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "SVG",
+      "PNG"
+    ],
+    "en": "Find a simple silhouette that stays legible at small sizes.",
+    "uk": "Знайди простий силует, який легко розпізнати в малому розмірі.",
+    "id": "iconmonstr",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Isocons",
+    "url": "https://isocons.app/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "SVG",
+      "3D"
+    ],
+    "en": "Rotate an isometric icon to face left, right or up.",
+    "uk": "Вибери ракурс ізометричної іконки зліва, справа або згори.",
+    "id": "isocons",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "UI Skills",
+    "url": "https://www.ui-skills.com/",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "UI",
+      "Accessibility"
+    ],
+    "en": "Find agent instructions for readable typography, accessible controls and purposeful motion.",
+    "uk": "Знайди інструкції для агентів з типографіки, доступності елементів і доречної анімації.",
+    "id": "ui-skills",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Frontend Design",
+    "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Anthropic",
+      "Claude Code"
+    ],
+    "en": "Give Claude a visual direction for a page, from type choices to layout and motion.",
+    "uk": "Задай Claude візуальний напрям сторінки, від шрифтів до композиції та анімації.",
+    "id": "frontend-design",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Stitch Skills",
+    "url": "https://github.com/google-labs-code/stitch-skills",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Google",
+      "MCP"
+    ],
+    "en": "Use a design brief to generate screens in Stitch, then turn the layouts into components.",
+    "uk": "Створи екрани в Stitch за брифом, а потім перетвори макети на компоненти.",
+    "id": "stitch-skills",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Figma Console MCP",
+    "url": "https://github.com/southleft/figma-console-mcp",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Figma",
+      "MCP"
+    ],
+    "en": "Inspect Figma variables and component variants from a coding agent.",
+    "uk": "Переглядай змінні Figma та варіанти компонентів через агента для роботи з кодом.",
+    "id": "figma-console-mcp",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "UI UX Pro Max",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "UX",
+      "UI"
+    ],
+    "en": "Ask an agent to suggest a palette, type pairing and layout for your product category.",
+    "uk": "Попроси агента підібрати палітру, пару шрифтів і макет під тип продукту.",
+    "id": "ui-ux-pro-max",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Designer Skills",
+    "url": "https://github.com/Owl-Listener/designer-skills",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Research",
+      "Design systems"
+    ],
+    "en": "Choose a skill for each design task, from planning research to preparing a handoff.",
+    "uk": "Обери навичку для кожного етапу, від планування дослідження до передачі макетів у розробку.",
+    "id": "designer-skills",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Design Engineering Skills",
+    "url": "https://github.com/emilkowalski/skills",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Interaction",
+      "Animation"
+    ],
+    "en": "Check the small details of an interaction, including easing, focus and touch feedback.",
+    "uk": "Перевір деталі взаємодії, зокрема плавність руху, фокус і реакцію на дотик.",
+    "id": "design-engineering-skills",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Taste Skill",
+    "url": "https://www.tasteskill.dev/",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Frontend",
+      "Typography"
+    ],
+    "en": "Give a coding agent constraints for visual density, rhythm and type hierarchy.",
+    "uk": "Задай агенту обмеження для щільності елементів, ритму й типографічної ієрархії.",
+    "id": "taste-skill",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Brand Guidelines",
+    "url": "https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Anthropic",
+      "Branding"
+    ],
+    "en": "Study how Anthropic describes its colors and fonts in a reusable skill for Claude.",
+    "uk": "Подивись, як Anthropic описує фірмові кольори та шрифти в інструкціях для Claude.",
+    "id": "brand-guidelines",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Playwright MCP",
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Browser",
+      "Testing"
+    ],
+    "en": "Walk through a web prototype with an agent and check how forms and menus behave.",
+    "uk": "Пройди вебпрототип разом з агентом і перевір, як працюють форми та меню.",
+    "id": "playwright-mcp",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Maestro MCP",
+    "url": "https://maestro.dev/mcp",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Mobile",
+      "Testing"
+    ],
+    "en": "Test a mobile flow with an agent, from the first tap to the confirmation screen.",
+    "uk": "Перевір з агентом мобільний сценарій від першого дотику до екрана підтвердження.",
+    "id": "maestro-mcp",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Video Use",
+    "url": "https://github.com/browser-use/video-use",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Video",
+      "Editing"
+    ],
+    "en": "Describe the cuts you want in a screen recording and have a coding agent edit it.",
+    "uk": "Опиши, які фрагменти запису екрана залишити, і доручи монтаж агенту.",
+    "id": "video-use",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Diagram Design",
+    "url": "https://github.com/cathrynlavery/diagram-design",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Diagrams",
+      "Infographics"
+    ],
+    "en": "Turn a process or comparison into a diagram for a case study or presentation.",
+    "uk": "Подай процес або порівняння у вигляді схеми для кейсу чи презентації.",
+    "id": "diagram-design",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "MotionSites Skills",
+    "url": "https://github.com/Motionsites-AI/claude-skill",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Scroll",
+      "Claude Code"
+    ],
+    "en": "Plan how the camera, copy and imagery move as visitors scroll through a landing page.",
+    "uk": "Сплануй рух камери, тексту й зображень під час прокручування лендингу.",
+    "id": "motionsites-skill",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Mindrally Skills",
+    "url": "https://github.com/Mindrally/skills",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Lottie",
+      "Motion"
+    ],
+    "en": "Explore the Lottie skill in this collection to add animation playback controls to a prototype.",
+    "uk": "Скористайся навичкою Lottie з цієї добірки, щоб керувати відтворенням анімації в прототипі.",
+    "id": "lottie-skill",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "The Agency Agents",
+    "url": "https://github.com/msitarzewski/agency-agents",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "UX research",
+      "UI"
+    ],
+    "en": "Open the Design section for agent roles covering UX research, interface design and branding.",
+    "uk": "У розділі Design знайди ролі агентів для UX-досліджень, дизайну інтерфейсів і брендингу.",
+    "id": "agency-design",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Frontend Aesthetics",
+    "url": "https://github.com/anthropics/claude-cookbooks/blob/main/coding/prompting_for_frontend_aesthetics.ipynb",
+    "category": "prompts",
+    "price": "free",
+    "tags": [
+      "Prompts",
+      "Anthropic"
+    ],
+    "en": "Compare prompt examples that change the typography, color and motion of generated pages.",
+    "uk": "Порівняй приклади промптів, що змінюють типографіку, колір і рух на згенерованих сторінках.",
+    "id": "frontend-aesthetics",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "Awesome DESIGN.md",
+    "url": "https://github.com/VoltAgent/awesome-design-md",
+    "category": "prompts",
+    "price": "free",
+    "tags": [
+      "DESIGN.md",
+      "Design systems"
+    ],
+    "en": "Read plain-text breakdowns of how product interfaces use color, spacing and type.",
+    "uk": "Досліди текстові описи кольорів, відступів і типографіки в інтерфейсах продуктів.",
+    "id": "awesome-design-md",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "YouMind Prompts",
+    "url": "https://youmind.com/nano-banana-pro-prompts",
+    "category": "prompts",
+    "price": "free",
+    "tags": [
+      "Prompts",
+      "Image"
+    ],
+    "en": "Browse generated images beside the Nano Banana Pro prompts that produced them.",
+    "uk": "Розглянь згенеровані зображення поруч із промптами для Nano Banana Pro.",
+    "id": "youmind-prompts",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "MotionSites",
+    "url": "https://motionsites.ai/",
+    "category": "prompts",
+    "price": "mixed",
+    "tags": [
+      "Prompts",
+      "Web"
+    ],
+    "en": "Explore prompts for animated landing pages with scroll effects and 3D scenes.",
+    "uk": "Знайди промпти для анімованих лендингів з ефектами прокручування та 3D-сценами.",
+    "id": "motionsites",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "TypeUI",
+    "url": "https://www.typeui.sh/",
+    "category": "prompts",
+    "price": "mixed",
+    "tags": [
+      "DESIGN.md",
+      "UI"
+    ],
+    "en": "Give your coding agent interface guidelines using a design system in Markdown.",
+    "uk": "Передай агенту правила побудови інтерфейсу через дизайн-систему у форматі Markdown.",
+    "id": "typeui",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "getdesign.md",
+    "url": "https://getdesign.md/",
+    "category": "prompts",
+    "price": "mixed",
+    "tags": [
+      "DESIGN.md",
+      "Templates"
+    ],
+    "en": "Browse design specifications alongside live examples, then adapt a starter to your own brand.",
+    "uk": "Порівняй специфікації дизайну з живими прикладами й адаптуй шаблон до свого бренду.",
+    "id": "getdesign-md",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "DesignMD",
+    "url": "https://designmd.me/",
+    "category": "prompts",
+    "price": "mixed",
+    "tags": [
+      "DESIGN.md",
+      "Tokens"
+    ],
+    "en": "Extract design tokens from your website into a DESIGN.md file and edit the values before sharing.",
+    "uk": "Збери токени дизайну сайту у файл DESIGN.md і відредагуй значення перед передачею.",
+    "id": "designmd",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "Leonardo.Ai",
+    "url": "https://leonardo.ai/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Image",
+      "Illustration"
+    ],
+    "en": "Explore illustration styles and refine individual areas of an image.",
+    "uk": "Спробуй різні стилі ілюстрації й доопрацюй окремі ділянки зображення.",
+    "id": "leonardo-ai",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Google AI Studio",
+    "url": "https://aistudio.google.com/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Gemini",
+      "Prototyping"
+    ],
+    "en": "Prototype an AI feature and compare how it responds to text, images and video.",
+    "uk": "Створи прототип ШІ-функції й порівняй її реакцію на текст, фото та відео.",
+    "id": "google-ai-studio",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Google Flow",
+    "url": "https://flow.google.com/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Video",
+      "Storyboards"
+    ],
+    "en": "Develop a storyboard into short clips using reference images and camera directions.",
+    "uk": "Перетвори розкадрування на короткі кліпи за зразками зображень і вказівками для камери.",
+    "id": "google-flow",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Kling AI",
+    "url": "https://kling.ai/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Video",
+      "Motion"
+    ],
+    "en": "Animate a still image to test camera moves for a product video.",
+    "uk": "Анімуй статичне зображення, щоб випробувати рух камери для відео про продукт.",
+    "id": "kling-ai",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "HeyGen",
+    "url": "https://www.heygen.com/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Video",
+      "Localization"
+    ],
+    "en": "Translate a product walkthrough into several languages and align the speaker’s lip movements.",
+    "uk": "Переклади відеоогляд продукту кількома мовами та синхронізуй рух губ з озвученням.",
+    "id": "heygen",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Hailuo AI",
+    "url": "https://hailuoai.video/create",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Video",
+      "Motion"
+    ],
+    "en": "Try different motion prompts on the same starting frame for a short clip.",
+    "uk": "Спробуй різні описи руху для короткого кліпу з однаковим початковим кадром.",
+    "id": "hailuo-ai",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Remotion",
+    "url": "https://www.remotion.dev/",
+    "category": "motion",
+    "price": "mixed",
+    "tags": [
+      "Video",
+      "React"
+    ],
+    "en": "Build reusable video templates in React and render them with different text and data.",
+    "uk": "Створюй шаблони відео в React і генеруй ролики з різними текстами й даними.",
+    "id": "remotion",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "UX Pilot",
+    "url": "https://uxpilot.ai/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "UX",
+      "Wireframes"
+    ],
+    "en": "Turn a flow description into wireframes and explore detailed screen layouts.",
+    "uk": "Перетвори опис сценарію на каркаси сторінок і порівняй варіанти детальних макетів.",
+    "id": "ux-pilot",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Kimi",
+    "url": "https://www.kimi.com/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Research",
+      "Presentations"
+    ],
+    "en": "Group insights from your research notes into a first draft of a slide deck.",
+    "uk": "Згрупуй висновки з дослідницьких нотаток і підготуй чернетку презентації.",
+    "id": "kimi",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "DeepSeek",
+    "url": "https://www.deepseek.com/en/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "UX writing",
+      "Logic"
+    ],
+    "en": "Map edge cases for a form and draft error messages for each one.",
+    "uk": "Знайди нетипові сценарії у формі й підготуй повідомлення про помилки для кожного.",
+    "id": "deepseek",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Emergent",
+    "url": "https://emergent.sh/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Web",
+      "Prototyping"
+    ],
+    "en": "Build a working app from a product brief and refine screens through conversation.",
+    "uk": "Створи робочий застосунок із брифу й уточнюй деталі екранів у діалозі.",
+    "id": "emergent",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "MagicPath",
+    "url": "https://www.magicpath.ai/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Canvas",
+      "UI"
+    ],
+    "en": "Lay out interface variations on a shared canvas and compare them side by side.",
+    "uk": "Розташуй варіанти інтерфейсу на спільному полотні й порівняй їх поруч.",
+    "id": "magicpath",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "OpenDesign",
+    "url": "https://open-design.ai/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Prototyping",
+      "Slides"
+    ],
+    "en": "Use a design agent to explore slides, visual assets and interactive prototypes in one workspace.",
+    "uk": "Створюй слайди, графіку й інтерактивні прототипи за допомогою агента в одному робочому просторі.",
+    "id": "open-design",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Gemini Notebook",
+    "url": "https://notebook.google.com/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "NotebookLM",
+      "Research"
+    ],
+    "en": "Ask questions across research documents and follow citations back to the original passages.",
+    "uk": "Став запитання за матеріалами дослідження й переходь за цитатами до першоджерел.",
+    "id": "notebooklm",
+    "added": "2027-01-01",
+    "also": [
+      "research"
+    ]
+  },
+  {
+    "name": "Magnific",
+    "url": "https://www.magnific.com/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Image",
+      "Upscaling"
+    ],
+    "en": "Upscale an image for a large layout and compare fine details against the original.",
+    "uk": "Збільш зображення для великого макета та порівняй дрібні деталі з оригіналом.",
+    "id": "magnific-ai",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Design Driven Development",
+    "url": "https://github.com/MooseDesign1/DDD-DesignDrivenDevelopment",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Claude Code",
+      "Workflow"
+    ],
+    "en": "Work through product requirements and visual decisions before asking Claude to implement a screen.",
+    "uk": "Уточни вимоги й візуальні рішення, перш ніж доручити Claude реалізацію екрана.",
+    "id": "ddd-design",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Design Spec Framework",
+    "url": "https://github.com/denysosadchyi/design-spec-framework",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Specs",
+      "Claude Code"
+    ],
+    "en": "Write a product design specification that an agent can use to implement a flow.",
+    "uk": "Підготуй специфікацію дизайну продукту, за якою агент реалізує сценарій.",
+    "id": "design-spec-framework",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Figmosha",
+    "url": "https://github.com/denysosadchyi/figmosha2",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Figma",
+      "Automation"
+    ],
+    "en": "Try renaming layers and swapping component variants with an agent in a copy of a Figma file.",
+    "uk": "Спробуй перейменувати шари й замінити варіанти компонентів за допомогою агента в копії файлу Figma.",
+    "id": "figmosha",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Brag",
+    "url": "https://github.com/latent-spaces/brag",
+    "category": "skills",
+    "price": "free",
+    "tags": [
+      "Launch",
+      "Video"
+    ],
+    "en": "Turn a project into a short launch video showing the product in action.",
+    "uk": "Створи з проєкту коротке відео для запуску й покажи продукт у дії.",
+    "id": "brag",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Hyperbrowser DESIGNMD",
+    "url": "https://design-md.hyperbrowser.ai/",
+    "category": "prompts",
+    "price": "mixed",
+    "tags": [
+      "DESIGN.md",
+      "Tokens"
+    ],
+    "en": "Generate a DESIGN.md file for your site with a Hyperbrowser API key.",
+    "uk": "Створи файл DESIGN.md для свого сайту за допомогою ключа API Hyperbrowser.",
+    "id": "hyperbrowser-design-md",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "Lafys",
+    "url": "https://lafys.com/",
+    "category": "prompts",
+    "price": "paid",
+    "tags": [
+      "Prompts",
+      "Web"
+    ],
+    "en": "Watch a preview of a landing page before choosing the prompt for your AI builder.",
+    "uk": "Переглянь відео з прикладом лендингу, перш ніж обрати промпт для ШІ-конструктора.",
+    "id": "lafys",
+    "added": "2027-01-01",
+    "also": [
+      "ai"
+    ]
+  },
+  {
+    "name": "Pen.dev",
+    "url": "https://www.pen.dev/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Pencil",
+      "MCP"
+    ],
+    "en": "Work on a design canvas alongside your code and ask an agent to update the layout.",
+    "uk": "Працюй із макетом поруч із кодом і доручай агенту зміни композиції.",
+    "id": "pen-dev",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Kite",
+    "url": "https://kite.video/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Video",
+      "Screen recording"
+    ],
+    "en": "Turn a screen recording into a product demo with zooms and narration.",
+    "uk": "Перетвори запис екрана на демонстрацію продукту з наближеннями й озвученням.",
+    "id": "kite-video",
+    "added": "2027-01-01"
+  },
+  {
+    "name": "Neuform",
+    "url": "https://neuform.ai/",
+    "category": "ai",
+    "price": "mixed",
+    "tags": [
+      "Web",
+      "Templates"
+    ],
+    "en": "Try landing page layouts by starting from an HTML template and revising sections with AI.",
+    "uk": "Порівняй варіанти лендингу на основі HTML-шаблону й доопрацюй секції за допомогою ШІ.",
+    "id": "neuform",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "motion-core",
+    "name": "Motion Core",
+    "url": "https://motion-core.dev/",
+    "category": "motion",
+    "price": "free",
+    "tags": [
+      "Svelte",
+      "WebGL"
+    ],
+    "en": "Try ripples, glass distortion and fluid backgrounds in a Svelte interface.",
+    "uk": "Додай до інтерфейсу на Svelte брижі на воді, викривлення скла або рухоме тло.",
+    "added": "2027-01-01",
+    "also": [
+      "components"
+    ]
+  },
+  {
+    "id": "carbon",
+    "name": "IBM Carbon",
+    "url": "https://carbondesignsystem.com/",
+    "category": "components",
+    "price": "free",
+    "tags": [
+      "Design system",
+      "IBM"
+    ],
+    "en": "Compare table variants and keyboard interactions for dense enterprise apps.",
+    "uk": "Порівняй таблиці та способи навігації клавіатурою в складних бізнес-застосунках.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "ant-design",
+    "name": "Ant Design",
+    "url": "https://ant.design/components/overview/",
+    "category": "components",
+    "price": "free",
+    "tags": [
+      "React",
+      "Design system"
+    ],
+    "en": "Browse form controls, filters and tables for data-heavy React apps.",
+    "uk": "Добери поля форм, фільтри й таблиці для React-застосунку з великими обсягами даних.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "material-ui",
+    "name": "Material UI",
+    "url": "https://mui.com/material-ui/",
+    "category": "components",
+    "price": "free",
+    "tags": [
+      "React",
+      "MUI"
+    ],
+    "en": "Try accessible React controls and adapt their theme to your product.",
+    "uk": "Спробуй елементи керування для React і налаштуй їхню тему під свій продукт.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "tetrisly",
+    "name": "Tetrisly",
+    "url": "https://www.tetrisly.com/",
+    "category": "components",
+    "price": "mixed",
+    "tags": [
+      "Figma",
+      "React"
+    ],
+    "en": "Explore how the same design tokens carry through from Figma to React.",
+    "uk": "Простеж, як ті самі токени дизайну працюють у Figma та React.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "storybook",
+    "name": "Storybook",
+    "url": "https://storybook.js.org/",
+    "category": "tools",
+    "price": "free",
+    "tags": [
+      "Components",
+      "Testing"
+    ],
+    "en": "Review loading, empty and error states in isolation before wiring up live data.",
+    "uk": "Перевір стани завантаження, порожніх даних і помилки до підключення сервера.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "supernova",
+    "name": "Supernova",
+    "url": "https://www.supernova.io/",
+    "category": "tools",
+    "price": "mixed",
+    "tags": [
+      "Design system",
+      "Tokens"
+    ],
+    "en": "Document tokens and component usage together so the team can find both in one place.",
+    "uk": "Збери токени й приклади використання компонентів у спільній документації.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "apple-hig",
+    "name": "Apple HIG",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/",
+    "category": "guides",
+    "price": "free",
+    "tags": [
+      "iOS",
+      "macOS"
+    ],
+    "en": "Check system conventions for navigation, layout and gestures across Apple devices.",
+    "uk": "Звір навігацію, макет і жести зі звичними для користувачів пристроїв Apple рішеннями.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "material-design",
+    "name": "Material Design",
+    "url": "https://m3.material.io/",
+    "category": "guides",
+    "price": "free",
+    "tags": [
+      "Google",
+      "Android"
+    ],
+    "en": "Compare navigation patterns and color roles across screen sizes.",
+    "uk": "Порівняй навігацію для різних розмірів екрана й розберися в ролях кольорів.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "laws-ux",
+    "name": "Laws of UX",
+    "url": "https://lawsofux.com/",
+    "category": "guides",
+    "price": "free",
+    "tags": [
+      "Psychology",
+      "UX"
+    ],
+    "en": "Look up a design principle and see how it applies to everyday UI decisions.",
+    "uk": "Знайди принцип психології сприйняття й розглянь його застосування в інтерфейсах.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "checklist-design",
+    "name": "Checklist Design",
+    "url": "https://www.checklist.design/",
+    "category": "guides",
+    "price": "free",
+    "tags": [
+      "UX",
+      "Checklist"
+    ],
+    "en": "Review sign-up, settings and checkout flows for missing elements.",
+    "uk": "Перевір, чи всі потрібні елементи є на екранах реєстрації, налаштувань та оплати.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "nng",
+    "name": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/",
+    "category": "research",
+    "price": "free",
+    "tags": [
+      "NN/g",
+      "Usability"
+    ],
+    "en": "Choose a research method and see examples of how to run a usability study.",
+    "uk": "Обери метод дослідження за прикладами тестів зручності інтерфейсу.",
+    "added": "2027-01-01",
+    "also": [
+      "guides"
+    ]
+  },
+  {
+    "id": "ixdf",
+    "name": "IxDF Literature",
+    "url": "https://www.interaction-design.org/literature",
+    "category": "guides",
+    "price": "free",
+    "tags": [
+      "Interaction Design Foundation",
+      "UX"
+    ],
+    "en": "Use the glossary to unpack a UX term and find related examples and readings.",
+    "uk": "Знайди визначення UX-терміна, приклади й матеріали для подальшого читання.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "growth-design",
+    "name": "Growth.Design",
+    "url": "https://growth.design/case-studies",
+    "category": "guides",
+    "price": "mixed",
+    "tags": [
+      "Case studies",
+      "Psychology"
+    ],
+    "en": "Follow a product flow one screen at a time and see where people might hesitate.",
+    "uk": "Пройди продуктовий сценарій екран за екраном і знайди моменти, які можуть викликати сумніви.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "motion-school",
+    "name": "Motion Design School",
+    "url": "https://motiondesign.school/",
+    "category": "guides",
+    "price": "paid",
+    "tags": [
+      "Animation",
+      "After Effects"
+    ],
+    "en": "Learn motion timing and build a short animation from a storyboard.",
+    "uk": "Потренуйся керувати часом руху та створи коротку анімацію за розкадруванням.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "measuringu",
+    "name": "MeasuringU",
+    "url": "https://measuringu.com/",
+    "category": "research",
+    "price": "mixed",
+    "tags": [
+      "Metrics",
+      "Surveys"
+    ],
+    "en": "Plan a UX benchmark and learn to interpret task completion rates and survey scores.",
+    "uk": "Сплануй порівняльне UX-дослідження й навчися тлумачити частку виконаних завдань та оцінки з опитувань.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "lookback",
+    "name": "Lookback",
+    "url": "https://lookback.com/",
+    "category": "research",
+    "price": "paid",
+    "tags": [
+      "Usability",
+      "Interviews"
+    ],
+    "en": "Observe a participant using a prototype and mark moments to revisit with the team.",
+    "uk": "Спостерігай за роботою з прототипом і позначай моменти для обговорення з командою.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "userlytics",
+    "name": "Userlytics",
+    "url": "https://www.userlytics.com/",
+    "category": "research",
+    "price": "paid",
+    "tags": [
+      "Participants",
+      "Testing"
+    ],
+    "en": "Recruit participants and test an early prototype with or without a moderator.",
+    "uk": "Добери учасників і перевір ранній прототип із модератором або без нього.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "lyssna",
+    "name": "Lyssna",
+    "url": "https://www.lyssna.com/",
+    "category": "research",
+    "price": "mixed",
+    "tags": [
+      "UsabilityHub",
+      "Testing"
+    ],
+    "en": "Run a five-second test to see what people remember about your landing page.",
+    "uk": "Проведи п’ятисекундний тест, щоб дізнатися, що люди запам’ятали на лендингу.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "statcounter",
+    "name": "Statcounter Global Stats",
+    "url": "https://gs.statcounter.com/screen-resolution-stats/mobile/worldwide/",
+    "category": "analytics",
+    "price": "free",
+    "tags": [
+      "Mobile",
+      "Screen sizes"
+    ],
+    "en": "Compare screen resolutions across markets when choosing breakpoints to test.",
+    "uk": "Порівняй роздільну здатність екранів у різних країнах і вибери ширини макета для перевірки.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "drawio",
+    "name": "draw.io",
+    "url": "https://app.diagrams.net/",
+    "category": "tools",
+    "price": "free",
+    "tags": [
+      "User flow",
+      "Diagrams"
+    ],
+    "en": "Map a user flow with decision points, retries and paths out of errors.",
+    "uk": "Накресли сценарій з розгалуженнями, повторними спробами й виходами зі станів помилки.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "mindmeister",
+    "name": "MindMeister",
+    "url": "https://www.mindmeister.com/",
+    "category": "tools",
+    "price": "mixed",
+    "tags": [
+      "Mind map",
+      "UX"
+    ],
+    "en": "Group findings from interviews into a map of needs and open questions.",
+    "uk": "Згрупуй висновки з інтерв’ю в мапу потреб і відкритих запитань.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "framer",
+    "name": "Framer",
+    "url": "https://www.framer.com/",
+    "category": "tools",
+    "price": "mixed",
+    "tags": [
+      "Website",
+      "Prototyping"
+    ],
+    "en": "Build a responsive landing page and test its transitions in a browser.",
+    "uk": "Збери адаптивний лендинг і перевір переходи в браузері.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "unicorn-studio",
+    "name": "Unicorn Studio",
+    "url": "https://www.unicorn.studio/",
+    "category": "motion",
+    "price": "mixed",
+    "tags": [
+      "Shaders",
+      "WebGL"
+    ],
+    "en": "Layer interactive shaders and preview how the background responds to a pointer.",
+    "uk": "Наклади кілька шейдерів і перевір, як тло реагує на рух вказівника.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "spline",
+    "name": "Spline",
+    "url": "https://spline.design/",
+    "category": "3d",
+    "price": "mixed",
+    "tags": [
+      "WebGL",
+      "Motion"
+    ],
+    "en": "Build an interactive 3D scene and test hover states before embedding it.",
+    "uk": "Створи інтерактивну 3D-сцену й перевір реакцію на наведення перед вставленням на сайт.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "vectary",
+    "name": "Vectary",
+    "url": "https://www.vectary.com/",
+    "category": "3d",
+    "price": "mixed",
+    "tags": [
+      "Product",
+      "AR"
+    ],
+    "en": "Prototype a product configurator with materials, color options and a rotatable model.",
+    "uk": "Збери конфігуратор продукту зі зміною матеріалів і кольорів та обертанням моделі.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "womp",
+    "name": "Womp",
+    "url": "https://womp.com/",
+    "category": "3d",
+    "price": "mixed",
+    "tags": [
+      "Shapes",
+      "Materials"
+    ],
+    "en": "Blend simple volumes into soft 3D objects and experiment with glossy materials.",
+    "uk": "З’єднай прості об’єми в м’які 3D-форми й поекспериментуй із глянцевими матеріалами.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "3dicons",
+    "name": "3dicons",
+    "url": "https://3dicons.co/",
+    "category": "icons",
+    "price": "free",
+    "tags": [
+      "3D",
+      "PNG"
+    ],
+    "en": "Try the same 3D icon in different angles, colors and material finishes.",
+    "uk": "Порівняй ракурси, кольори й матеріали однієї 3D-іконки.",
+    "added": "2027-01-01",
+    "also": [
+      "3d"
+    ]
+  },
+  {
+    "id": "shapefest",
+    "name": "Shapefest",
+    "url": "https://www.shapefest.com/",
+    "category": "3d",
+    "price": "paid",
+    "tags": [
+      "Shapes",
+      "Illustrations"
+    ],
+    "en": "Combine rendered letters and abstract objects with matching lighting and perspective.",
+    "uk": "Поєднай об’ємні літери й абстрактні фігури з однаковим освітленням і перспективою.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "turbosquid",
+    "name": "TurboSquid",
+    "url": "https://www.turbosquid.com/",
+    "category": "3d",
+    "price": "mixed",
+    "tags": [
+      "Assets",
+      "Models"
+    ],
+    "en": "Find a 3D model by format and polygon count for a product scene.",
+    "uk": "Знайди 3D-модель для сцени з продуктом за форматом і кількістю полігонів.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "iconscout",
+    "name": "IconScout",
+    "url": "https://iconscout.com/",
+    "category": "icons",
+    "price": "mixed",
+    "tags": [
+      "Illustrations",
+      "Lottie"
+    ],
+    "en": "Find matching icons, illustrations and animated assets in one collection.",
+    "uk": "Добери іконки, ілюстрації й анімації в одному стилі.",
+    "added": "2027-01-01",
+    "also": [
+      "assets"
+    ]
+  },
+  {
+    "id": "manypixels",
+    "name": "ManyPixels",
+    "url": "https://www.manypixels.co/gallery",
+    "category": "assets",
+    "price": "free",
+    "tags": [
+      "SVG",
+      "Illustrations"
+    ],
+    "en": "Choose a scene and match its accent color to the rest of your product.",
+    "uk": "Вибери ілюстрацію та підлаштуй її акцентний колір під палітру продукту.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "getillustrations",
+    "name": "GetIllustrations",
+    "url": "https://www.getillustrations.com/",
+    "category": "assets",
+    "price": "mixed",
+    "tags": [
+      "SVG",
+      "Illustrations"
+    ],
+    "en": "Find a consistent set of illustrations for onboarding and empty states.",
+    "uk": "Знайди серію ілюстрацій в одному стилі для онбордингу й порожніх станів.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "shutterstock",
+    "name": "Shutterstock",
+    "url": "https://www.shutterstock.com/",
+    "category": "assets",
+    "price": "paid",
+    "tags": [
+      "Photos",
+      "Stock"
+    ],
+    "en": "Match stock photos, vectors and footage to a campaign’s visual direction.",
+    "uk": "Добери фото, вектори й відео під візуальну концепцію кампанії.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "getty-images",
+    "name": "Getty Images",
+    "url": "https://www.gettyimages.com/",
+    "category": "assets",
+    "price": "paid",
+    "tags": [
+      "Editorial",
+      "Photography"
+    ],
+    "en": "Compare editorial and creative images and check the permitted uses for each license.",
+    "uk": "Порівняй редакційні й рекламні фото та звір умови використання за ліцензією.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "inter",
+    "name": "Inter",
+    "url": "https://rsms.me/inter/",
+    "category": "typography",
+    "price": "free",
+    "tags": [
+      "Variable font",
+      "UI"
+    ],
+    "en": "Test tabular numbers and other OpenType features on a sample of interface copy.",
+    "uk": "Випробуй табличні цифри й інші функції OpenType на тексті свого інтерфейсу.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "fontsinuse",
+    "name": "Fonts In Use",
+    "url": "https://fontsinuse.com/",
+    "category": "typography",
+    "price": "free",
+    "tags": [
+      "Typefaces",
+      "Inspiration"
+    ],
+    "en": "See how a typeface looks in real packaging, signage and digital products.",
+    "uk": "Поглянь, як шрифт працює на пакованнях, вивісках і в цифрових продуктах.",
+    "added": "2027-01-01",
+    "also": [
+      "references"
+    ]
+  },
+  {
+    "id": "typewolf",
+    "name": "Typewolf",
+    "url": "https://www.typewolf.com/",
+    "category": "typography",
+    "price": "mixed",
+    "tags": [
+      "Pairing",
+      "Web fonts"
+    ],
+    "en": "Identify the typefaces on featured websites and look for similar alternatives.",
+    "uk": "Дізнайся, які шрифти використано на сайтах із добірки, і підбери подібні.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "rotato",
+    "name": "Rotato",
+    "url": "https://rotato.app/",
+    "category": "mockups",
+    "price": "paid",
+    "tags": [
+      "3D",
+      "Video"
+    ],
+    "en": "Turn a screen recording into a moving device mockup with a custom camera path.",
+    "uk": "Помісти запис екрана в макет пристрою й налаштуй траєкторію камери.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "mockup-world",
+    "name": "Mockup World",
+    "url": "https://www.mockupworld.co/",
+    "category": "mockups",
+    "price": "free",
+    "tags": [
+      "PSD",
+      "Presentation"
+    ],
+    "en": "Find editable mockups for screens, print and packaging. Check each creator’s license.",
+    "uk": "Знайди макети для екранів, друку й паковань. Звір умови ліцензії кожного автора.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "shots",
+    "name": "Shots",
+    "url": "https://shots.so/",
+    "category": "mockups",
+    "price": "mixed",
+    "tags": [
+      "Screenshots",
+      "Video"
+    ],
+    "en": "Frame a screenshot on a phone or laptop and export a visual for a case study.",
+    "uk": "Додай скриншот у рамку телефона чи ноутбука й підготуй зображення для кейсу.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "tiny-png",
+    "name": "TinyPNG",
+    "url": "https://tinypng.com/",
+    "category": "tools",
+    "price": "mixed",
+    "tags": [
+      "Compression",
+      "WebP"
+    ],
+    "en": "Compress images before shipping a site and compare the file sizes.",
+    "uk": "Стисни зображення перед публікацією сайту й порівняй розміри файлів.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "iloveimg",
+    "name": "iLoveIMG",
+    "url": "https://www.iloveimg.com/",
+    "category": "tools",
+    "price": "mixed",
+    "tags": [
+      "Resize",
+      "Image"
+    ],
+    "en": "Resize or convert a batch of portfolio images to a consistent format.",
+    "uk": "Зміни розмір цілої серії зображень для портфоліо або приведи їх до одного формату.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "ezgif",
+    "name": "Ezgif",
+    "url": "https://ezgif.com/",
+    "category": "tools",
+    "price": "free",
+    "tags": [
+      "GIF",
+      "Motion"
+    ],
+    "en": "Trim a screen recording, change the frame rate and export a lighter GIF.",
+    "uk": "Обріж запис екрана, зміни частоту кадрів і зменш розмір GIF-файлу.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "canva-bg",
+    "name": "Canva Background Remover",
+    "url": "https://www.canva.com/features/background-remover/",
+    "category": "tools",
+    "price": "mixed",
+    "tags": [
+      "remove.bg",
+      "Cutout"
+    ],
+    "en": "Isolate a product from its background to try different compositions.",
+    "uk": "Відокрем продукт від тла, щоб спробувати різні композиції.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "snazzy-maps",
+    "name": "Snazzy Maps",
+    "url": "https://snazzymaps.com/",
+    "category": "tools",
+    "price": "free",
+    "tags": [
+      "Google Maps",
+      "Color"
+    ],
+    "en": "Preview map styles with softer labels or a dark palette for your interface.",
+    "uk": "Приміряй до інтерфейсу мапу з менш помітними підписами або темною палітрою.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "muzli-search",
+    "name": "Muzli Search",
+    "url": "https://search.muz.li/",
+    "category": "references",
+    "price": "free",
+    "tags": [
+      "color",
+      "inspiration"
+    ],
+    "en": "Search by color or style to find interfaces, illustrations and landing pages that fit a mood.",
+    "uk": "Шукай інтерфейси, ілюстрації й лендинги за кольором або стилем, щоб передати потрібний настрій.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "collect-ui",
+    "name": "Collect UI",
+    "url": "https://collectui.com/",
+    "category": "references",
+    "price": "free",
+    "tags": [
+      "interactions",
+      "patterns"
+    ],
+    "en": "Compare ideas for a single control, from a range slider to a button in motion.",
+    "uk": "Порівнюй варіанти одного елемента, від повзунка діапазону до анімованої кнопки.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "lapa-ninja",
+    "name": "Lapa Ninja",
+    "url": "https://www.lapa.ninja/",
+    "category": "references",
+    "price": "mixed",
+    "tags": [
+      "landing pages",
+      "typography"
+    ],
+    "en": "Filter full landing pages by industry, color or typeface, then study how the sections fit together.",
+    "uk": "Відбирай лендинги за галуззю, кольором чи шрифтом і дивись, як секції поєднуються на сторінці.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "httpster",
+    "name": "Httpster",
+    "url": "https://httpster.net/",
+    "category": "references",
+    "price": "free",
+    "tags": [
+      "typography",
+      "brutalism"
+    ],
+    "en": "Explore minimalist and brutalist sites that use bold type to set the rhythm of a page.",
+    "uk": "Досліджуй мінімалістичні й бруталістські сайти, де виразна типографіка задає ритм сторінки.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "chamjo",
+    "name": "Chamjo",
+    "url": "https://chamjo.design/",
+    "category": "references",
+    "price": "mixed",
+    "tags": [
+      "mobile",
+      "localization"
+    ],
+    "en": "See how apps in Southeast Asia handle familiar tasks such as booking a ride or shopping.",
+    "uk": "Дивись, як у застосунках Південно-Східної Азії замовляють поїздки чи купують товари.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "og-image-gallery",
+    "name": "OG Image Gallery",
+    "url": "https://www.ogimage.gallery/",
+    "category": "references",
+    "price": "free",
+    "tags": [
+      "Open Graph",
+      "social"
+    ],
+    "en": "Compare the images that appear when people share links to products on social media.",
+    "uk": "Порівнюй обкладинки, які з’являються в соцмережах, коли хтось ділиться посиланням на продукт.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "saas-interface",
+    "name": "SaaS Interface",
+    "url": "https://saasinterface.com/",
+    "category": "references",
+    "price": "paid",
+    "tags": [
+      "dashboard",
+      "B2B"
+    ],
+    "en": "Browse screens behind the login, from billing settings and data tables to empty states.",
+    "uk": "Дивись, як виглядають екрани після входу, від налаштувань оплати й таблиць до порожніх станів.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "landdding",
+    "name": "Landdding",
+    "url": "https://landdding.com/",
+    "category": "references",
+    "price": "free",
+    "tags": [
+      "websites",
+      "web design"
+    ],
+    "en": "Browse recent website launches to see how designers frame products and tell brand stories.",
+    "uk": "Переглядай нові сайти й дивись, як дизайнери представляють продукти та розповідають історії брендів.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "60fps",
+    "name": "60fps",
+    "url": "https://60fps.design/",
+    "category": "references",
+    "price": "mixed",
+    "tags": [
+      "iOS",
+      "motion"
+    ],
+    "en": "Replay real iOS interactions frame by frame to study gesture feedback and transitions.",
+    "uk": "Переглядай взаємодії в iOS покадрово, щоб дослідити переходи й реакції інтерфейсу на жести.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "supahero",
+    "name": "Supahero",
+    "url": "https://supahero.io/",
+    "category": "references",
+    "price": "free",
+    "tags": [
+      "hero",
+      "landing pages"
+    ],
+    "en": "Compare hero sections to see how headlines, visuals and primary actions share the first screen.",
+    "uk": "Порівнюй, як на першому екрані сайту поєднуються заголовок, зображення та основна дія.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "cta-gallery",
+    "name": "CTA.gallery",
+    "url": "https://www.cta.gallery/",
+    "category": "references",
+    "price": "free",
+    "tags": [
+      "conversion",
+      "call to action"
+    ],
+    "en": "Study how a button label and the copy around it guide visitors to the next step.",
+    "uk": "Досліджуй, як напис на кнопці й текст поруч допомагають відвідувачам зробити наступний крок.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "unsection",
+    "name": "Unsection",
+    "url": "https://www.unsection.com/",
+    "category": "references",
+    "price": "mixed",
+    "tags": [
+      "sections",
+      "pricing"
+    ],
+    "en": "Jump straight to the section you need, such as a pricing comparison or a customer testimonial.",
+    "uk": "Одразу переходь до потрібної секції, наприклад до порівняння тарифів чи відгуків клієнтів.",
+    "added": "2027-01-01"
+  },
+  {
+    "id": "codrops-webzibition",
+    "name": "Codrops Webzibition",
+    "url": "https://tympanus.net/codrops/webzibition/",
+    "category": "references",
+    "price": "free",
+    "tags": [
+      "creative code",
+      "web design"
+    ],
+    "en": "Browse a monthly selection of experimental sites and open the originals to try their interactions.",
+    "uk": "Гортай щомісячні добірки експериментальних сайтів і переходь до оригіналів, щоб спробувати взаємодії.",
+    "added": "2027-01-01"
+  }
+]

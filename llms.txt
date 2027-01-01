@@ -18,6 +18,10 @@ Diivo organizes the user's own local collection. Optional MCP integration gives 
 - [DIIVO landing in Ukrainian](https://shain.one/diivo/ua/): the same landing in Ukrainian.
 - [DIIVO privacy](https://shain.one/diivo/privacy.html): local-first data policy - the app never sees user content; anonymized product analytics (PostHog) and crash reports (Sentry); site analytics via Microsoft Clarity; downloads served from GitHub Releases.
 
+## Design resources
+
+- [Design resources](https://shain.one/resources/) · [Ресурси для дизайну](https://shain.one/resources/uk.html)
+
 ## Other
 
 - [Blog](https://shain.one/blog/): design articles in English and Ukrainian.

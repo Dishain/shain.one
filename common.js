@@ -22,7 +22,7 @@
   clarity('set','language',document.documentElement.lang)
   clarity('set','theme_actual',document.documentElement.classList.contains('dark')?'dark':'light')
   const end=document.querySelector('.story .proposal')
-  const kind=end?'case':document.querySelector('.post,.journal')?'blog':document.querySelector('#home')?'home':'other'
+  const kind=document.body.hasAttribute('data-library')?'resources':end?'case':document.querySelector('.post,.journal')?'blog':document.querySelector('#home')?'home':'other'
   clarity('set','page_type',kind)
   const id='G-2448F9E529'
   window.dataLayer=window.dataLayer||[]
@@ -71,7 +71,7 @@
  const card=document.createElement('section')
  card.className='consent-card'
  card.setAttribute('aria-label',text('Analytics settings','Налаштування аналітики'))
- const policy=(location.pathname.startsWith('/blog/')?'../':'')+(ua?'privacy-uk.html':'privacy.html')
+ const policy=(location.pathname.startsWith('/resources/')?'/':location.pathname.startsWith('/blog/')?'../':'')+(ua?'privacy-uk.html':'privacy.html')
  card.innerHTML='<p>'+text('Allow analytics cookies from Google Analytics and Microsoft Clarity, including session recordings by Clarity?','Дозволити аналітичні cookie Google Analytics і Microsoft Clarity та запис сеансів у Clarity?')+' <a href="'+policy+'">'+text('Privacy','Конфіденційність')+'</a></p><div><button type="button" value="no">'+text('Decline','Відхилити')+'</button><button type="button" value="yes">'+text('Allow','Дозволити')+'</button></div>'
  const buttons=card.querySelectorAll('button')
  function show(){
@@ -139,8 +139,102 @@ folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z'
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='in'?3:1.7)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
 all('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
 const root=document.documentElement;
+// A cached page skips theme initialization. Keep a change made in the
+// library sidebar when returning to the portfolio (and vice versa).
+addEventListener('pageshow',e=>{
+ if(!e.persisted)return
+ try{
+   const choice=localStorage.getItem('v3-theme')
+   if(choice==='dark'||choice==='light')theme(choice==='dark')
+ }catch{}
+})
+// The menu is also shared by older case studies loaded at runtime.
+;(() => {
+ const menu=document.querySelector('#navlinks')
+ if(!menu)return
+ const uk=root.lang==='uk'
+ let link=menu.querySelector('[data-library-link]')
+ if(!link){
+  link=document.createElement('a')
+  link.dataset.libraryLink=''
+  link.href=uk?'/resources/uk.html':'/resources/'
+  link.append(document.createElement('span'))
+  link.firstChild.textContent=uk?'Ресурси':'Resources'
+  menu.insertBefore(link,menu.querySelector('.nav-cta,.mobile-lang'))
+ }
+ const bar=menu.closest('.island')
+ if(!bar)return
+ const key='shain.library.entry',returnKey='shain.library.return'
+ const motion=()=>bar.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ let flight,ghost,timer
+ function cleanup(){
+   clearTimeout(timer)
+   flight?.cancel();flight=null
+   ghost?.remove();ghost=null
+   bar.style.removeProperty('visibility')
+ }
+ // Animate on the portfolio side in both directions. The real menu determines
+ // the end geometry, even for direct library visits and a restored scroll position.
+ function morph(origin){
+   const returning=!!origin
+   const box=bar.getBoundingClientRect()
+   const small=matchMedia('(max-width:760px)').matches
+   const button=origin||{left:small?16:22,top:small?16:22,width:small?152:Math.min(276,Math.max(244,innerWidth*.18)),height:small?42:52,uk,dark:root.classList.contains('dark')}
+   ghost=document.createElement('div')
+   ghost.ariaHidden='true'
+   ghost.style.cssText='position:fixed;z-index:200;pointer-events:none;overflow:hidden;border-radius:60px;background:var(--nav,#191a1f);box-shadow:0 6px 20px #0002;color:white'
+   const copy=bar.cloneNode(true)
+   copy.inert=true
+   const toggle=copy.querySelector('#expand')
+   if(toggle)toggle.style.display=getComputedStyle(bar.querySelector('#expand')).display
+   copy.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'))
+   copy.style.cssText='position:absolute;top:50%;left:50%;box-shadow:none;transform:translate(-50%,-50%);width:'+box.width+'px;max-width:none;visibility:visible'
+   const arrow=document.createElement('div')
+   arrow.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:'+(small?7:10)+'px;font-size:'+(small?13:14)+'px;font-weight:550;letter-spacing:-.02em'
+   arrow.innerHTML='<svg style="width:'+(small?17:20)+'px;height:auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>'+(button.uk?'На сайт автора':'Back to site')
+   ghost.append(copy,arrow);document.body.append(ghost)
+   bar.style.visibility='hidden'
+   const frames=(a,b)=>returning?[b,a]:[a,b]
+   copy.animate(frames({opacity:1},{opacity:0}),{duration:165,delay:returning?220:0,fill:'both'})
+   arrow.animate(frames({opacity:0,transform:'translateX(10px)'},{opacity:1,transform:'none'}),{duration:165,delay:returning?0:220,fill:'both'})
+   const rect=({left,top,width,height},backgroundColor)=>({left:left+'px',top:top+'px',width:width+'px',height:height+'px',backgroundColor})
+   flight=ghost.animate(frames(rect(box,getComputedStyle(bar).backgroundColor),rect(button,button.dark?'#32333a':'#191a1f')),
+      {duration:410,easing:'cubic-bezier(.58,.04,.16,1)',fill:'both'})
+   flight.onfinish=()=>{
+     if(returning){cleanup();return}
+     location.assign(link.href)
+     timer=setTimeout(cleanup,2500)
+   }
+ }
+ function restore(){
+   let origin
+   try{
+     origin=JSON.parse(sessionStorage.getItem(returnKey))
+     sessionStorage.removeItem(returnKey)
+     sessionStorage.removeItem(key)
+   }catch{return}
+   if(!origin||origin.to!==location.pathname||!motion()||!Number.isFinite(origin.time)||Math.abs(Date.now()-origin.time)>15000)return
+   if(![origin.left,origin.top,origin.width,origin.height].every(v=>Number.isFinite(v)&&v>0&&v<=innerWidth))return
+   morph(origin)
+ }
+ // A fresh document can start before slow images load. A cached page skips
+ // the script entirely, so consume its one-shot return only on pageshow.
+ queueMicrotask(restore)
+ addEventListener('pagehide',cleanup)
+ addEventListener('pageshow',e=>{
+   if(e.persisted)restore()
+ })
+ link.addEventListener('click',e=>{
+   if(e.button!==0||e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||e.defaultPrevented)return
+   try{sessionStorage.setItem(key,JSON.stringify({from:location.href,time:Date.now(),to:link.pathname}))}catch{}
+   if(!motion())return
+   e.preventDefault()
+   if(!ghost)morph()
+ })
+})()
 const themeButton = $('#theme')
 const island = $('.island')
+const inLibrary = document.body.hasAttribute('data-library')
 const arcEnabled = island && themeButton && document.querySelector('link[href*="third.css"]')
 const footerMode=matchMedia('(max-width:900px)')
 const reducedThemeMotion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -162,7 +256,7 @@ function revealTheme(apply){
    apply()
    return
  }
- const rect=themeButton.querySelector('.knob').getBoundingClientRect()
+ const rect=(themeButton.querySelector('.knob')||themeButton).getBoundingClientRect()
  const x=rect.left+rect.width/2, y=rect.top+rect.height/2
  const width=innerWidth,height=innerHeight
  const radius=Math.ceil(Math.hypot(Math.max(x,width-x),Math.max(y,height-y)))
@@ -240,7 +334,8 @@ function theme(dark,animate=false,source='footer') {
      metric('set','theme_actual',dark?'dark':'light')
      metric('event',dark?'theme_dark':'theme_light')
      // Use distinct visitors for the corner, without adding the drag count twice.
-     if(source === 'footer') metric('event','theme_switch_footer')
+     if(inLibrary) metric('event','theme_switch_sidebar')
+     else if(source === 'footer') metric('event','theme_switch_footer')
      else {
        metric('event','theme_switch_corner')
        if(source === 'drag') metric('event','theme_switch_drag')
@@ -248,7 +343,18 @@ function theme(dark,animate=false,source='footer') {
    }
  }
  // Let the thumb reach the compositor before repainting the page.
- if (!arcEnabled) { apply(); themeButton.innerHTML=icon(dark?'sun':'moon'); return }
+ if (!arcEnabled) {
+   const change=()=>{
+     apply()
+     themeButton.innerHTML=icon(dark?'sun':'moon')
+     themeButton.setAttribute('aria-pressed',String(dark))
+     themeButton.title = root.lang==='uk' ? (dark?'Увімкнути світлу тему':'Увімкнути темну тему') :
+        (dark?'Switch to light mode':'Switch to dark mode')
+   }
+   if(inLibrary && animate)revealTheme(change)
+   else change()
+   return
+ }
  themeButton.setAttribute('aria-checked',String(dark))
  themeButton.title = root.lang==='uk' ? (dark?'Увімкнути світлу тему':'Увімкнути темну тему') :
     (dark?'Switch to light mode':'Switch to dark mode')
@@ -410,11 +516,12 @@ try{
  theme((choice||assigned)==='dark')
 }catch{theme(false)}
 $('#theme').onclick=e=>{
- const dark=arcEnabled?themeButton.getAttribute('aria-checked')!=='true':!root.classList.contains('dark')
+ const dark=arcEnabled?themeButton.getAttribute('aria-checked')!=='true':themeButton.getAttribute('aria-pressed')!=='true'
  const source=!arcEnabled || footerMode.matches ? 'footer' : themeDrags.has(e) ? 'drag' : 'corner'
  theme(dark,true,source)
  try{localStorage.setItem('v3-theme',dark?'dark':'light')}catch{}
 }
+if(!inLibrary){
 function toggle(force){
  const open=typeof force==='boolean'?force:!root.classList.contains('open');
  root.classList.toggle('open',open);$('#expand').setAttribute('aria-expanded',String(open));
@@ -439,6 +546,7 @@ $('#expand').addEventListener('click',()=>language.open=false)
 addEventListener('keydown',e=>{if(e.key==='Escape')language.open=false})
 all('.language a,.mobile-lang a').forEach(a=>a.addEventListener('click',()=>{a.hash=location.hash}))
 update();
+}
 
 try{localStorage.setItem('shain.lang',root.lang)}catch{}
 function metric(type,name,...rest){
@@ -447,7 +555,7 @@ function metric(type,name,...rest){
  if(type==='event')window.gtag?.('event',name,{theme_actual:document.documentElement.classList.contains('dark')?'dark':'light'})
 }
 metric('set','language',root.lang)
-$('.cv').addEventListener('click',()=>metric('event','cv_click'))
+$('.cv')?.addEventListener('click',()=>metric('event','cv_click'))
 
 all('.language a,.mobile-lang a').forEach(a=>a.addEventListener('click',()=>{
  if(a.hreflang!==root.lang)metric('event','language_'+a.hreflang)

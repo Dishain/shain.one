@@ -497,3 +497,9 @@ a.highlight:hover{transform:translateY(-3px);box-shadow:0 12px 35px #0f172a10}
   from { clip-path:circle(0 at var(--wave-center)) }
   to { clip-path:circle(var(--wave-radius) at var(--wave-center)) }
 }
+
+/* Make room for Resources on small laptops next to the corner dial. */
+@media(min-width:901px) and (max-width:1075px){
+ html:lang(uk) .island:has([data-library-link]) nav a{padding-inline:6px;font-size:12px}
+ html:lang(uk) .island:has([data-library-link]){gap:4px;padding-left:13px}
+}

@@ -295,7 +295,9 @@
 #home .available:before,#home .available:after{background:radial-gradient(circle at 0 0,transparent 65%,white 69%)}
 #home .intro .ink{isolation:isolate}
 [data-accent=marker] #home .ink svg{display:none}
+.mobile-sheet .sheet-row[aria-current] .sheet-label::before,
 [data-accent=marker] #home .ink:before,#hero-options label:last-child span:before{content:'';position:absolute;inset:0 -.2em -.05em;z-index:-1;background:#a5dbffb8;clip-path:polygon(0 13%,14% 9%,46% 12%,99% 3%,98% 20%,100% 24%,99% 39%,100% 46%,98% 66%,100% 73%,99% 92%,75% 95%,42% 93%,1% 99%,2% 83%,0 79%,1.8% 60%,0 52%,1.4% 37%,0 32%,2% 27%)}
+.dark .mobile-sheet .sheet-row[aria-current] .sheet-label::before,
 .dark[data-accent=marker] #home .ink:before,.dark #hero-options label:last-child span:before,[data-accent=marker] #home .sky+.intro .ink:before{background:#349ef660}
 @media(prefers-reduced-motion:no-preference){
  [data-accent=marker] #home .ink.drawn:before{animation:paint-mark .52s cubic-bezier(.22,.6,.35,1) both;transform-origin:left}
@@ -589,7 +591,7 @@ html:has(.mobile-sheet[open]),body:has(.mobile-sheet[open]){overflow:hidden;over
 .mobile-sheet{
  --surface:#fafafd;--tile:#efeff3;--dim:#535560;--edge:#191a1f1c;--shine:linear-gradient(130deg,#23242a,#46445e 48%,#688178);
  position:fixed;inset:0 0 auto;margin:0 auto;width:min(100%,560px);max-width:100%;max-height:none;
- background:none;color:var(--ink);border:0;padding:0;overflow:visible;font:inherit;letter-spacing:-.02em;
+ background:transparent;color:var(--ink);border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible;font:inherit;letter-spacing:-.02em;
 }
 .dark .mobile-sheet{
  --surface:#212125;--tile:#19191c;--dim:#b9bac2;--edge:#ffffff1a;--shine:linear-gradient(135deg,#fff 10%,#eeeaff 52%,#bdb4ee 71%,#c6f4ce);
@@ -606,7 +608,13 @@ html:has(.mobile-sheet[open]),body:has(.mobile-sheet[open]){overflow:hidden;over
 .mobile-sheet :is(a,button){box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:14px;
  font:inherit;font-weight:450;line-height:1.28;letter-spacing:-.02em;appearance:none;cursor:pointer;background:none;
  color:var(--dim);text-decoration:none;border:0;border-radius:12px;padding:0;touch-action:manipulation}
+.sheet-panel:focus{outline:none}
 .mobile-sheet :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.mobile-sheet .sheet-label{position:relative;isolation:isolate}
+.mobile-sheet .sheet-row[aria-current] .sheet-label{font-weight:550}
+.mobile-sheet .sheet-row:focus-visible{outline:none}
+.mobile-sheet .sheet-row:focus-visible .sheet-label{text-decoration:underline;text-underline-offset:.2em}
+.mobile-sheet .sheet-external{margin-left:auto;padding-right:6px}
 .sheet-tools,.sheet-langs{display:flex;gap:8px;align-items:center}
 .sheet-tools{justify-content:space-between;margin:0 0 16px}
 .mobile-sheet .sheet-chip,.mobile-sheet .sheet-mode{gap:7px;min-height:44px;font-size:14px;border:1px solid var(--edge);border-radius:100px;padding:0 14px 0 9px}
@@ -618,7 +626,7 @@ html:has(.mobile-sheet[open]),body:has(.mobile-sheet[open]){overflow:hidden;over
 .sheet-tile{box-sizing:border-box;display:grid;place-items:center;flex:none;width:41px;height:41px;border-radius:13px;background:var(--tile);border:1px solid transparent}
 .sheet-tile svg{width:22px;height:22px;stroke-width:1.45}
 .mobile-sheet [aria-current],.mobile-sheet :is(a,button):hover{color:var(--ink)}
-.mobile-sheet .sheet-chip[aria-current],.sheet-row[aria-current] .sheet-tile{background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--shine) border-box;border-color:transparent}
+.mobile-sheet .sheet-chip[aria-current]{background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--shine) border-box;border-color:transparent}
 .mobile-sheet .sheet-last,.sheet-caption{margin-top:10px;padding-top:16px;border-top:1px solid var(--edge);border-radius:0}
 .sheet-caption{font-size:14px;color:var(--dim);margin-bottom:5px}
 .mobile-sheet .sheet-close{margin:16px auto 0;border:1px solid var(--edge);box-shadow:0 4px 16px #0001;background:var(--surface);color:var(--ink);min-height:44px;padding:0 16px 0 13px;gap:7px;font-size:15px;border-radius:15px}
@@ -642,3 +650,15 @@ a[data-related-resource]:hover{color:var(--blue,#467de3)}
 /* A soft edge cues scrolling without covering the last item. */
 [data-library] .sheet-panel::after{content:"";position:sticky;bottom:-15px;display:block;height:24px;margin:-9px -10px -15px;pointer-events:none;background:linear-gradient(transparent,var(--surface))}
 [data-library] .sheet-list{padding-bottom:10px}
+
+/* Phones only. Keep the two faces of the portrait in the same grid cell. */
+@media screen and (max-width:680px){
+ #home{grid-template-columns:minmax(0,1fr);gap:0;padding-top:14px}
+ #home #print{grid-area:1/1;justify-self:center;width:clamp(132px,39vw,174px);margin:0 0 30px}
+ #home #print[aria-pressed=true]{transform:rotate(2deg) scale(1.05);transform-origin:center}
+ #home .front,#home .reverse{border-radius:13px}
+ #home .portrait{border-radius:8px}
+ #home .front figcaption{font-size:clamp(10px,8cqw,12px)}
+ #home .intro .name{grid-area:2/1;margin:0 0 10px;max-width:none}
+ #home .intro h1,#home:has(#print[aria-pressed=true]) .intro h1{margin-top:0}
+}

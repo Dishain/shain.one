@@ -11,7 +11,7 @@ export function mobileNavigation(trigger,breakpoint,library=false){
  trigger.setAttribute('aria-haspopup','dialog')
  trigger.setAttribute('aria-controls',dialog.id)
  trigger.innerHTML=icon('menu')
- dialog.innerHTML='<div class="sheet-panel"><div class="sheet-tools"><div class="sheet-langs"></div><button type="button" class="sheet-mode"></button></div><div class="sheet-list"></div></div><button type="button" class="sheet-close">'+icon('close')+(uk?'Закрити':'Close')+'</button>'
+ dialog.innerHTML='<div class="sheet-panel" tabindex="-1" autofocus><div class="sheet-tools"><div class="sheet-langs"></div><button type="button" class="sheet-mode"></button></div><div class="sheet-list"></div></div><button type="button" class="sheet-close">'+icon('close')+(uk?'Закрити':'Close')+'</button>'
  document.body.append(dialog)
  const panel=dialog.querySelector('.sheet-panel')
  const languages=panel.querySelector('.sheet-langs')
@@ -39,18 +39,32 @@ export function mobileNavigation(trigger,breakpoint,library=false){
    return el
  }
  function row(source){
-   const key=source.hasAttribute('data-library-link')?'resources':source.hash?.slice(1)||'blog'
+   const cv=source.classList.contains('cv')
+   const key=cv?'cv':source.hasAttribute('data-library-link')?'resources':source.hash?.slice(1)||'blog'
    const artwork={work:'shape',experience:'work',products:'box',blog:'pen',resources:'layers',contacts:'mail'}
    const item=action(source,'sheet-row')
    const tile=document.createElement('span')
    tile.className='sheet-tile'
    if(library)tile.append(source.querySelector('svg').cloneNode(true))
+   else if(cv)tile.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l5 5v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2ZM14 3v5h5M8 12h7M8 16h5"/></svg>'
    else tile.innerHTML=icon(artwork[key]||'folder')
    const active=source.hasAttribute('aria-current')||(!library&&key==='blog'&&location.pathname.includes('/blog/'))
    if(active)item.setAttribute('aria-current',source.getAttribute('aria-current')||'page')
    if(key==='contacts'||source.id==='download-all')item.classList.add('sheet-last')
    const label=source.querySelector('span')?.textContent||source.getAttribute('aria-label')||source.textContent
-   item.append(tile,label.trim())
+   const title=document.createElement('span')
+   title.className='sheet-label'
+   title.textContent=cv?'CV':label.trim()
+   item.append(tile,title)
+   if(cv){
+     item.target=source.target
+     item.rel=source.rel
+     const arrow=document.createElement('span')
+     arrow.setAttribute('aria-hidden','true')
+     arrow.textContent='↗'
+     arrow.className='sheet-external'
+     item.append(arrow)
+   }
    const count=source.querySelector('b')
    if(count){const badge=document.createElement('b');badge.textContent=count.textContent;item.append(badge)}
    list.append(item)
@@ -80,14 +94,18 @@ export function mobileNavigation(trigger,breakpoint,library=false){
        }
      }
      row($('#download-all'))
-   }else all('#navlinks > a').forEach(row)
+   }else{
+     all('#navlinks > a').forEach(row)
+     const cv=$('.island .cv')
+     if(cv)row(cv)
+   }
    setMode()
    watcher.observe(root,{attributes:true,attributeFilter:['class']})
    trigger.setAttribute('aria-expanded','true')
    dialog.showModal()
    const current=list.querySelector('[aria-current]')||list.firstElementChild
    panel.scrollTop=0
-   current?.focus({preventScroll:true})
+   panel.focus({preventScroll:true})
    if(current&&current.getBoundingClientRect().bottom>panel.getBoundingClientRect().bottom){
      panel.scrollTop=current.getBoundingClientRect().top-panel.getBoundingClientRect().top-panel.clientHeight/2
    }

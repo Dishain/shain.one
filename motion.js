@@ -106,7 +106,7 @@ if(document.querySelector('#expand')&&document.querySelector('#navlinks')){
  const attach=()=>{
    if(!small.matches)return
    small.removeEventListener('change',attach)
-   import('./mobile-nav.js').then(({mobileNavigation})=>{
+   import('./mobile-nav.js?v=33af15ef').then(({mobileNavigation})=>{
      const toggle=document.querySelector('#expand')
      if(root.classList.contains('open'))toggle.click()
      const menu=mobileNavigation(toggle,small)

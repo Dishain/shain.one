@@ -99,3 +99,26 @@
   }
   viewport.onlostpointercapture=()=>{dragging=false}
 })()
+
+// Keep the regular dropdown usable until the shared mobile sheet is ready.
+if(document.querySelector('#expand')&&document.querySelector('#navlinks')){
+ const small=matchMedia('(max-width:900px)')
+ const attach=()=>{
+   if(!small.matches)return
+   small.removeEventListener('change',attach)
+   import('./mobile-nav.js').then(({mobileNavigation})=>{
+     const toggle=document.querySelector('#expand')
+     if(root.classList.contains('open'))toggle.click()
+     const menu=mobileNavigation(toggle,small)
+     toggle.onclick=menu.show
+   }).catch(()=>{/* Original header navigation still works offline. */})
+ }
+ small.addEventListener('change',attach)
+ attach()
+}
+for(const link of document.querySelectorAll('a[data-related-resource]')){
+ link.addEventListener('click',e=>{
+   if(e.button!==0||e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||e.defaultPrevented)return
+   try{sessionStorage.setItem('shain.library.entry',JSON.stringify({from:location.href,time:Date.now(),to:link.pathname}))}catch{}
+ })
+}

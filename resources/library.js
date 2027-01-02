@@ -144,11 +144,28 @@
     if(open)one('#hide').focus()
     else if(wasOpen&&mobile.matches)one('#open-menu').focus({preventScroll:true})
   }
-  one('#open-menu').onclick=()=>setDrawer(true)
+  const opener=one('#open-menu')
+  let categories
+  opener.onclick=()=>setDrawer(true)
+  function attachMenu(){
+    if(!mobile.matches)return
+    mobile.removeEventListener('change',attachMenu)
+    import('../mobile-nav.js').then(({mobileNavigation})=>{
+      if(html.classList.contains('drawer'))setDrawer(false)
+      categories=mobileNavigation(opener,mobile,true)
+      opener.onclick=()=>{
+        closePicker()
+        language.open=false
+        categories.show()
+      }
+    }).catch(()=>{/* Keep the original links available if the module cannot load. */})
+  }
+  mobile.addEventListener('change',attachMenu)
+  attachMenu()
   one('#hide').onclick=one('.scrim').onclick=()=>setDrawer(false)
   mobile.addEventListener('change',()=>setDrawer(false))
   document.addEventListener('keydown',e=>{
-    if(dialog.open)return
+    if(dialog.open||categories?.open)return
     if(e.key==='Escape'){
       if(language.open){
         language.open=false

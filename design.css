@@ -583,3 +583,62 @@ body .consent-card p{font:inherit;color:inherit;max-width:355px;margin:0}
   .footer .footline { grid-template-columns:1fr; gap:10px }
   #work .visual .locked { top:10px; right:10px; font-size:11px }
 }
+
+/* Compact navigation, shared by portfolio and resources. */
+html:has(.mobile-sheet[open]),body:has(.mobile-sheet[open]){overflow:hidden;overscroll-behavior:none}
+.mobile-sheet{
+ --surface:#fafafd;--tile:#efeff3;--dim:#535560;--edge:#191a1f1c;--shine:linear-gradient(130deg,#23242a,#46445e 48%,#688178);
+ position:fixed;inset:0 0 auto;margin:0 auto;width:min(100%,560px);max-width:100%;max-height:none;
+ background:none;color:var(--ink);border:0;padding:0;overflow:visible;font:inherit;letter-spacing:-.02em;
+}
+.dark .mobile-sheet{
+ --surface:#212125;--tile:#19191c;--dim:#b9bac2;--edge:#ffffff1a;--shine:linear-gradient(135deg,#fff 10%,#eeeaff 52%,#bdb4ee 71%,#c6f4ce);
+}
+.mobile-sheet::backdrop{background:rgb(24 25 32/.27);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+.dark .mobile-sheet::backdrop{background:#07070ac2}
+.sheet-panel{
+ box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ max-height:calc(100vh - 106px);max-height:calc(100dvh - 94px - env(safe-area-inset-bottom,0px));
+ padding:calc(24px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 15px max(20px,env(safe-area-inset-left,0px));
+ border-radius:0 0 22px 22px;background:radial-gradient(ellipse at 6% 0%,#ffffff12,transparent 58%),var(--surface);
+ box-shadow:inset 0 -1px 0 var(--edge),0 12px 40px #06061620
+}
+.mobile-sheet :is(a,button){box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:14px;
+ font:inherit;font-weight:450;line-height:1.28;letter-spacing:-.02em;appearance:none;cursor:pointer;background:none;
+ color:var(--dim);text-decoration:none;border:0;border-radius:12px;padding:0;touch-action:manipulation}
+.mobile-sheet :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.sheet-tools,.sheet-langs{display:flex;gap:8px;align-items:center}
+.sheet-tools{justify-content:space-between;margin:0 0 16px}
+.mobile-sheet .sheet-chip,.mobile-sheet .sheet-mode{gap:7px;min-height:44px;font-size:14px;border:1px solid var(--edge);border-radius:100px;padding:0 14px 0 9px}
+.sheet-chip span{display:grid;place-items:center;border-radius:50%;width:26px;height:26px;background:var(--tile);font-size:15px}
+.mobile-sheet .sheet-mode{justify-content:center;padding:0;width:44px;flex-shrink:0}
+.sheet-mode svg{width:21px;height:21px}
+.mobile-sheet .sheet-row{width:100%;min-height:57px;font-size:18px;padding:6px 0;overflow-wrap:anywhere}
+.sheet-row b{margin-left:auto;background:var(--tile);border-radius:20px;padding:5px 9px;font-size:13px;font-weight:500;min-width:28px;text-align:center}
+.sheet-tile{box-sizing:border-box;display:grid;place-items:center;flex:none;width:41px;height:41px;border-radius:13px;background:var(--tile);border:1px solid transparent}
+.sheet-tile svg{width:22px;height:22px;stroke-width:1.45}
+.mobile-sheet [aria-current],.mobile-sheet :is(a,button):hover{color:var(--ink)}
+.mobile-sheet .sheet-chip[aria-current],.sheet-row[aria-current] .sheet-tile{background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--shine) border-box;border-color:transparent}
+.mobile-sheet .sheet-last,.sheet-caption{margin-top:10px;padding-top:16px;border-top:1px solid var(--edge);border-radius:0}
+.sheet-caption{font-size:14px;color:var(--dim);margin-bottom:5px}
+.mobile-sheet .sheet-close{margin:16px auto 0;border:1px solid var(--edge);box-shadow:0 4px 16px #0001;background:var(--surface);color:var(--ink);min-height:44px;padding:0 16px 0 13px;gap:7px;font-size:15px;border-radius:15px}
+.sheet-close svg{width:16px;height:16px;opacity:.65}
+@media(max-width:360px){.sheet-panel{padding-inline:13px}.mobile-sheet .sheet-chip{font-size:13px;padding:0 10px 0 6px;gap:5px}}
+@media(prefers-reduced-motion:no-preference){
+ .mobile-sheet[open]{animation:sheet-drop .29s cubic-bezier(.2,.8,.2,1)}
+ .mobile-sheet[open]::backdrop{animation:sheet-dim .22s ease-out}
+}
+@keyframes sheet-drop{from{transform:translateY(-100%)}}
+@keyframes sheet-dim{from{opacity:0}}
+@media(max-width:900px){
+ body:has(>header.island)::before{content:"";position:fixed;inset:-100px 0 auto;height:calc(176px + env(safe-area-inset-top,0px));pointer-events:none;z-index:18;background:linear-gradient(var(--sheet) calc(100% - 46px),transparent)}
+ .island #expand{width:44px;min-height:40px}
+}
+a[data-related-resource]{display:flex;gap:13px;align-items:center;margin:2em 0 1.6em;padding:18px 20px;font-size:17px;font-weight:550;line-height:1.35;color:var(--ink);text-decoration:none;background:var(--bg);border-radius:17px;letter-spacing:-.025em}
+a[data-related-resource] svg{width:23px;height:23px;flex:none}
+a[data-related-resource]::after{content:"→";font-weight:400;font-size:22px;margin-left:auto}
+a[data-related-resource]:hover{color:var(--blue,#467de3)}
+@media(max-width:480px){a[data-related-resource]{padding:16px;font-size:16px}}
+/* A soft edge cues scrolling without covering the last item. */
+[data-library] .sheet-panel::after{content:"";position:sticky;bottom:-15px;display:block;height:24px;margin:-9px -10px -15px;pointer-events:none;background:linear-gradient(transparent,var(--surface))}
+[data-library] .sheet-list{padding-bottom:10px}
